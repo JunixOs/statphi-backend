@@ -1,5 +1,4 @@
 # Archivos fuente de Documentacion (LaTeX)
-*.tex
 *.cls
 *.aux
 *.log
