@@ -111,7 +111,7 @@
 \newcommand{\media}[1]{\textcolor{prioridadMedia}{\textbf{#1}}}
 \newcommand{\baja}[1]{\textcolor{prioridadBaja}{#1}}
 
-\newcommand{\docVersion}{1.0.0}
+\newcommand{\docVersion}{2.0.0}
 
 \begin{document}
 
@@ -189,29 +189,29 @@
         \begin{tabularx}{\textwidth}{C{0.1\textwidth} | C{0.1\textwidth} | L{0.3\textwidth} | X} % La X indica que la columna se ajusta al espacio restante
             % NOTA: Siempre procura que todos los numeros sumen entre 0.90 a 0.95 ya que LaTeX añade espacios internos lo que hace que la tabla se pase del ancho y termine deformándose si sobrepasas el 0.95
             \hline
-                \textbf{Versión} & \textbf{Fecha} & \textbf{Autor(es)} & \textbf{Descripción} \\
+            \textbf{Versión} & \textbf{Fecha} & \textbf{Autor(es)} & \textbf{Descripción} \\
             \hline
-                1.0.0 & 02/01/2026 & Junior Ordoñez & Primera versión del documento de elicitación \\
+                1.0.0 & 02/01/2026 & Junior Ordoñez & Primera versión del documento de elicitación. \\
             \hline
-                 & & & \\
+                2.0.0 & 29/03/2026 & Junior Ordoñez & Agrega nuevos requerimientos y un nuevo módulo funcional. \\
             \hline
-                 & & & \\
+                & & & \\
             \hline
-                 & & & \\
+                & & & \\
             \hline
-                 & & & \\
+                & & & \\
             \hline
-                 & & & \\
+                & & & \\
             \hline
-                 & & & \\
+                & & & \\
             \hline
-                 & & & \\
+                & & & \\
             \hline
-                 & & & \\
+                & & & \\
             \hline
-                 & & & \\
+                & & & \\
             \hline
-                 & & & \\
+                & & & \\
             \hline
         \end{tabularx}
     \end{table}
@@ -817,6 +817,12 @@
                         \hline
                             R73 & Validar que los datos estén en formato correcto antes de cualquier cálculo de prueba de hipótesis. & Docente de Estadística & \alta{ALTO} & 24-01-26 \\
                         \hline
+                            R74 & Mostrar al usuario información teórica sobre el cálculo estadístico que se va a realizar. & Docente de Estadística & \baja{BAJO} & 24-01-26 \\
+                        \hline
+                            R75 & Brindar interpretaciones sobre los resultados obtenidos cuando se realicen cálculos. & Docente de Estadística & \media{MEDIO} & 24-01-26 \\
+                        \hline
+                            R76 & Ofrecer información teórica por medio de datos de prueba que puedan ser procesadas por la plataforma. & Docente de Estadística & \baja{BAJO} & 24-01-26 \\
+                        \hline
                 \end{longtable}
 
             \subsubsection{Sprint Retrospective}
@@ -831,7 +837,7 @@
 
     \section{Consolidación de Requisitos}
     
-        Se identificaron un total de 73 requisitos distribuidos en los 5 sprints de elicitación realizados. A continuación, en \ref{tab:table16} se presenta la consolidación organizada por tipo y categoría.
+        Se identificaron un total de 76 requisitos distribuidos en los 5 sprints de elicitación realizados. A continuación, en \ref{tab:table16} se presenta la consolidación organizada por tipo y categoría.
 
         \begin{table}[H]
             \centering
@@ -845,7 +851,7 @@
                 \hline
                     \textbf{Sprint 2} & Benchmarking & 7 requisitos (R47 - R53) \\
                 \hline
-                    \textbf{Sprint 3} & Entrevista a Docente de Estadística & 20 requisitos (R54 - R73) \\
+                    \textbf{Sprint 3} & Entrevista a Docente de Estadística & 23 requisitos (R54 - R76) \\
                 \hline
             \end{tabularx}
         \end{table}
@@ -854,7 +860,7 @@
 
     \section{Matriz de Trazabilidad}
 
-        La matriz de trazabilidad permite rastrear cada requisito desde su fuente (sprint y técnica de elicitación) hasta su categorización, prioridad y justificación. A continuación se presenta una muestra representativa de 23 requisitos clave del proyecto \textit{StatPhi}.
+        La matriz de trazabilidad permite rastrear cada requisito desde su fuente (sprint y técnica de elicitación) hasta su categorización, prioridad y justificación. A continuación se presenta una muestra representativa de 27 requisitos clave del proyecto \textit{StatPhi}.
 
         % Matriz de Trazabilidad
         \begin{longtable}{@{}C{0.05\textwidth} | L{0.25\textwidth} | C{0.10\textwidth} | C{0.1\textwidth} | L{0.19\textwidth} | L{0.19\textwidth}@{}}
@@ -1189,6 +1195,33 @@
                         R35 & Ajustar el cálculo poblacional para muestras y poblaciones. & Funcional & Integrantes del Equipo - Sprint 01 & \baja{BAJO} \\
                     \hline
                         R36 & Ajustar el cálculo de poblaciones para variables cualitativas y cuantitativas. & Funcional & Integrantes del Equipo - Sprint 01 & \baja{BAJO} \\
+                    \hline
+                \end{longtable}
+            
+                \newpage
+
+            \subsubsection{Módulo Funcional 8: Educación Estadística}
+
+                \begin{longtable}{C{0.04\textwidth} | L{0.44\linewidth} | C{0.1\linewidth} | C{0.2\linewidth} | C{0.1\linewidth}}
+                    \caption{Requisitos Módulo Funcional 8: Flexibilidad} \label{tab:table-mod-educacion-estadistica} \\
+
+                    \hline
+                        \multicolumn{5}{c}{\textbf{Educación Estadística}} \\
+                    \hline
+                    \endfirsthead
+
+                    \hline
+                        \textbf{ID} & \textbf{Requisito} & \textbf{Tipo} & \textbf{Fuente / Sprint} & \textbf{Prioridad} \\
+                    \hline
+                    \endhead
+
+                        \textbf{ID} & \textbf{Requisito} & \textbf{Tipo} & \textbf{Fuente / Sprint} & \textbf{Prioridad} \\
+                    \hline
+                        R74 & Mostrar al usuario información teórica sobre el cálculo estadístico que se va a realizar. & Funcional & Entrevista al Docente de Estadística - Sprint 03 & \baja{BAJO} \\
+                    \hline
+                        R75 & Brindar interpretaciones sobre los resultados obtenidos cuando se realicen cálculos. & Funcional & Entrevista al Docente de Estadística - Sprint 03 & \media{MEDIO} \\
+                    \hline
+                        R76 & Ofrecer información teórica por medio de datos de prueba que puedan ser procesadas por la plataforma. & Funcional & Entrevista al Docente de Estadística - Sprint 03 & \baja{BAJO} \\
                     \hline
                 \end{longtable}
 
