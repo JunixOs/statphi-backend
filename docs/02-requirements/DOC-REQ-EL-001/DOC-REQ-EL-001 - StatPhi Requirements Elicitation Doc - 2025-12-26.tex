@@ -144,7 +144,7 @@
 
 \usepackage{colortbl} % Para poder colorear las celdas de las tablas
 
-\newcommand{\docVersion}{4.0.0}
+\newcommand{\docVersion}{5.0.0}
 
 \begin{document}
 
@@ -187,16 +187,15 @@
     \noindent
     \rule{\linewidth}{0.1mm}
     
-    \vspace*{-0.3cm}
-    \tableofcontents
-    \noindent
-    \rule{\linewidth}{0.1mm}
-    
     \vfill
     \begin{center}
         \textsf{\textbf{\footnotesize Tingo María - Perú \\
-        mayo - 2026}}
+        agosto - 2026}}
     \end{center}
+
+    \vspace*{-0.3cm}
+    \tableofcontents
+    \noindent
     
     \newpage
     \listoftables
@@ -221,7 +220,7 @@
         % El primer parametro indica que la tabla ocupe todo el ancho de pagina
         % Los p{} indican un porcentaje del ancho para que la columna la ocupe
         % Aqui uso C{}, el nuevo comando para centrar la columna y ajustar su ancho a un porcentaje
-        \begin{tabularx}{\textwidth}{C{0.1\textwidth} | C{0.1\textwidth} | L{0.3\textwidth} | X} % La X indica que la columna se ajusta al espacio restante
+        \begin{tabularx}{\textwidth}{C{0.05\textwidth} | C{0.1\textwidth} | L{0.3\textwidth} | X} % La X indica que la columna se ajusta al espacio restante
             % NOTA: Siempre procura que todos los numeros sumen entre 0.90 a 0.95 ya que LaTeX añade espacios internos lo que hace que la tabla se pase del ancho y termine deformándose si sobrepasas el 0.95
             \hline
                 \rowcolor{tblHeaderMain01}
@@ -234,6 +233,8 @@
                 \cellcolor{tblRowMain01}3.0.0 & 30/03/2026 & Junior Ordoñez & Modifica formatos y añade división en Épicas. \\
             \hline
                 \cellcolor{tblRowMain01}4.0.0 & 12/06/2026 & Junior Ordoñez & Modifica secciones, añade nuevos requisitos y elimina modularización y Épicas. \\
+            \hline
+                \cellcolor{tblRowMain01}5.0.0 & 03/08/2026 & Junior Ordoñez & Agrega un nuevo sprint para documentar la Revisión por Expertos. Añade nuevos requisitos. \\
             \hline
                 \cellcolor{tblRowMain01} & & & \\
             \hline
@@ -1004,17 +1005,140 @@
 
             \subsubsection{Sprint Planning}
 
-                
+                % Tabla de informacion sobre el Sprint 04
+                \begin{table}[H]
+                    \centering
+                    \caption{Sprint 04 - Sprint Planning}
+                    \label{tab:table-sprint-planning-sprint04}
+                    \begin{tabularx}{\textwidth}{L{0.475\textwidth} | L{0.478\textwidth}}
+                        \hline
+                            \rowcolor{tblHeaderMain01}
+                            \textbf{Elemento} & \textbf{Descripción} \\
+                        \hline
+                            \cellcolor{tblRowMain01}Objetivo & Validar los requerimientos listados y obtener nuevos requerimientos para completar vacíos funcionales. \\
+                        \hline
+                            \cellcolor{tblRowMain01}Duración & 1 semana \\
+                        \hline
+                            \cellcolor{tblRowMain01}Actividades & \begin{itemize}
+                                \item Preparación del material a enviar: 15 min
+                                \item Revisión por parte del experto: 5 días
+                                \item Análisis preliminar de los resultados recibidos: 1 día
+                            \end{itemize} \\
+                        \hline
+                            \cellcolor{tblRowMain01}Participantes & Docente experto y el equipo de desarrollo del sistema. \\
+                        \hline
+                            \cellcolor{tblRowMain01}Herramientas & WhatsApp \\
+                        \hline
+                    \end{tabularx}
+                \end{table}
 
             \subsubsection{Sprint Backlog}
 
+                % Backlog del Sprint 04
+                \begin{table}[H]
+                    \centering
+                    \caption{Sprint 04 - Sprint Backlog}
+                    \label{tab:table-sprint-backlog-sprint04}
+                    \begin{tabularx}{\textwidth}{C{0.05\textwidth} | L{0.2\textwidth} | X | C{0.15\textwidth}}
+                        \hline
+                            \rowcolor{tblHeaderMain01}
+                            \textbf{ID} & \textbf{Tarea} & \textbf{Descripción} & \textbf{Esfuerzo (Puntos 1-10)} \\
+                        \hline
+                            \cellcolor{tblRowMain01}\textbf{SB14} & Coordinar con el experto & Coordinar que elementos o artefactos del proyecto se pueden revisar & 7 \\
+                        \hline
+                            \cellcolor{tblRowMain01}\textbf{SB15} & Preparar material a enviar & Documentar y listar correctamente el material a enviar & 5 \\
+                        \hline
+                            \cellcolor{tblRowMain01}\textbf{SB12} & Ejecutar la revisión & Enviar el material y esperar la respuesta del experto & 4 \\
+                        \hline
+                            \cellcolor{tblRowMain01}\textbf{SB13} & Revisar resultados & Documentar nuevos requerimientos y modificar artefactos bajo observación & 9 \\
+                        \hline
+                    \end{tabularx}
+                \end{table}
+
             \subsubsection{Requisitos Identificados}
+
+                En la \autoref{tab:sprint04-lista-requerimientos} se muestra la lista de requerimientos obtenidos al culminar el Sprint 04.
+                
+                % Tabla con Requisitos Obtenidos para Sprint 03
+                \begin{longtable}{C{0.04\textwidth} | L{0.45\linewidth} | C{0.2\linewidth} | C{0.1\linewidth} | C{0.1\linewidth}}
+                    \caption{Sprint 04 - Lista de Requerimientos} \label{tab:sprint04-lista-requerimientos} \\
+                    
+                        \hline
+                            \rowcolor{tblHeaderMain01}
+                            \textbf{ID} & \textbf{Requisito} & \textbf{Fuente} & \textbf{Prioridad} & \textbf{Fecha} \\
+                        \hline
+                        \endfirsthead
+                        
+                        \hline
+                            \rowcolor{tblHeaderMain01}
+                            \textbf{ID} & \textbf{Requisito} & \textbf{Fuente} & \textbf{Prioridad} & \textbf{Fecha} \\
+                        \hline
+                        \endhead
+
+
+                        \cellcolor{tblRowMain01}\textbf{R83} & Permitir aplicar ponderaciones (weights) en el cálculo de frecuencias. & Docente Experto & \alta{ALTO} & 03-08-2026 \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{R84} & Mostrar porcentaje válido, acumulado y valores perdidos. & Docente Experto & \alta{ALTO} & 03-08-2026 \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{R85} & Permitir filtros antes del cálculo. & Docente Experto & \media{MEDIO} & 03-08-2026 \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{R86} & Exportar tablas directamente a Excel o Word. & Docente Experto & \media{MEDIO} & 03-08-2026 \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{R87} & Calcular Coeficiente de Variación (``CV''), Rango Intercuartílico (``IQR'') y ``MAD''. & Docente Experto & \alta{ALTO} & 03-08-2026 \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{R88} & Detectar valores atípicos automáticamente. & Docente Experto & \alta{ALTO} & 03-08-2026 \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{R89} & Calcular tamaño del efecto. & Docente Experto & \alta{ALTO} & 03-08-2026 \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{R90} & Calcular potencia estadística. & Docente Experto & \media{MEDIO} & 03-08-2026 \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{R91} & Corrección por múltiples comparaciones. & Docente Experto & \media{MEDIO} & 03-08-2026 \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{R92} & Importar datos de ``CSV'', ``SAV'', ``DTA'', ``Parquet'' y ``API''. & Docente Experto & \alta{ALTO} & 03-08-2026 \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{R93} & Perfilamiento automático de datos. & Docente Experto & \alta{ALTO} & 03-08-2026 \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{R94} & Diccionario de datos con información sobre cada variable en el espacio de trabajo. & Docente Experto & \media{MEDIO} & 03-08-2026 \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{R95} & Generar histogramas, boxplots, dispersión y mapas de calor. & Docente Experto & \alta{ALTO} & 03-08-2026 \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{R96} & Gráficos interactivos. & Docente Experto & \media{MEDIO} & 03-08-2026 \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{R97} & Permitir exportar datos en documentos de formato ``HTML'' y ``PPTX''. & Docente Experto & \media{MEDIO} & 03-08-2026 \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{R98} & Guardar proyecto reproducible. & Docente Experto & \alta{ALTO} & 03-08-2026 \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{R99} & Cálculo de tamaño de muestra para diseños probabilísticos. & Docente Experto & \alta{ALTO} & 03-08-2026 \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{R100} & Soporte para muestreo estratificado y conglomerados. & Docente Experto & \alta{ALTO} & 03-08-2026 \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{R101} & Arquitectura de plugins. & Docente Experto & \media{MEDIO} & 03-08-2026 \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{R102} & Indicadores de rendimiento y uso de memoria. & Docente Experto & \media{MEDIO} & 03-08-2026 \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{R103} & Asistente paso a paso para análisis. & Docente Experto & \media{MEDIO} & 03-08-2026 \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{R104} & Autenticación y control por roles. & Docente Experto & \alta{ALTO} & 03-08-2026 \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{R105} & Cifrado de datos. & Docente Experto & \alta{ALTO} & 03-08-2026 \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{R106} & Recuperación automática ante fallos. & Docente Experto & \alta{ALTO} & 03-08-2026 \\
+                    \hline
+                \end{longtable}
 
             \subsubsection{Sprint Retrospective}
 
+                Gracias al apoyo del especialista, se pudo obtener una buena retroalimentación, que nos permitió conocer el estado actual de los requerimientos listados hasta el Sprint 3. Para una próxima revisión se puede solicitar una conversación o entrevista informal al experto para conocer más información sobre algunos puntos negativos que se puedan llegar a observar.
+
+            \subsubsection{Sprint Review}
+
+                La revisión del experto nos ayudó a obtener requerimientos que impulsaran las funcionalidades y características del producto final. 
+
+        \newpage
+
         \subsection{Consolidación de Requisitos}
         
-            Se identificaron un total de 82 requisitos distribuidos en los 3 sprints de elicitación realizados. A continuación, en \ref{tab:table16} se presenta la consolidación organizada por tipo y categoría.
+            Se identificaron un total de 105 requisitos, entre funcionales y no funcionales, distribuidos en los 4 sprints de elicitación realizados. A continuación, en \ref{tab:table-consolidacion-requisitos} se presenta la consolidación organizada por tipo y categoría.
 
             \begin{table}[H]
                 \centering
@@ -1030,6 +1154,8 @@
                         \cellcolor{tblRowMain01}\textbf{Sprint 2} & Benchmarking & 8 requisitos (R52 - R59) \\
                     \hline
                         \cellcolor{tblRowMain01}\textbf{Sprint 3} & Entrevista a Docente de Estadística & 23 requisitos (R60 - R82) \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{Sprint 4} & Revisión por Expertos & 24 requisitos (R83 - R106) \\
                     \hline
                 \end{tabularx}
             \end{table}
