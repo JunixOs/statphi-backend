@@ -31,13 +31,13 @@
 \addto\captionsspanish{\renewcommand{\contentsname}{\small{Contenido}}}
 
 % Cambiar el color de las entradas de sección y subsección
-\renewcommand{\cftsecfont}{\color{azul}\small}       % sección
-\renewcommand{\cftsubsecfont}{\color{azul}\small}    % subsección
-\renewcommand{\cftsubsubsecfont}{\color{azul}\small}    % página subsubsección
+\renewcommand{\cftsecfont}{\color{textColor01}\small}       % sección
+\renewcommand{\cftsubsecfont}{\color{textColor02}\small}    % subsección
+\renewcommand{\cftsubsubsecfont}{\color{textColor02}\small}    % página subsubsección
 % Cambiar el color de los números de página
-\renewcommand{\cftsecpagefont}{\color{azul}\small}       % página sección
-\renewcommand{\cftsubsecpagefont}{\color{azul}\small}    % página subsección
-\renewcommand{\cftsubsubsecpagefont}{\color{azul}\small}    % página subsubsección
+\renewcommand{\cftsecpagefont}{\color{textColor01}\small}       % página sección
+\renewcommand{\cftsubsecpagefont}{\color{textColor02}\small}    % página subsección
+\renewcommand{\cftsubsubsecpagefont}{\color{textColor02}\small}    % página subsubsección
 
 % Ajusta el espaciado entre entradas
 \setlength{\cftbeforesecskip}{1pt}
@@ -91,10 +91,16 @@
 
 \usepackage{xcolor}
 \definecolor{azul}{rgb}{0.17 , 0.49 , 0.69}
-\definecolor{tblHeaderMain01}{gray}{0.6} % Gris neutro para documentacion, encabezado
-\definecolor{tblHeaderMain02}{gray}{0.75} % Gris neutro para documentacion, encabezado
-\definecolor{tblRowMain01}{gray}{0.9} % Gris neutro para documentacion, filas
-\definecolor{tblRowMain02}{gray}{0.95} % Gris neutro para documentacion, filas
+\definecolor{tblHeaderMain01}{HTML}{DF5020} % Gris neutro para documentacion, encabezado
+\definecolor{tblHeaderMain02}{HTML}{E56F48} % Gris neutro para documentacion, encabezado
+\definecolor{tblRowMain01}{HTML}{F0AE98} % Gris neutro para documentacion, filas
+\definecolor{tblRowMain02}{HTML}{F6CEC1} % Gris neutro para documentacion, filas
+
+\definecolor{textColor01}{HTML}{DF5020} % color de texto principal
+\definecolor{textColor02}{HTML}{E56F48} % color de texto secundario
+\definecolor{textColor03}{HTML}{F0AE98} % color de texto terciario
+
+\definecolor{docCategoryBaseColor}{HTML}{7C2D12}
 
 \usepackage{titlesec} % Para modificar los titulos
 \titleformat*{\subsection}{\bfseries} % Texto de seccion unicamente en negrita
@@ -143,8 +149,9 @@
 }
 
 \usepackage{colortbl} % Para poder colorear las celdas de las tablas
+\usepackage{tikz}
 
-\newcommand{\docVersion}{5.0.0}
+\newcommand{\docVersion}{5.0.1}
 
 \begin{document}
 
@@ -154,49 +161,82 @@
     \fancyhead{}
     \fancyfoot{}
 
-    % Titulo en la parte superior del documento
-    \begin{center}
-        \textbf{\Large Documento de Elicitación} \\[0.1cm]    
-    \end{center}
-    
-    \vspace*{-0.4cm}
-    \noindent
-    \rule{\linewidth}{0.1mm}
-    
-    % Portada del Documento
-    \begin{table}[H]
-        \raggedright
-        \resizebox{\linewidth}{!}{
-            \begin{tabular}{ll}
-                \begin{minipage}{0.6\linewidth}
-                    \begin{flushleft} % Alineacion del texto a la izquierda
-                        {\small \textbf{Autor: } Ordoñez Silva, Junior \\[0.1cm]
-                        \textbf{Nombre del Proyecto: } StatPhi \\[0.1cm]
-                        \textbf{Version: } \docVersion \\[0.1cm]}
-                    \end{flushleft}
-                \end{minipage} & \begin{minipage}{0.4\linewidth}
-                    \begin{flushright} % Alineacion del logo a la derecha
-                        \includegraphics[width=0.2\linewidth , height=0.2\textwidth , keepaspectratio]{../../100-global-resources/statphi-logo.png}
-                    \end{flushright}
-                \end{minipage} \\
-            \end{tabular}
-        }
-    \end{table}
+    \usetikzlibrary{backgrounds}
 
-    \vspace*{-0.3cm}
-    \noindent
-    \rule{\linewidth}{0.1mm}
-    
-    \vfill
-    \begin{center}
-        \textsf{\textbf{\footnotesize Tingo María - Perú \\
-        agosto - 2026}}
-    \end{center}
+    \pgfdeclarelayer{background}
+    \pgfdeclarelayer{foreground}
 
-    \vspace*{-0.3cm}
+    \pgfsetlayers{background,main,foreground}
+
+    \raggedright
+
+    % ========================= PORTADA =========================
+    % usar shift={(current page.center)} para mover el origen
+    % de coordenadas al centro de la hoja
+    \begin{tikzpicture}[remember picture, overlay, shift={(current page.center)}]
+        \begin{pgfonlayer}{foreground}
+            % Logo de StatPhi
+            \node at (-8.3 , 12) {\includegraphics[width=2.5cm , height=2.5cm , keepaspectratio]{../../100-global-resources/statphi-logo.png}};
+
+            % \draw[gris-box , fill=gris-box] (-6.8 , 13) rectangle (0.2 , 11); % Cuadro para testear la posicion del texto
+            \node at (-3.3 , 12) [align=justify, text width=7cm] {%
+                \textbf{\textrm{\LARGE StatPhi}} \\[0.5mm]
+                \textbf{\textrm{\LARGE Statistical Calculation App}}
+            };
+
+            % Bloque verde en el fondo de la pagina
+            \draw[docCategoryBaseColor , fill=docCategoryBaseColor] (-11 , -13.8) rectangle (11 , -15);
+        \end{pgfonlayer}
+
+        \begin{pgfonlayer}{main}
+            % \draw[gris-box , fill=gris-box] (-4.5 , 7) rectangle (4.5 , 6.3);
+            \node at (0 , 6.65) [align=center, text width=18cm] {%
+                \Large \textcolor{docCategoryBaseColor}{
+                \textsc{\textbf{DOC-REQ-EL-001}}} \\[0.5mm]
+                \Large \textcolor{docCategoryBaseColor}{
+                \textsc{\textbf{Requirements Elicitation Document}}}
+            };
+
+            % \draw[gris-box , fill=gris-box] (-4.5 , 5.6) rectangle (4.5 , 4.9);
+            \node at (0 , 5.25) {\textsf{ORDO\~{N}EZ JUNIOR}};
+
+
+            % \draw[gris-box , fill=gris-box] (-4.5 , 0.3) rectangle (4.5 , -0.4);
+            \node at (0 , -2.05) {\Large Requirements Documentation};
+            
+            % \draw[gris-box , fill=gris-box] (-5 , -0.9) rectangle (5 , -1.6);
+            
+            % \draw[gris-box , fill=gris-box] (-4.5 , -2.5) rectangle (4.5 , -5);
+            \node at (0 , -3.75) [align=center, text width=9cm] {%
+                \Large \textbf{\textsf{Estado:}} \\[0.5mm]
+                \Large APPROVED
+            };
+            
+            % \draw[gris-box , fill=gris-box] (-6 , -5.7) rectangle (6 , -7.1);
+            \node at (0 , -5.85) [align=center, text width=16cm] {%
+                \Large \textbf{\textsf{Versión:}} \\[0.5mm]
+                \Large \docVersion
+            };
+
+            % \draw[gris-box , fill=gris-box] (-4.5 , -7.6) rectangle (4.5 , -8.3);
+            \node at (0 , -7.95) [align=center, text width=12cm] {%
+                \large \textit{\textbf{Tingo María \- Perú}} \\[0.5mm]
+                \large \textit{\textbf{22 de diciembre de 2026}}
+            };
+        \end{pgfonlayer}
+
+        \begin{pgfonlayer}{background}
+            % Icono pero en el fondo de todos los elementos, con opacidad
+            \node[opacity=0.1] at (4 , -7) {\includegraphics[width=25cm , height=25cm , keepaspectratio]{../../100-global-resources/icons-sdlc/O_Requirements/73_elicitation-positive.png}};
+        \end{pgfonlayer}
+
+    \end{tikzpicture}
+    % ========================= PORTADA =========================
+
+    \newpage
     \tableofcontents
-    \noindent
-    
+    \newpage
+
     \newpage
     \listoftables
     \newpage
@@ -208,7 +248,7 @@
     
     \fancyfoot[C]{\thepage}
     \lhead[]{\textsf{\textit{Junior Ordoñez}}}
-    \rhead[]{\textsf{\textit{Documento de Elicitación v\docVersion}}}
+    \rhead[]{\textsf{\textit{DOC-REQ-EL-001 - v\docVersion}}}
 
     \section{Cuadro de Versiones}
 
@@ -220,7 +260,7 @@
         % El primer parametro indica que la tabla ocupe todo el ancho de pagina
         % Los p{} indican un porcentaje del ancho para que la columna la ocupe
         % Aqui uso C{}, el nuevo comando para centrar la columna y ajustar su ancho a un porcentaje
-        \begin{tabularx}{\textwidth}{C{0.05\textwidth} | C{0.1\textwidth} | L{0.3\textwidth} | X} % La X indica que la columna se ajusta al espacio restante
+        \begin{tabularx}{\textwidth}{C{0.1\textwidth} | C{0.1\textwidth} | L{0.3\textwidth} | X} % La X indica que la columna se ajusta al espacio restante
             % NOTA: Siempre procura que todos los numeros sumen entre 0.90 a 0.95 ya que LaTeX añade espacios internos lo que hace que la tabla se pase del ancho y termine deformándose si sobrepasas el 0.95
             \hline
                 \rowcolor{tblHeaderMain01}
@@ -236,7 +276,7 @@
             \hline
                 \cellcolor{tblRowMain01}5.0.0 & 03/08/2026 & Junior Ordoñez & Agrega un nuevo sprint para documentar la Revisión por Expertos. Añade nuevos requisitos. \\
             \hline
-                \cellcolor{tblRowMain01} & & & \\
+                \cellcolor{tblRowMain01}5.0.1 & 22/12/2026 & Junior Ordoñez & Modifica el aspecto del documento, manteniendo el contenido original. \\
             \hline
                 \cellcolor{tblRowMain01} & & & \\
             \hline
