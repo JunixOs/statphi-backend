@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="128" height="128">
+  <rect width="24" height="24" rx="5" fill="#FFFFFF"/>
+  <g transform="translate(3 3) scale(0.75)" stroke="#4D7C0F" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round">
+    <polyline points="12,4 12,20" fill="none"/>
+    <polyline points="7.5,20 16.5,20" fill="none"/>
+    <polyline points="5,7 19,7" fill="none"/>
+    <polyline points="5,7 2.8,14.5" fill="none"/>
+    <polyline points="5,7 7.2,14.5" fill="none"/>
+    <path d="M7.2 14.5A2.2 1.8 0 0 1 2.8 14.5" fill="none"/>
+    <polyline points="19,7 16.8,14.5" fill="none"/>
+    <polyline points="19,7 21.2,14.5" fill="none"/>
+    <path d="M21.2 14.5A2.2 1.8 0 0 1 16.8 14.5" fill="none"/>
+  </g>
+</svg>
