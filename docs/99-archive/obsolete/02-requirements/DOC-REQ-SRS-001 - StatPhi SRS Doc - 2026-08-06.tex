@@ -1,0 +1,1295 @@
+\documentclass[10pt,a4paper]{article}
+
+% ================================ Paquetes escenciales y basicos ================================
+\usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{amssymb}
+\usepackage{graphicx}
+\usepackage[left=1.275cm , right=1.275cm , top=2.50cm , bottom=2.00cm]{geometry}
+% ================================ Paquetes escenciales y basicos ================================
+
+\usepackage{float}
+\usepackage{fontspec} % Para usar fuentes del sistema
+\setmainfont{Times New Roman} % Configura Times New Roman como fuente principal
+\setsansfont{Times New Roman} % Configura Times New Roman como fuente serif \textsf{}
+
+\usepackage{fancyhdr} % Para texto en encabezados de pagina
+\renewcommand{\headrulewidth}{0pt} % Modificamos el head
+\renewcommand{\footrulewidth}{0pt} % Modificamos el foot
+\renewcommand{\headrulewidth}{0.6mm}
+
+\usepackage{tocloft} % Para modificar la tabla de contenido
+\usepackage{etoolbox}
+\usepackage[hidelinks]{hyperref} % Para enlaces y referencias, y para evitar que se muestre un cuadro rojo en los enlaces
+\usepackage{cleveref} % Para referencias
+
+% ================================ Modificar TOC ================================
+% Cambia el título
+\addto\captionsspanish{\renewcommand{\contentsname}{\small{Contenido}}}
+
+% Cambiar el color de las entradas de sección y subsección
+\renewcommand{\cftsecfont}{\color{azul}\small}       % sección
+\renewcommand{\cftsubsecfont}{\color{azul}\small}    % subsección
+\renewcommand{\cftsubsubsecfont}{\color{azul}\small}    % página subsubsección
+% Cambiar el color de los números de página
+\renewcommand{\cftsecpagefont}{\color{azul}\small}       % página sección
+\renewcommand{\cftsubsecpagefont}{\color{azul}\small}    % página subsección
+\renewcommand{\cftsubsubsecpagefont}{\color{azul}\small}    % página subsubsección
+
+% Ajusta el espaciado entre entradas
+\setlength{\cftbeforesecskip}{1pt}
+\setlength{\cftbeforesubsecskip}{1pt}
+\setlength{\cftbeforesubsubsecskip}{1pt}
+
+% Sangrías personalizadas
+\setlength{\cftsecindent}{0pt}        % Secciones sin sangría
+\setlength{\cftsubsecindent}{20pt}    % Subseciones con 20pt de sangría
+\setlength{\cftsubsubsecindent}{40pt} % Subsubsecciones con 40pt de sangría
+
+% Ajusta los puntos de relleno
+\renewcommand{\cftsecleader}{\cftdotfill{\cftdotsep}}
+\renewcommand{\cftsubsecleader}{\cftdotfill{\cftdotsep}}
+% Ajusta la separación de los puntos en la tabla de contenidos
+\renewcommand{\cftdotsep}{1}
+
+% Ajusta la sangría
+\setlength{\cftsecindent}{0pt}
+\setlength{\cftsubsecindent}{20pt}
+% ================================ Modificar TOC ================================
+
+\usepackage{multirow} % Para poder unir celdas en una tabla
+
+\renewcommand{\arraystretch}{1.4} % Ajustar el padding vertical en las celdas de las tablas
+
+\usepackage{caption} % Para configurar titulo y descripcion de tablas y figuras
+\captionsetup[table]{
+    labelfont=bf,        % "Tabla X" en negrita
+    textfont=normalfont, % Texto normal
+    justification=raggedright, % Alineado a la izquierda
+    singlelinecheck=false,      % Para que también las captions cortas se alineen a la izquierda
+    position=top,        % Coloca la caption arriba de la tabla
+    labelsep=newline % Añadir nueva lines entre Tavla X y caption
+}
+\addto\captionsspanish{\renewcommand{\tablename}{\textbf{Tabla}}} % cambia Cuadro -> Tabla cuanto uso "label" en una tabla
+
+\usepackage{enumitem} % Para configuacion de begin{itemize}
+
+\usepackage{tabularx} % Permite tablas mas estrticas y personalizables
+\usepackage{array} % Para alineacion de texto en celdas de una tabla
+% ================================ Columnas Personalizadas ================================
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}m{#1}} % Alineacion Izquierda (al usar m{} en lugar de p{} le digo que centre tambien verticalmente)    
+\newcolumntype{C}[1]{>{\centering\arraybackslash}m{#1}} % Alineacion Centro
+\newcolumntype{R}[1]{>{\raggedleft\arraybackslash}m{#1}} % Alineacion Derecha
+
+\renewcommand\tabularxcolumn[1]{m{#1}} % redefinir X usando m{} internamente para centrado vertical
+\newcolumntype{Y}{>{\centering\arraybackslash}X} % Alineacion Centrada Flexible
+\newcolumntype{V}[1]{>{\centering\arraybackslash}m{#1}} % Alineacion vertical
+
+% Comando para centrar header de tabla afectado con L, R, X o Y
+\newcommand{\centeringTblHeaderContent}[1]{\multicolumn{1}{c|}{\textbf{#1}}}
+% ================================ Columnas Personalizadas ================================
+
+\usepackage{setspace} % Para controlar el interlineado del texto
+
+\usepackage{xcolor}
+\definecolor{azul}{rgb}{0.17 , 0.49 , 0.69}
+\definecolor{tblHeaderMain01}{gray}{0.6} % Gris neutro para documentacion, encabezado
+\definecolor{tblHeaderMain02}{gray}{0.75} % Gris neutro para documentacion, encabezado
+\definecolor{tblRowMain01}{gray}{0.9} % Gris neutro para documentacion, filas
+\definecolor{tblRowMain02}{gray}{0.95} % Gris neutro para documentacion, filas
+
+\usepackage{titlesec} % Para modificar los titulos
+\titleformat*{\subsection}{\bfseries} % Texto de seccion unicamente en negrita
+\titleformat*{\subsubsection}{\bfseries\itshape} % Texto de subseccion en negrita e italic
+
+\setlength{\tabcolsep}{6pt} % (opcional) reduce padding horizontal
+
+\usepackage{longtable} % Para tablas que se extienden por mas de una pagina
+
+% ================== Color para Priorizacion Alta, Media y Baja ==================
+% Colores princiaples para prioridades
+\definecolor{prioridadAlta}{RGB}{192,0,0}     % rojo fuerte
+\definecolor{prioridadMedia}{RGB}{230,120,0}  % naranja
+\definecolor{prioridadBaja}{RGB}{0,128,0}     % verde
+
+% Colores para texto
+\definecolor{prioridadAltaText}{HTML}{FFFFFF}
+\definecolor{prioridadMediaText}{HTML}{000000}
+\definecolor{prioridadBajaText}{HTML}{000000}
+
+% Comandos personalizados para prioridades
+\newcommand{\alta}[1]{\textcolor{prioridadAlta}{\textbf{#1}}}
+\newcommand{\media}[1]{\textcolor{prioridadMedia}{\textbf{#1}}}
+\newcommand{\baja}[1]{\textcolor{prioridadBaja}{#1}}
+
+\newcommand{\textPrioritizeAlta}[1]{\textcolor{prioridadAlta}{\textbf{#1}}}
+\newcommand{\textPrioritizeMedia}[1]{\textcolor{prioridadMedia}{\textbf{#1}}}
+\newcommand{\textPrioritizeBaja}[1]{\textcolor{prioridadBaja}{#1}}
+
+% Comandos de celda personalizados para prioridades
+\newcommand{\tblCellPrioritizeAlta}[1]{
+    \cellcolor{prioridadAlta}\textcolor{prioridadAltaText}{\textbf{#1}}
+}
+\newcommand{\tblCellPrioritizeMedia}[1]{
+    \cellcolor{prioridadMedia}\textcolor{prioridadMediaText}{\textbf{#1}}
+}
+\newcommand{\tblCellPrioritizeBaja}[1]{
+    \cellcolor{prioridadBaja}\textcolor{prioridadBajaText}{#1}
+}
+% ================== Color para Priorizacion Alta, Media y Baja ==================
+
+\usepackage{colortbl} % Para poder colorear las celdas de las tablas
+
+% ================== Color para Priorizacion MoSCoW ==================
+% Colores principales
+\definecolor{moscowMust}{HTML}{E74C3C}
+\definecolor{moscowShould}{HTML}{F1C40F}
+\definecolor{moscowCould}{HTML}{3498DB}
+\definecolor{moscowWont}{HTML}{95A5A6}
+
+% Texto
+\definecolor{moscowMustText}{HTML}{FFFFFF}
+\definecolor{moscowShouldText}{HTML}{000000}
+\definecolor{moscowCouldText}{HTML}{FFFFFF}
+\definecolor{moscowWontText}{HTML}{FFFFFF}
+
+\newcommand{\textMoscowMust}[1]{\textcolor{moscowMust}{\textbf{#1}}}
+\newcommand{\textMoscowShould}[1]{\textcolor{moscowShould}{\textbf{#1}}}
+\newcommand{\textMoscowCould}[1]{\textcolor{moscowCould}{\textbf{#1}}}
+\newcommand{\textMoscowWont}[1]{\textcolor{moscowWont}{\textbf{#1}}}
+
+\newcommand{\tblCellMoscowMust}{
+    \cellcolor{moscowMust}\textcolor{moscowMustText}{\textbf{\textbf{Must}}}
+}
+\newcommand{\tblCellMoscowShould}{
+    \cellcolor{moscowShould}\textcolor{moscowShouldText}{\textbf{\textbf{Should}}}
+}
+\newcommand{\tblCellMoscowCould}{
+    \cellcolor{moscowCould}\textcolor{moscowCouldText}{\textbf{Could}}
+}
+\newcommand{\tblCellMoscowWont}{
+    \cellcolor{moscowWont}\textcolor{moscowWontText}{\textbf{Won't}}
+}
+% ================== Color para Priorizacion MoSCoW ==================
+
+% ================== Colores de Refinamiento ==================
+
+% Fondo
+\definecolor{refinementBlocking}{HTML}{E74C3C}
+\definecolor{refinementDelegable}{HTML}{F1C40F}
+\definecolor{refinementPostponable}{HTML}{3498DB}
+
+% Texto
+\definecolor{refinementBlockingText}{HTML}{FFFFFF}
+\definecolor{refinementDelegableText}{HTML}{000000}
+\definecolor{refinementPostponableText}{HTML}{FFFFFF}
+
+\newcommand{\textRefinementBlocking}[1]{\textcolor{refinementBlocking}{\textbf{#1}}}
+\newcommand{\textRefinementDelegable}[1]{\textcolor{refinementDelegable}{\textbf{#1}}}
+\newcommand{\textRefinementPostponable}[1]{\textcolor{refinementPostponable}{\textbf{#1}}}
+
+\newcommand{\tblCellRefinementBlocking}[1]{
+    \cellcolor{refinementBlocking}\textcolor{refinementBlockingText}{\textbf{#1}}
+}
+\newcommand{\tblCellRefinementDelegable}[1]{
+    \cellcolor{refinementDelegable}\textcolor{refinementDelegableText}{\textbf{#1}}
+}
+\newcommand{\tblCellRefinementPostponable}[1]{
+    \cellcolor{refinementPostponable}\textcolor{refinementPostponableText}{#1}
+}
+% ================== Colores de Refinamiento ==================
+
+\begin{document}
+
+    \onehalfspacing % Interlineado 1.5 a todo el texto del documento
+    \pagenumbering{gobble} % Desactivar numeracion de portada e indice
+
+    \fancyhead{}
+    \fancyfoot{}
+
+    % Titulo en la parte superior del documento
+    \begin{center}
+        \textbf{\Large Documento de Análisis de Requisitos} \\[0.1cm]
+    \end{center}
+
+    \vspace*{-0.4cm}
+    \noindent
+    \rule{\linewidth}{0.1mm}
+
+    % Portada del Documento
+    \begin{table}[H]
+        \raggedright
+        \resizebox{\linewidth}{!}{
+            \begin{tabular}{ll}
+                \begin{minipage}{0.6\linewidth}
+                    \begin{flushleft} % Alineacion del texto a la izquierda
+                        {\small \textbf{Autor: } Ordoñez Silva, Yonel Junior \\[0.1cm]
+                        \textbf{Nombre del Proyecto: } StatPhi \\[0.1cm]
+                        \textbf{Version: } 1.0 \\[0.1cm]}
+                    \end{flushleft}
+                \end{minipage} & \begin{minipage}{0.4\linewidth}
+                    \begin{flushright} % Alineacion del logo a la derecha
+                        \includegraphics[width=0.2\linewidth , height=0.2\textwidth , keepaspectratio]{../../../../global-resources/icon.png}
+                    \end{flushright}
+                \end{minipage} \\
+            \end{tabular}
+        }
+    \end{table}
+
+    \vspace*{-0.3cm}
+    \noindent
+    \rule{\linewidth}{0.1mm}
+
+    \vfill
+    \begin{center}
+        \textsf{\textbf{\footnotesize Tingo María - Perú \\
+        mayo - 2026}}
+    \end{center}
+
+    \newpage
+    \tableofcontents
+    \noindent
+    \newpage
+
+    \newpage
+    \listoftables
+    \newpage
+
+    \pagestyle{fancy}
+    \pagenumbering{arabic} % Activar numeracion de nuevo
+    \setcounter{page}{1} % Activar para que comienze en 1
+    \fancyfoot[R]{ }
+
+    \fancyfoot[C]{\thepage}
+    \lhead[]{\textsf{\textit{Yonel Junior Ordoñez}}}
+    \rhead[]{\textsf{\textit{Documento de Análisis de Requisitos v1.0}}}
+
+    \section{Cuadro de Versiones}
+
+        % Cuadro de Versiones del Documento de Analisis
+        \begin{table}[H]
+            \centering
+            \caption{Cuadro de Versiones}
+            \label{tab:tabla-cuadro-versiones}
+            % El primer parametro indica que la tabla ocupe todo el ancho de pagina
+            % Los p{} indican un porcentaje del ancho para que la columna la ocupe
+            % Aqui uso C{}, el nuevo comando para centrar la columna y ajustar su ancho a un porcentaje
+            \begin{tabularx}{\textwidth}{C{0.05\textwidth} | C{0.1\textwidth} L{0.3\textwidth} X} % La X indica que la columna se ajusta al espacio restante
+                % NOTA: Siempre procura que todos los numeros sumen entre 0.90 a 0.95 ya que LaTeX añade espacios internos lo que hace que la tabla se pase del ancho y termine deformándose si sobrepasas el 0.95
+                \hline
+                    \rowcolor{tblHeaderMain01}
+                    \textbf{N} & \textbf{Fecha} & \textbf{Descripción} & \textbf{Autor (es)} \\
+                \hline
+                    \cellcolor{tblRowMain01}0 & 30/04/2026 & Versión 1.0 & Junior Ordoñez \\
+                    \cellcolor{tblRowMain01}1 & & & \\
+                    \cellcolor{tblRowMain01}2 & & & \\
+                    \cellcolor{tblRowMain01}3 & & & \\
+                    \cellcolor{tblRowMain01}4 & & & \\
+                    \cellcolor{tblRowMain01}5 & & & \\
+                    \cellcolor{tblRowMain01}6 & & & \\
+                    \cellcolor{tblRowMain01}7 & & & \\
+                    \cellcolor{tblRowMain01}8 & & & \\
+                    \cellcolor{tblRowMain01}9 & & & \\
+                    \cellcolor{tblRowMain01}10 & & & \\
+                \hline
+            \end{tabularx}
+        \end{table}
+
+    \newpage
+
+    \section{Introducción}
+        \subsection{Propósito}
+
+            El presente documento tiene como objetivo analizar y refinar los requisitos obtenidos durante la fase de elicitación del sistema \textit{StatPhi}, asegurando su claridad, consistencia y viabilidad antes de su especificación formal.
+
+        \subsection{Alcance}
+
+            El sistema \textit{StatPhi} permitirá a los usuarios ingresar datos estadísticos, procesarlos y obtener resultados como medidas de resumen, gráficos y exportación de resultados.
+
+        \subsection{Definiciones}
+
+            \begin{itemize}
+                \item \textbf{Usuario:} Persona que utiliza el sistema.
+                \item \textbf{Dataset:} Conjunto de datos ingresados por el usuario.
+                \item \textbf{Medidas de resumen:} Valores numéricos o categóricos que sintetizan un conjunto de datos para facilitar su interpretación y análisis estadístico.
+                \item \textbf{Estadística Descriptiva}: Rama de la estadística que recolecta, organiza, resume y presenta conjuntos de datos numéricos para facilitar su interpretación.
+                \item \textbf{Estadística Inferencial}: Rama de la estadística que permite realizar deducciones, generalizaciones, predicciones o conclusiones sobre una población total a partir del análisis de una muestra representativa.
+            \end{itemize}
+
+    \newpage
+    
+    \section{Visión del Sistema}
+
+        El sistema de cálculo estadístico \textbf{StatPhi} será una plataforma web y desktop reconocida localmente en el ámbito educativo e institucional, brindando a los estudiantes una forma sencilla de comprender y aplicar fórmulas y conceptos estadísticos durante su formación secundaria y profesional, además de proporcionar a los docentes investigadores y/o educadores una herramienta para potenciar cálculos masivos y sesiones educativas.
+
+    \newpage
+
+    \section{Descripción del Problema}
+        
+        \subsection{Situación Actual}
+
+            Actualmente, cuando los estudiantes necesitan aplicar cálculos estadísticos sobre un conjunto de datos, esto con fines educativos o de investigación, muchas veces tienen que recurrir a programas o muy especializados como SPSS o Python, los cuales no son muy amigables con el usuario primerizo y requieren de tiempo para aprender a usar sus funciones de forma correcta, o programas muy sencillos de usar pero limitados en cuanto a potencia y funciones como lo vendría a ser Excel.
+            
+            Por otra parte, los docentes investigadores y/o educadores sufren del mismo problema, la falta de herramientas potentes fáciles de usar para analizar estadísticamente sus datos, además de la falta de recursos que permitan la enseñanza de temas relacionados con la estadística, con un enfoque teórico y práctico.
+
+        \subsection{Necesidad}
+
+            \begin{itemize}
+                \item \textbf{Estudiantes:} Analizar de forma rápida sus datos, aprender conceptos de estadística de forma práctica.
+                \item \textbf{Docentes Educadores:} Mejorar la enseñanza de la estadística.
+                \item \textbf{Docentes Investigadores:} Analizar de forma sencilla gran cantidad de datos, obtener resultados fiables.
+            \end{itemize}
+
+            De forma general, necesitan evitar perder tiempo aprendiendo tecnologías especializadas para el análisis estadístico de los datos.
+
+        \subsection{Propuesta de Valor}
+
+            \begin{itemize}
+                \item Interfaz sencilla y amigable.
+                \item Curva de aprendizaje baja.
+                \item Explicación de conceptos y temas estadísticos.
+                \item Demostración de conceptos y temas estadísticos con datos reales.
+                \item Soporte para análisis de datos masivos.
+            \end{itemize}
+
+    \newpage
+
+    \section{Stakeholders}
+
+        \begin{table}[H]
+            \centering
+            \caption{Stakeholders Identificados}
+            \label{tab:id-stkh}
+            \begin{tabularx}{\textwidth}{C{0.2\textwidth} | X | C{0.15\textwidth}}
+                \hline
+                    \rowcolor{tblHeaderMain01}
+                    \textbf{Stakeholder} & \textbf{Descripción} & \textbf{Importancia (MoSCoW)} \\
+                \hline
+                    \textbf{Estudiantes de Estadística} & Alumno que estudia la carrera de estadística o que lleva el curso de estadística como parte de su plan de estudios. & Should \\
+                \hline
+                    \textbf{Profesores de Estadística} & Docentes que imparten el curso de estadística. & Must \\
+                \hline
+                    \textbf{Profesores de Matemática} & Docentes que enseñan cursos de matemática, pero que en algún momento tienen que adentrar en la estadística. & Could \\
+                \hline
+                    \textbf{Docentes Investigadores} & Docentes que están realizando investigaciones que involucran análisis estadísticos exhaustivos. & Could \\
+                \hline
+                    \textbf{Estudiantes Investigadores} & Estudiantes que comienzan a investigar por su cuenta y requieren ayuda en el análisis estadístico. & Should \\
+                \hline
+                    \textbf{Institutos} & Necesitan enseñar cursos sobre estadística. & Won't \\
+                \hline
+            \end{tabularx}
+        \end{table}
+
+    \newpage
+    
+
+    \section{Análisis de Requisitos Duplicados}
+
+        % QUESTION: ¿Se deberia separar esta seccion en un documento aparte e incluir aqui solo req. duplicados relevantes?
+
+        \begin{longtable}{C{0.05\textwidth} | L{0.565\textwidth} | C{0.11\textwidth} | C{0.18\textwidth}}
+            \caption{Análisis de Requisitos Duplicados}\label{tab:table-analisis-requisitos-duplicados} \\
+
+            \hline
+                \rowcolor{tblHeaderMain01}
+                \textbf{ID} & \textbf{Descripción} & \textbf{Duplicado con} & \textbf{Acción}\\
+            \hline
+            \endfirsthead
+
+            \hline
+                \rowcolor{tblHeaderMain01}
+                \textbf{ID} & \textbf{Descripción} & \textbf{Estado} & \textbf{Acción}\\
+            \hline
+            \endhead
+
+                \cellcolor{tblRowMain01}\textbf{R10} & Se debe poder ajustar el nivel de precisión de decimales para las frecuencias obtenidas. & Duplicado con \textbf{\textit{R45}} y \textbf{\textit{R46}}. & Refinar y unificar con \textbf{\textit{R45}} y \textbf{\textit{R46}}. \\
+            \hline
+                \cellcolor{tblRowMain01}\textbf{R45} & Se debe poder ajustar el nivel de precisión de decimales para las medidas de resumen obtenidas. & Duplicado con \textbf{\textit{R46}} y \textbf{\textit{R10}} & Eliminar y unificar con \textbf{\textit{R10}}. \\
+            \hline
+                \cellcolor{tblRowMain01}\textbf{R46} & Se debe poder ajustar el nivel de precisión de decimales para los resultados de las pruebas de hipótesis. & Duplicado con \textbf{\textit{R45}} y \textbf{\textit{R10}} & Eliminar y unificar con \textbf{\textit{R10}}. \\
+            \hline
+
+                \cellcolor{tblRowMain01}\textbf{R44} & Permitir al usuario ingresar valores para una prueba de hipótesis y contrastarla de forma gráfica. & Posible duplicado con \textbf{\textit{R43}} & Refinar o fusionar con \textbf{\textit{R43}}. \\
+            \hline
+
+                \cellcolor{tblRowMain01}\textbf{R57} & Permitir la conexión con bases de datos para extraer datos. & Duplicado con \textbf{\textit{R60}} & Refinar. \\
+            \hline
+                \cellcolor{tblRowMain01}\textbf{R59} & Importar datos de archivos (Excel, CSV y de texto plano). & Duplicado con \textbf{\textit{R60}} & Refinar. \\
+            \hline
+                \cellcolor{tblRowMain01}\textbf{R92} & Importar datos de ``CSV'', ``SAV'', ``DTA'', “Parquet” y ``API''. & Duplicado con \textbf{\textit{R59}} y \textbf{\textit{R60}} & Refinar. \\
+            \hline
+                \cellcolor{tblRowMain01}\textbf{R60} & Permitir importar datos desde fuentes externas, como hojas de cálculo o conexiones a bases de datos. & Duplicado con \textbf{\textit{R57}} y \textbf{\textit{R59}} & Eliminar y reemplazar por \textbf{\textit{R57}}, \textbf{\textit{R59}} y \textbf{\textit{R92}} que son más específicos. \\
+            \hline
+
+                \cellcolor{tblRowMain01}\textbf{R64} & Sí hay múltiples variables diferentes, mostrar una vista individual con las frecuencias obtenidas para cada uno. & Duplicado con \textbf{\textit{R75}} y \textbf{\textit{R76}} & Eliminar y unificar en \textbf{\textit{R75}}. \\
+            \hline
+                \cellcolor{tblRowMain01}\textbf{R75} & Sí hay múltiples variables diferentes, mostrar una vista individual con las medidas de resumen obtenidas para cada uno. & Duplicado con \textbf{\textit{R64}} y \textbf{\textit{R76}} & Refinar y unificar con \textbf{\textit{R64}} y \textbf{\textit{R76}}. \\
+            \hline
+                \cellcolor{tblRowMain01}\textbf{R76} & Si se realizan múltiples pruebas a la vez, mostrar una vista individual con los resultados obtenidos para cada uno. & Duplicado con \textbf{\textit{R64}} y \textbf{\textit{R75}} & Eliminar y unificar con \textbf{\textit{R75}}. \\
+            \hline
+
+                \cellcolor{tblRowMain01}\textbf{R78} & Validar que los datos estén en formato correcto antes de cualquier cálculo de medidas de resumen. & Duplicado con \textbf{\textit{R79}} & Refinar y unificar con \textbf{\textit{R79}}. \\
+            \hline
+                \cellcolor{tblRowMain01}\textbf{R79} & Validar que los datos estén en formato correcto antes de cualquier cálculo de prueba de hipótesis. & Duplicado con \textbf{\textit{R78}} & Refinar y unificar con \textbf{\textit{R78}}. \\
+            \hline
+
+                \cellcolor{tblRowMain01}\textbf{R03} & Cálculo de Medidas de dispersión: varianza, desviación estándar y coeficiente de variación porcentual. & Posible duplicado con \textbf{\textit{R87}}. & Refinar y unificar con \textbf{\textit{R87}}. \\
+            \hline
+                \cellcolor{tblRowMain01}\textbf{R87} & Calcular Coeficiente de Variación (``CV''), Rango Intercuartílico (``IQR'') y ``MAD''. & Posible duplicado con \textbf{\textit{R03}}. & Eliminar y unificar con \textbf{\textit{R03}}. \\
+            \hline
+
+                \cellcolor{tblRowMain01}\textbf{R54} & Mostrar información sobre cada variable por medio de una hoja de cálculo diferente a la hoja de datos.  & Posible duplicado con \textbf{\textit{R93}} y \textbf{\textit{R94}}. & Refinar, desglosar y unificar con \textbf{\textit{R93}} y \textbf{\textit{R94}}. \\
+            \hline
+                \cellcolor{tblRowMain01}\textbf{R93} & Perfilamiento automático de datos. & Posible duplicado con \textbf{\textit{R54}} y \textbf{\textit{R94}}. & Eliminar y unificar con \textbf{\textit{R54}}. \\
+            \hline
+                \cellcolor{tblRowMain01}\textbf{R94} & Diccionario de datos con información sobre cada variable en el espacio de trabajo. & Posible duplicado con \textbf{\textit{R54}} y \textbf{\textit{R93}}. & Eliminar y unificar con \textbf{\textit{R54}}. \\
+            \hline
+
+                \cellcolor{tblRowMain01}\textbf{R12} & Generación de gráficos para las frecuencias obtenidas según el tipo de variable (cualitativa o cuantitativa). & Posible duplicado con \textbf{\textit{R95}}. & Refinar, especificar y unificar con \textbf{\textit{R95}}. \\
+            \hline
+                \cellcolor{tblRowMain01}\textbf{R95} & Generar histogramas, boxplots, dispersión y mapas de calor. & Posible duplicado con \textbf{\textit{R12}}. & Eliminar y unificar con \textbf{\textit{R12}}. \\
+            \hline
+            
+                \cellcolor{tblRowMain01}\textbf{R24} & Permitir exportar un documento con los resultados obtenidos. & Duplicado con \textbf{\textit{R27}}, \textbf{\textit{R86}} y \textbf{\textit{R97}} & Unificar con \textbf{\textit{R27}}, \textbf{\textit{R86}} y \textbf{\textit{R97}}, además, especificar el alcance de la exportación si es necesario. \\
+            \hline
+                \cellcolor{tblRowMain01}\textbf{R86} & Exportar tablas directamente a Excel o Word. & Duplicado con \textbf{\textit{R24}}, \textbf{\textit{R27}} y \textbf{\textit{R97}} & Eliminar y fusionar con \textbf{\textit{R24}}. \\
+            \hline
+                \cellcolor{tblRowMain01}\textbf{R27} & Permitir exportar el documento en formato .pdf, .docx o .xlsx. & Duplicado con \textbf{\textit{R24}}, \textbf{\textit{R86}} y \textbf{\textit{R97}}. & Eliminar y fusionar con \textbf{\textit{R24}}. \\
+            \hline
+                \cellcolor{tblRowMain01}\textbf{R97} & Permitir exportar datos en documentos de formato ``HTML'' y ``PPTX''. & Duplicado con \textbf{\textit{R24}}, \textbf{\textit{R27}} y \textbf{\textit{R86}}. & Eliminar y fusionar con \textbf{\textit{R24}}. \\
+            \hline
+
+                \cellcolor{tblRowMain01}\textbf{R55} & Almacenar datos o resultados de uno o varios cálculos en un archivo especial. & Posible duplicado con \textbf{\textit{R98}}. & Eliminar y unificar con \textbf{\textit{R98}}. \\
+            \hline
+                \cellcolor{tblRowMain01}\textbf{R98} & Guardar proyecto reproducible. & Posible duplicado con \textbf{\textit{R55}}. & Refinar y unificar con \textbf{\textit{R55}}. \\
+            \hline
+            
+                \cellcolor{tblRowMain01}\textbf{R47} & Sistema de ayuda contextual. & Posible duplicado con \textbf{\textit{R103}}. & Refinar, especificar y unificar con \textbf{\textit{R103}}. \\
+            \hline
+                \cellcolor{tblRowMain01}\textbf{R103} & Asistente paso a paso para análisis. & Posible duplicado con \textbf{\textit{R47}}. & Eliminar y unificar con \textbf{\textit{R47}}. \\
+            \hline
+
+                \cellcolor{tblRowMain01}\textbf{R52} & Permitir seleccionar variables antes de un cálculo por medio de una ventana de inclusión/exclusión o de filtrado por condiciones o muestra aleatoria. & Posible duplicado con \textbf{\textit{R85}}. & Refinar, especificar y unificar con \textbf{\textit{R85}}. \\
+            \hline
+                \cellcolor{tblRowMain01}\textbf{R85} & Permitir filtros antes del cálculo. & Duplicado con \textbf{\textit{R52}}. & Eliminar y unificar con \textbf{\textit{R52}}. \\
+            \hline
+        \end{longtable}
+
+    \newpage
+
+    \section{Análisis de Requisitos Ambiguos}
+
+        % QUESTION: ¿Se deberia separar esta seccion en un documento aparte e incluir aqui solo req. ambiguos relevantes?
+
+        \begin{longtable}{C{0.05\textwidth} | L{0.31\textwidth} | C{0.12\textwidth} | L{0.25\textwidth} | C{0.15\textwidth}}
+            \caption{Análisis de Requisitos Ambiguos}\label{tab:table-analisis-requisitos-ambiguos} \\
+
+            \hline
+                \rowcolor{tblHeaderMain01}
+                \textbf{ID} & \centeringTblHeaderContent{Descripción} & \textbf{Nivel de Ambigüedad} & \centeringTblHeaderContent{Acción} & \textbf{Priorización} \\ 
+            \hline
+            \endfirsthead
+
+            \hline
+                \rowcolor{tblHeaderMain01}
+                \textbf{ID} & \centeringTblHeaderContent{Descripción} & \textbf{Nivel de Ambigüedad} & \centeringTblHeaderContent{Acción} & \textbf{Priorización} \\ 
+            \hline
+            \endhead
+
+                \cellcolor{tblRowMain01}\textbf{R01} & El sistema debe ser portable (versión de escritorio y web). & \textPrioritizeAlta{ALTO} & Detallar las plataformas donde estará disponible, los navegadores soportados y el propósito u objetivo de cada versión. & \textRefinementBlocking{BLOCKING} \\
+            \hline
+                \cellcolor{tblRowMain01}\textbf{R02} & Cálculo de Medidas de tendencia central: media aritmética, media geométrica, mediana y moda. & \textPrioritizeBaja{BAJO} & Se podrían especificar validaciones y diferentes fórmulas para tipos de datos diferentes. & \textRefinementPostponable{POSTPONABLE} \\
+            \hline
+                \cellcolor{tblRowMain01}\textbf{R03} & Cálculo de Medidas de dispersión: varianza, desviación estándar y coeficiente de variación porcentual. & \textPrioritizeBaja{BAJO} & Se podrían especificar validaciones y diferentes fórmulas para tipos de datos diferentes. & \textRefinementPostponable{POSTPONABLE} \\
+            \hline
+                \cellcolor{tblRowMain01}\textbf{R04} & Cálculo de Medidas de posición: cuartiles, deciles y percentiles. & \textPrioritizeMedia{MODERADO} & Se podrían especificar validaciones, restricciones y diferentes fórmulas para tipos de datos diferentes. & \textRefinementDelegable{DELEGABLE} \\
+            \hline
+                \cellcolor{tblRowMain01}\textbf{R05} & Cálculo de Medidas de forma: asimetría, coef. de asimetría de Kurtosis, de Fisher, de Pearson y de Bowley. & \textPrioritizeMedia{MODERADO} & Especificar validaciones, restricciones, como se deberían interpretar los valores y como se deberían calcular para diferentes tipos de datos. & \textRefinementBlocking{BLOCKING} \\
+            \hline
+                \cellcolor{tblRowMain01}\textbf{R06} & Cálculo de tablas cruzadas (contingencia). & \textPrioritizeAlta{ALTO} & Especificar proceso y restricciones para el cálculo. & \textRefinementPostponable{POSTPONABLE} \\
+            \hline
+                \cellcolor{tblRowMain01}\textbf{R07} & Visualización de distribuciones. & \textPrioritizeAlta{ALTO} & Especificar que se refiere con \textit{``distribuciones''} y \textit{``visualización''}, además de como se debe mostrar y que se debe incluir o excluir en la visualización. & \textRefinementBlocking{BLOCKING} \\
+            \hline
+                \cellcolor{tblRowMain01}\textbf{R08} & Cálculo de frecuencias absolutas y relativas. & \textPrioritizeMedia{MODERADO} & Especificar si se calcularan todos o algunos tipos de frecuencias absolutas o relativas. & \textRefinementBlocking{BLOCKING} \\
+            \hline
+                \cellcolor{tblRowMain01}\textbf{R09} & Para el cálculo de frecuencias se deben aceptar variables cuantitativas y cualitativas. & \textPrioritizeBaja{BAJO} & Definir mejor el término \textit{``cálculo de frecuencias''} y los tipos de variables. & \textRefinementPostponable{POSTPONABLE} \\
+            \hline
+                \cellcolor{tblRowMain01}\textbf{R10} & Se debe poder ajustar el nivel de precisión de decimales para las frecuencias obtenidas. & \textPrioritizeMedia{MODERADO} & Definir claramente los términos \textit{``precisión de decimales''} y \textit{``frecuencias obtenidas''}, también se deben especificar valores límite. & \textRefinementDelegable{DELEGABLE} \\
+            \hline
+                \cellcolor{tblRowMain01}\textbf{R11} & Se debe proporcionar al usuario una forma manual de ingresar los datos a analizar. & \textPrioritizeMedia{MODERADO} & Especificar como se deben ingresar los datos y qué validaciones se aplicarán. & \textRefinementBlocking{BLOCKING} \\
+            \hline
+                \cellcolor{tblRowMain01}\textbf{R12} & Generación de gráficos para las frecuencias obtenidas según el tipo de variable (cualitativa o cuantitativa). & \textPrioritizeMedia{MODERADO} & Especificar qué gráficos se generarán por tipo de variable y qué se debe verificar antes de generar uno. & \textRefinementBlocking{BLOCKING} \\
+            \hline
+                \cellcolor{tblRowMain01}\textbf{R13} & Permitir modificar el formato, DPI, etc. de un gráfico. & \textPrioritizeAlta{ALTO} & Especificar todos los aspectos modificables, qué restricciones habrá, que validaciones se efectuarán y cuando se podrán modificar esos aspectos. & \textRefinementBlocking{BLOCKING} \\
+            \hline
+                \cellcolor{tblRowMain01}\textbf{R14} & Permitir exportar los gráficos generados. & \textPrioritizeAlta{ALTO} & Especificar como se exportaran uno o varios gráficos a la vez, además de las restricciones y validaciones que se aplicaran antes de exportar. & \textRefinementDelegable{DELEGABLE} \\
+            \hline
+                \cellcolor{tblRowMain01}\textbf{R15} & Permitir modificar la forma en la que se calculan las Medidas de Resumen (para muestra o población). & \textPrioritizeMedia{MODERADO} & Definir claramente el término \textit{``forma en la que se calculan''}, especificar como se debe permitir al usuario realizar el cambio de cálculo, como se deben realizar los cálculos y qué medidas de resumen se verán afectadas. & \textRefinementDelegable{DELEGABLE} \\
+            \hline
+                \cellcolor{tblRowMain01}\textbf{R16} & Añadir un Sistema de Logs para asegurar la integridad de las operaciones, donde se registren todas las acciones y errores del sistema & \textPrioritizeAlta{ALTO} & Especificar las operaciones que serán registradas, los errores que serán registrados, el formato que tendrá cada registro dependiendo si es una operación o error y como el usuario podrá usar y ver los registros. & \textRefinementDelegable{DELEGABLE} \\
+            \hline
+                \cellcolor{tblRowMain01}\textbf{R17} & Detener la ejecución del programa si algún error grave ocurre. & \textPrioritizeAlta{ALTO} & Definir mejor el término \textit{``error grave''}, especificar como se dará aviso al usuario sobre este tipo de situaciones cuando ocurran y que ocurrirá con las operaciones pendientes. & \textRefinementDelegable{DELEGABLE} \\
+            \hline
+                \cellcolor{tblRowMain01}\textbf{R18} & Mostrar excepciones de forma adecuada al usuario. & \textPrioritizeAlta{ALTO} & Especificar como se mostraran los errores al usuario, cuál será el formato estándar de cada excepción lanzada y que sucederá con la operación en curso cuando alguna excepción ocurra. & \textRefinementDelegable{DELEGABLE} \\
+            \hline
+                \cellcolor{tblRowMain01}\textbf{R19} & Implementar ventanas de carga o progreso en las operaciones más pesadas. & \textPrioritizeMedia{MODERADO} & Especificar que operaciones son las más pesadas, en que escenarios pueden llegar a serlo y especificar que debe incluir la ventana de progreso. & \textRefinementDelegable{DELEGABLE} \\
+            \hline
+                \cellcolor{tblRowMain01}\textbf{R20} & Procesamiento paralelo para las operaciones más complejas del sistema. & \textPrioritizeMedia{MODERADO} & Especificar que son las \textit{``operaciones más complejas del sistema''}, si se usara únicamente paralelismo o también asincronía y especificar en que operaciones y escenarios aplicar cada enfoque. & \textRefinementDelegable{DELEGABLE} \\
+            \hline
+                \cellcolor{tblRowMain01}\textbf{R21} & Permitir agrupar en intervalos las frecuencias obtenidas para valores cuantitativos continuos y detectar cuando solo se pueda calcular en intervalos. & \textPrioritizeMedia{MODERADO} & Especificar los escenarios donde los resultados solo se podrían agrupar en intervalos, verificar si la agrupación solo afecta a variables cuantitativas continuas y especificar como se permitirá al usuario agrupar los resultados en intervalos. & \textRefinementBlocking{BLOCKING} \\
+            \hline
+                \cellcolor{tblRowMain01}\textbf{R22} & Formatear las frecuencias obtenidas para variables cualitativas, Ej.: los valores cualitativos ordinales se ordenan según jerarquía. & \textPrioritizeBaja{BAJO} & Definir mejor el término \textit{``frecuencias obtenidas''}, especificar casos puntuales donde se aplicara la restricción. & \textRefinementDelegable{DELEGABLE} \\
+            \hline
+                \cellcolor{tblRowMain01}\textbf{R23} & Permitir modificar aspectos estéticos de los gráficos generados, como color, estilo, etiquetas, precisión, etc. & \textPrioritizeMedia{MODERADO} & Especificar de forma clara todas las características de un gráfico que pueden modificarse, además de cuando y como se permitirá modificar las características de los gráficos. & \textRefinementDelegable{DELEGABLE} \\
+            \hline
+                \cellcolor{tblRowMain01}\textbf{R24} & Permitir exportar un documento con los resultados obtenidos. & \textPrioritizeAlta{ALTO} & Especificar qué resultados se podrán exportar en el documento, que restricciones y validaciones se deben aplicar al exportar el documento y como se organizarán los resultados exportados dentro del documento. & \textRefinementBlocking{BLOCKING} \\
+            \hline
+                \cellcolor{tblRowMain01}\textbf{R25} & Brindar al usuario algunos formatos estándar (siguiendo estructuras o convenciones) para el documento a exportar. & \textPrioritizeAlta{ALTO} & Definir que significa el término \textit{``formatos estándar''} y donde se aplica en el documento, especificar las restricciones y validaciones de cada uno de estos \textit{``formatos estándar''}, además de especificar como se permitirá la selección de estos formatos. & \textRefinementBlocking{BLOCKING} \\
+            \hline
+                \cellcolor{tblRowMain01}\textbf{R26} & Permitir modificar aspectos básicos del documento como color de las tablas, fuente, tamaño de fuente, etc. & \textPrioritizeMedia{MODERADO} & Especificar todos los aspectos modificables del documento, validaciones, restricciones y como se permitirá modificar los aspectos del documento. & \textRefinementDelegable{DELEGABLE} \\
+            \hline
+                % FIXME: Eliminar R27 de Analisis de Especificacion
+                \cellcolor{tblRowMain01}\textbf{R27} & Permitir exportar el documento en formato .pdf, .docx o .xlsx. & \textPrioritizeBaja{BAJO} & Especificar que elementos se exportarán junto al documento y como se dispondrán los resultados en el documento exportado según su formato de salida. & \textRefinementPostponable{POSTPONABLE} \\
+            \hline
+                \cellcolor{tblRowMain01}\textbf{R28} & Brindar un editor donde puedas añadir texto, modificar los títulos y labels del documento a exportar. & \textPrioritizeMedia{MODERADO} & Especificar validaciones y restricciones para la edición, además de como se presentara el contenido en forma editable. & \textRefinementPostponable{POSTPONABLE} \\
+            \hline
+                \cellcolor{tblRowMain01}\textbf{R29} & Brindar al usuario la posibilidad de añadir una portada al documento a exportar y permitirle modificar la información de dicha portada. & \textPrioritizeMedia{MODERADO} & Especificar si se proporcionaran portadas predefinidas fijas o editables, definir restricciones y validaciones para el contenido de la portada, además de como se permitirá al usuario añadir la portada al documento. & \textRefinementPostponable{POSTPONABLE} \\
+            \hline
+                \cellcolor{tblRowMain01}\textbf{R30} & Permitir al usuario añadir una tabla de contenido o índice al documento a exportar. & \textPrioritizeBaja{BAJO} & Especificar las restricciones y validaciones para la tabla de contenido, además de como se le permitirá al usuario añadir una a su documento. & \textRefinementPostponable{POSTPONABLE} \\
+            \hline
+                \cellcolor{tblRowMain01}\textbf{R31} & Permitir al usuario elegir qué resultados se van a incluir en el documento exportado. & \textPrioritizeMedia{MODERADO} & Especificar cada resultado que estará disponible para incluir en el documento, especificar restricciones y validaciones, además de como se le permitirá al usuario seleccionar los resultados. & \textRefinementBlocking{BLOCKING} \\
+            \hline
+                \cellcolor{tblRowMain01}\textbf{R32} & Brindar al usuario una opción para incluir gráficos al documento a exportar (como máximo 2). & \textPrioritizeMedia{MODERADO} & Especificar que otros elementos se incluirán junto al gráfico insertado como título, descripción y notas, especificar como se seleccionarán los gráficos a insertar. & \textRefinementPostponable{POSTPONABLE} \\
+            \hline
+                \cellcolor{tblRowMain01}\textbf{R33} & Permitir al usuario modificar aspectos estéticos del programa, como aspecto, bordes, fuente, etc. & \textPrioritizeMedia{MODERADO} & Especificar todos los aspectos personalizables del programa, además de la forma en la que se podrán modificar estos aspectos. & \textRefinementDelegable{DELEGABLE} \\
+            \hline
+                \cellcolor{tblRowMain01}\textbf{R34} & El programa debe proporcionar una opción para el cálculo de población por medio del M.A.S. (Muestreo Aleatorio Simple). & \textPrioritizeAlta{ALTO} & Especificar como se realizara el cálculo de población, qué datos se recibirán, como se presentarán los resultados y que validaciones y restricciones se aplicaran antes del cálculo. & \textRefinementBlocking{BLOCKING} \\
+            \hline
+                \cellcolor{tblRowMain01}\textbf{R35} & Ajustar el cálculo poblacional para muestras y poblaciones. & \textPrioritizeMedia{MODERADO} & Especificar como se podría seleccionar entre análisis a una población o a una muestra para el cálculo de población, especificar como se calculara la población para muestras y poblaciones, restricciones y validaciones. & \textRefinementBlocking{BLOCKING} \\
+            \hline
+                \cellcolor{tblRowMain01}\textbf{R36} & Ajustar el cálculo de poblaciones para variables cualitativas y cuantitativas. & \textPrioritizeMedia{MODERADO} & Especificar como se podría seleccionar el tipo de datos para el cálculo de población (cualitativo o cuantitativo), especificar las fórmulas que se usaran para el cálculo de poblaciones para variables cualitativas y cuantitativas, restricciones y validaciones. & \textRefinementBlocking{BLOCKING} \\
+            \hline
+                \cellcolor{tblRowMain01}\textbf{R37} & Cálculo de pruebas de hipótesis t-test (una y dos muestras). & \textPrioritizeAlta{ALTO} & Especificar qué datos se recibirán para el cálculo, que formulas se usaran, que formulas se utilizaran, que validaciones y restricciones se aplicaran, como se recibirán y luego contrastarán las Hipótesis, además de como se mostrarán los resultados y conclusiones. & \textRefinementDelegable{DELEGABLE} \\
+            \hline
+                \cellcolor{tblRowMain01}\textbf{R38} & Cálculo de ANOVA (Analysis of Variance / Análisis de Varianza) de uno y varios factores. & \textPrioritizeAlta{ALTO} & Especificar que datos o valores se requieren para el cálculo, que formulas se utilizaran, que validaciones y restricciones se aplicaran, como se ingresaran o seleccionaran los datos y como se mostraran los resultados y conclusiones. & \textRefinementPostponable{POSTPONABLE} \\
+            \hline
+                \cellcolor{tblRowMain01}\textbf{R39} & Cálculo de pruebas no paramétricas (Mann-Whitney, Kruskal-Wallis). & \textPrioritizeAlta{ALTO} & Especificar que datos o valores se requiere para cada tipo de cálculo, que formulas se usaran para cada cálculo, que validaciones y restricciones se aplicaran, como se ingresaran o seleccionaran los datos y como se mostraran los resultados y conclusiones. & \textRefinementPostponable{POSTPONABLE} \\
+            \hline
+                \cellcolor{tblRowMain01}\textbf{R40} & Cálculo de pruebas de Chi-cuadrado ($x^2$). & \textPrioritizeAlta{ALTO} & Especificar que datos o valores se requiere para el cálculo, que formulas se usaran para cada cálculo, que validaciones y restricciones se aplicaran, como se ingresaran o seleccionaran los datos y como se mostraran los resultados y conclusiones. & \textRefinementPostponable{POSTPONABLE} \\
+            \hline
+                \cellcolor{tblRowMain01}\textbf{R41} & Cálculo de intervalos de confianza automáticos. & \textPrioritizeAlta{ALTO} & Especificar a qué intervalos de confianza se refiere, a que medidas o pruebas estadísticas pertenecen y como se presentarán al usuario. & \textRefinementPostponable{POSTPONABLE} \\
+            \hline
+                \cellcolor{tblRowMain01}\textbf{R42} & Validación de supuestos (normalidad, homoscedasticidad). & \textPrioritizeAlta{ALTO} & Especificar que tipo de cálculo es (descriptiva o inferencial), que datos o valores se necesitan para su cálculo, que formulas se usaran, si estarán asociadas a algún cálculo existente y que validaciones y restricciones se aplicaran. & \textRefinementPostponable{POSTPONABLE} \\
+            \hline
+                \cellcolor{tblRowMain01}\textbf{R43} & Se debe mostrar al usuario un gráfico que muestre los intervalos de confianza. & \textPrioritizeAlta{ALTO} & Especificar que tipo de gráfico se usará, como se presentaran los intervalos de confianza, en que resultados de estadística inferencial se mostrará y que otros elementos acompañaran al gráfico. & \textRefinementDelegable{DELEGABLE} \\
+            \hline
+                \cellcolor{tblRowMain01}\textbf{R44} & Permitir al usuario ingresar valores para una prueba de hipótesis y contrastarla de forma gráfica. & \textPrioritizeAlta{ALTO} & Especificar que pruebas (paramétricas o no paramétricas) contrastaran sus resultados de forma gráfica, que se incluirán en los gráficos. & \textRefinementPostponable{POSTPONABLE} \\
+            \hline
+                \cellcolor{tblRowMain01}\textbf{R47} & Sistema de ayuda contextual. & \textPrioritizeAlta{ALTO} & Especificar la ayuda que se brindará, cuando se activará esta ayuda, si el usuario la puede saltar o no y si se usaran solo explicaciones o también ejemplos prácticos. & \textRefinementPostponable{POSTPONABLE} \\
+            \hline
+                \cellcolor{tblRowMain01}\textbf{R48} & Tooltips explicativos (educativos). & \textPrioritizeAlta{ALTO} & Definir mejor el término \textit{``Tooltips explicativos''}, si se usara únicamente teoría o se aplicaran también ejemplos prácticos, además de cuando y como se podrán activar. & \textRefinementDelegable{DELEGABLE} \\
+            \hline
+                \cellcolor{tblRowMain01}\textbf{R49} & Modo oscuro / accesibilidad visual. & \textPrioritizeAlta{ALTO} & Definir mejor el término \textit{``accesibilidad visual''} y los aspectos que implicaría. & \textRefinementDelegable{DELEGABLE} \\
+            \hline
+                \cellcolor{tblRowMain01}\textbf{R50} & Accesibilidad para personas con discapacidad (WCAG). & \textPrioritizeAlta{ALTO} & Especificar que aspectos del programa se podrían ajustar para hacer el sistema más accesible a cualquier persona. & \textRefinementDelegable{DELEGABLE} \\
+            \hline
+                \cellcolor{tblRowMain01}\textbf{R51} & Soporte multilenguaje. & \textPrioritizeAlta{ALTO} & Especificar que idiomas se incluirán y que elementos del programa se verán afectados. & \textRefinementDelegable{DELEGABLE} \\
+            \hline
+                \cellcolor{tblRowMain01}\textbf{R52} & Permitir seleccionar variables antes de un cálculo por medio de una ventana de inclusión/exclusión o de filtrado por condiciones o muestra aleatoria. & \textPrioritizeMedia{MODERADO} & Definir si son \textit{``variables''} o \textit{``valores''}. Especificar que condiciones de selección estarán disponibles (mayor a que, menor a que, etc.), que condiciones se pueden aplicar según el tipo de variable, qué técnica de muestra aleatoria se usará para la selección y como se mostrarán las variables seleccionadas. & \textRefinementPostponable{POSTPONABLE} \\
+            \hline
+                \cellcolor{tblRowMain01}\textbf{R53} & Mostrar los datos ingresados por medio de una hoja de cálculo. & \textPrioritizeAlta{ALTO} & Especificar que detalles de los datos se mostrarán, qué validaciones y restricciones se aplicarán a los datos en esta hoja. & \textRefinementBlocking{BLOCKING} \\
+            \hline
+                \cellcolor{tblRowMain01}\textbf{R54} & Mostrar información sobre cada variable por medio de una hoja de cálculo diferente a la hoja de datos. & \textPrioritizeMedia{MODERADO} & Especificar que características de las variables se mostrarán, qué validaciones y restricciones se aplicarán. & \textRefinementPostponable{POSTPONABLE} \\
+            \hline
+                \cellcolor{tblRowMain01}\textbf{R56} & Permitir el uso de funcionalidades del programa a sistemas externos de forma sencilla. & \textPrioritizeAlta{ALTO} & Especificar que \textit{``funcionalidades''} se encontrarán disponibles, como se podrá acceder a las funcionalidades de forma que sea \textit{``sencillo''} y que programas o sistemas podrán usarlo. & \textRefinementPostponable{POSTPONABLE} \\
+            \hline
+                \cellcolor{tblRowMain01}\textbf{R57} & Permitir la conexión con bases de datos para extraer datos. & \textPrioritizeAlta{ALTO} & Especificar a que bases de datos se podrá conectar, qué datos se podrán cargar, que restricciones y validaciones se aplicaran a la conexión y a los datos importados. & \textRefinementBlocking{BLOCKING} \\
+            \hline
+                \cellcolor{tblRowMain01}\textbf{R58} & Mostrar datos o resultados almacenados en una ventana donde también se podrá eliminar estos datos. & \textPrioritizeMedia{MODERADO} & Definir si existe relación con \textit{``R55''}, especificar cuando se almacenaran estos datos, cuando y como se eliminarán, además de como y cuando se podrán usar estos datos. & \textRefinementPostponable{POSTPONABLE} \\
+            \hline
+                \cellcolor{tblRowMain01}\textbf{R59} & Importar datos de archivos (Excel, CSV y de texto plano). & \textPrioritizeMedia{MODERADO} & Especificar el formato de los archivos de texto plano que se soportara, qué restricciones y validaciones se aplicarán antes de importar los datos. & \textRefinementBlocking{BLOCKING} \\
+            \hline
+                \cellcolor{tblRowMain01}\textbf{R61} & Proporcionar una interfaz similar a la proporcionada por el programa Excel para visualizar los datos importados. & \textPrioritizeMedia{MODERADO} & Definir si el término \textit{``intefaz similar a Excel''} hace referencia a las hojas de cálculo, especificar cuantos datos se mostrarán, como se manejarán datos o nombres faltantes o no válidos y como se trataran datasets vacíos o ningún dato seleccionado. & \textRefinementBlocking{BLOCKING} \\
+            \hline
+                \cellcolor{tblRowMain01}\textbf{R62} & Brindarle al usuario una previsualización del dataset completo a importar. & \textPrioritizeMedia{MODERADO} & Especificar los límites de la previsualización, como se mostrarán los datos y qué características del dataset se presentarán. & \textRefinementBlocking{BLOCKING} \\
+            \hline
+                \cellcolor{tblRowMain01}\textbf{R63} & Permitir al usuario importar múltiples conjuntos de datos que correspondan a múltiples variables. & \textPrioritizeMedia{MODERADO} & Especificar la estrategia de importación (si será por selección manual o escrita) y como se manejarán selecciones inválidas. & \textRefinementBlocking{BLOCKING} \\
+            \hline
+                \cellcolor{tblRowMain01}\textbf{R65} & Permitir al usuario configurar aspectos básicos para la importación de datos, como número de datos máximo en la previsualización o el motor de importación de datos. & \textPrioritizeMedia{MODERADO} & Especificar todos los aspectos configurables para la importación de datos y cómo se podrán modificar estos aspectos. & \textRefinementDelegable{DELEGABLE} \\
+            \hline
+                \cellcolor{tblRowMain01}\textbf{R66} & Brindarle al usuario una manera sencilla de seleccionar sus datos, como especificando los números de columnas a importar, o de forma similar a la selección de celdas en Excel (Ej.: C1:C100) & \textPrioritizeBaja{BAJO} & Especificar a que funcionalidad se aplicara (si a la importación o a la visualización de datos o ambos). & \textRefinementBlocking{BLOCKING} \\
+            \hline
+                \cellcolor{tblRowMain01}\textbf{R67} & La importación de datos de una fuente externa debe ser rápida. & \textPrioritizeAlta{ALTO} & Especificar alguna métrica para determinar la rapidez y si la métrica se aplicara igual para todos los métodos de importación o se ajustaran a cada uno de ellos. & \textRefinementBlocking{BLOCKING} \\
+            \hline
+                \cellcolor{tblRowMain01}\textbf{R68} & El cálculo de frecuencias, así como de otros resultados estadísticos, debe ser rápido. & \textPrioritizeAlta{ALTO} & Especificar alguna métrica para determinar la rapidez y si la métrica se aplicara igual para todos los cálculos o tendrá variaciones considerando otros factores. & \textRefinementBlocking{BLOCKING} \\
+            \hline
+                \cellcolor{tblRowMain01}\textbf{R69} & Evitar que el usuario importe solo datos vacíos o nulos. & \textPrioritizeBaja{BAJO} & Especificar validaciones para detectar datasets o selecciones vacias. & \textRefinementBlocking{BLOCKING} \\
+            \hline
+                \cellcolor{tblRowMain01}\textbf{R70} & Al detectar datos faltantes se debe preguntar al usuario que desea hacer con ellos, si eliminarlos o reemplazarlos con algún valor por defecto. & \textPrioritizeBaja{BAJO} & Especificar que se considera como \textit{``dato faltante''} y como se permitirá al usuario manejarlos (preguntarle que hacer por medio de una ventana o poner valores predeterminados). & \textRefinementBlocking{BLOCKING} \\
+            \hline
+                \cellcolor{tblRowMain01}\textbf{R71} & Validar que los datos estén en formato correcto antes de cualquier cálculo de frecuencias. & \textPrioritizeMedia{MODERADO} & Definir si esto solo afectara al \textit{``cálculo de frecuencia''} o si podrá aplicarse a otros tipos de cálculo. Especificar que formatos se consideraran como \textit{``válidos''} para realizar los cálculos. & \textRefinementBlocking{BLOCKING} \\
+            \hline
+                \cellcolor{tblRowMain01}\textbf{R72} & El usuario debe poder ingresar datos de múltiples variables de manera manual. & \textPrioritizeMedia{MODERADO} & Determinar si este requerimiento tiene relación con otros, especificar como se permitirá el ingreso de datos de diferentes variables, además de que restricciones y validaciones se aplicarán. & \textRefinementDelegable{DELEGABLE} \\
+            \hline
+                \cellcolor{tblRowMain01}\textbf{R73} & Añadir un apartado de soporte y de reconocimiento a las diferentes personas que aporten al sistema. & \textPrioritizeMedia{MODERADO} & Especificar que exactamente se incluirá en el apartado de soporte (números de soporte, preguntas frecuentes, guías, etc.) y en el apartado de reconocimiento. & \textRefinementDelegable{DELEGABLE} \\
+            \hline
+                \cellcolor{tblRowMain01}\textbf{R74} & Manejo de grandes volúmenes de datos. & \textPrioritizeAlta{ALTO} & Especificar alguna métrica (de cantidad y/o tiempo) para determinar cuando se están manejando grandes volúmenes de datos. & \textRefinementBlocking{BLOCKING} \\
+            \hline
+                \cellcolor{tblRowMain01}\textbf{R75} & Sí hay múltiples variables diferentes, mostrar una vista individual con las medidas de resumen obtenidas para cada uno. & \textPrioritizeMedia{MODERADO} & Definir si el alcance será únicamente para \textit{``medidas de resumen''} o si se puede extrapolar hacia los demás cálculos, especificar como se podrá elegir las variables para cálculos que requieren 2 o más variables y como se agruparán estos cálculos (por combinación de nombre de variable o por nombre dado por el usuario), & \textRefinementBlocking{BLOCKING} \\
+            \hline
+                \cellcolor{tblRowMain01}\textbf{R77} & Validar que los datos estén en formato correcto antes de cualquier importación de una fuente externa, por ejemplo evitar importar datos numéricos como cadenas de texto, o fechas como números enteros. & \textPrioritizeBaja{BAJO} & Especificar todos los formatos correctos para cada tipo de dato y como se deberían manejar formatos incorrectos. & \textRefinementBlocking{BLOCKING} \\
+            \hline
+                \cellcolor{tblRowMain01}\textbf{R78} & Validar que los datos estén en formato correcto antes de cualquier cálculo de medidas de resumen. & \textPrioritizeMedia{MODERADO} & Definir si estas validaciones afectaran solo a las \textit{``medidas de resumen''} o si se pueden extrapolar a otros cálculos, especificar que validaciones se aplicaran antes de los cálculos. & \textRefinementBlocking{BLOCKING} \\
+            \hline
+                \cellcolor{tblRowMain01}\textbf{R80} & Mostrar al usuario información teórica sobre el cálculo estadístico que se va a realizar. & \textPrioritizeMedia{MODERADO} & Definir a que cálculos se extenderá esta información teórica y como se mostrara al usuario, especificar la estructura que tendrá la información teórica, la complejidad de la información presentada y cuando se podrá visualizar. & \textRefinementPostponable{POSTPONABLE} \\
+            \hline
+                \cellcolor{tblRowMain01}\textbf{R81} & Brindar interpretaciones sobre los resultados obtenidos cuando se realicen cálculos. & \textPrioritizeAlta{ALTO} & Especificar que cálculos y resultados incluirán estas interpretaciones, qué información es necesaria para dar estas interpretaciones, que elementos específicos de cada resultado se puede interpretar de forma automática y como manejar las interpretaciones que no se puedan realizar. & \textRefinementDelegable{DELEGABLE} \\
+            \hline
+                \cellcolor{tblRowMain01}\textbf{R82} & Ofrecer información teórica por medio de datos de prueba que puedan ser procesadas por la plataforma. & \textPrioritizeAlta{ALTO} & Definir si este requisito tiene relación con \textit{R80}, especificar la complejidad mínima y máxima del dataset, si se usaran estudios ya existentes y la complejidad de la explicación dada (introducción, medio, avanzado). & \textRefinementDelegable{DELEGABLE} \\
+            \hline
+                \cellcolor{tblRowMain01}\textbf{R83} & Permitir aplicar ponderaciones (weights) en el cálculo de frecuencias. & \textPrioritizeMedia{MEDIO} & Definir como se aplicarán las ponderaciones y si únicamente afectarán al cálculo de frecuencias o si se podrán aplicar a otras operaciones. & \textRefinementDelegable{DELEGABLE} \\
+            \hline
+                \cellcolor{tblRowMain01}\textbf{R84} & Mostrar porcentaje válido, acumulado y valores perdidos. & \textPrioritizeAlta{ALTO} & Especificar cuando se mostrarán estos resultados, si durante la importación o después de un cálculo. & \textRefinementBlocking{BLOCKING} \\
+            \hline
+                \cellcolor{tblRowMain01}\textbf{R88} & Detectar valores atípicos automáticamente. & \textPrioritizeAlta{ALTO} & Especificar cuando un valor se considera atípico para cada tipo de dato y cuando se detectarán estos valores. & \textRefinementDelegable{DELEGABLE} \\
+            \hline
+                \cellcolor{tblRowMain01}\textbf{R89} & Calcular tamaño del efecto. & \textPrioritizeAlta{ALTO} & Determinar que significa tamaño del efecto en el contexto de pruebas de hipótesis y cuando, como y en qué operaciones de estadística inferencial se podrían aplicar. & \textRefinementPostponable{POSTPONABLE} \\
+            \hline
+                \cellcolor{tblRowMain01}\textbf{R90} & Calcular potencia estadística. & \textPrioritizeAlta{ALTO} & Determinar como y cuando calcular la potencia estadística. & \textRefinementPostponable{POSTPONABLE} \\
+            \hline
+                \cellcolor{tblRowMain01}\textbf{R91} & Corrección por múltiples comparaciones. & \textPrioritizeAlta{ALTO} & Determinar como integrar esta característica a las pruebas de hipótesis múltiples. & \textRefinementPostponable{POSTPONABLE} \\
+            \hline
+                \cellcolor{tblRowMain01}\textbf{R92} & Importar datos de ``CSV'', ``SAV'', ``DTA'', ``Parquet'' y ``API''. & \textPrioritizeAlta{ALTO} & Especificar como se realizará la conexión a cada fuente externa y como se manejaran errores de compatibilidad. & \textRefinementBlocking{BLOCKING} \\
+            \hline
+                \cellcolor{tblRowMain01}\textbf{R96} & Gráficos interactivos. & \textPrioritizeAlta{ALTO} & Especificar a que se refiere con \textit{``interactivos''} y hasta qué punto los gráficos lo serán. & \textRefinementBlocking{BLOCKING} \\
+            \hline
+                \cellcolor{tblRowMain01}\textbf{R98} & Guardar proyecto reproducible. & \textPrioritizeAlta{ALTO} & Definir si el sistema trabajará con variables. Especificar donde se almacenara el archivo, qué nombre tendrá, cuál será el formato de los datos en su interior, que restricciones y validaciones se aplicaran antes y después de crear el archivo además de cuando se intente acceder a este, que elementos se pueden almacenar dentro, cuando y como el usuario lo podrá usar. & \textRefinementPostponable{POSTPONABLE} \\
+            \hline
+                \cellcolor{tblRowMain01}\textbf{R99} & Cálculo de tamaño de muestra para diseños probabilísticos. & \textPrioritizeMedia{MEDIO} & Especificar como se integrará esta característica al flujo de cálculo normal. & \textRefinementBlocking{BLOCKING} \\
+            \hline
+                \cellcolor{tblRowMain01}\textbf{R100} & Soporte para muestreo estratificado y conglomerados. & \textPrioritizeAlta{ALTO} & Especificar cada forma de muestreo, desde la aplicación hasta las restricciones para cada uno, además de como integrar con las operaciones existentes. & \textRefinementPostponable{POSTPONABLE} \\
+            \hline
+                \cellcolor{tblRowMain01}\textbf{R101} & Arquitectura de plugins & \textPrioritizeAlta{ALTO} & Se debe especificar debido a que es demasiado técnico. & \textRefinementBlocking{BLOCKING} \\
+            \hline
+                \cellcolor{tblRowMain01}\textbf{R102} & Indicadores de rendimiento y uso de memoria. & \textPrioritizeMedia{MEDIO} & Especificar qué métricas se mostraran, como se activara y si será en tiempo real. & \textRefinementBlocking{BLOCKING} \\
+            \hline
+                \cellcolor{tblRowMain01}\textbf{R104} & Autenticación y control por roles. & \textPrioritizeAlta{ALTO} & Especificar los roles para el sistema, además de que acciones podrá realizar cada rol. & \textRefinementBlocking{BLOCKING} \\
+            \hline
+                \cellcolor{tblRowMain01}\textbf{R105} & Cifrado de datos. & \textPrioritizeAlta{ALTO} & Especificar que datos se deben cifrar, si los datos en tránsito o los datos de los cálculos almacenados como proyecto. & \textRefinementBlocking{BLOCKING} \\
+            \hline
+                \cellcolor{tblRowMain01}\textbf{R106} & Recuperación automática ante fallos. & \textPrioritizeAlta{ALTO} & Especificar la estrategia para recuperación o que elementos se deben priorizar para recuperación pronta. & \textRefinementBlocking{BLOCKING} \\
+            \hline
+        \end{longtable}
+
+    \newpage
+
+    \section{Requisitos Refinados}
+
+        \subsection{Requisitos Funcionales}
+
+            % FIXME: Mejorar aplicando el analisis de ambiguedad realizado antes
+            % TODO: Terminar de Refinar
+            % NOTE: Me quede en R06
+
+            \begin{longtable}{C{0.04\textwidth} | L{0.383\textwidth} | L{0.383\textwidth} | C{0.1\textwidth}}
+                \caption{Refinación de Requisitos Funcionales}\label{tab:requisitos-funcionales-refinados} \\
+
+                \hline
+                    \rowcolor{tblHeaderMain01}
+                    \textbf{ID} & \textbf{Descripción} & \textbf{Refinamiento} & \textbf{Prioridad} \\
+                \hline
+                \endfirsthead
+
+                \hline
+                    \rowcolor{tblHeaderMain01}
+                    \textbf{ID} & \textbf{Descripción} & \textbf{Refinamiento} & \textbf{Prioridad} \\
+                \hline
+                \endhead
+                
+                    \cellcolor{tblRowMain01}\textbf{R01} & El sistema debe ser portable (versión de escritorio y web) & \begin{itemize}[leftmargin=*, itemindent=0pt, labelsep=0.5em]
+                        \item La versión web estará orientada para uso de un público general que necesiten realizar cálculos estadísticos básicos (frecuencias, medidas de resumen, gráficos y cálculo de población) con mil (1000) a diez mil (10000) datos.
+                        \item La versión web será soportada por las últimas 3 versiones de los navegadores Google Chrome, Microsoft Edge y Mozilla Firefox.
+                        \item La versión de escritorio estará orientada para uso de un público especializado que necesiten realizar cálculos estadísticos avanzados (cubre cálculos estadísticos básicos y estadística inferencial) con diez mil (10000) a diez millones (10000000) de datos, pudiendo usar los recursos de su máquina para tales cálculos.
+                        \item La versión de escritorio estará disponible para los Sistemas Operativos Windows 11, Windows 10 y Linux (Distribuciones Ubuntu, Linux Mint y Fedora).
+                    \end{itemize} & \tblCellMoscowMust \\
+                \hline
+                    \cellcolor{tblRowMain01}\textbf{R02} & Cálculo de Medidas de tendencia central: media aritmética, media geométrica, mediana y moda. & \begin{itemize}[leftmargin=*, itemindent=0pt, labelsep=0.5em]
+                        \item Si algún cálculo arroja un error matemático, mostrar Indeterminado.
+                        \item Si algún cálculo no se puede efectuar para un conjunto de datos directamente no mostrarlo.
+                        \item Mostrar las medidas en el orden Media Aritmética, Media Geométrica, Mediana y Moda.
+                        \item Mostrar las fórmulas usadas para el cálculo de las medidas de tendencia central.
+                    \end{itemize} & \tblCellMoscowMust \\
+                \hline
+                    \cellcolor{tblRowMain01}\textbf{R03} & Cálculo de Medidas de dispersión: varianza, desviación estándar y coeficiente de variación porcentual. & \begin{itemize}[leftmargin=*, itemindent=0pt, labelsep=0.5em]
+                        \item Si algún cálculo arroja un error matemático, mostrar Indeterminado.
+                        \item Si algún cálculo no se puede efectuar para un conjunto de datos directamente no mostrarlo.
+                        \item Mostrar las medidas en el orden Coeficiente de Variación Porcentual, Desviación Estándar y Varianza.
+                        \item Mostrar las fórmulas usadas para el cálculo de las medidas de dispersión.
+                    \end{itemize} & \tblCellMoscowMust \\
+                \hline
+                    \cellcolor{tblRowMain01}\textbf{R04} & Cálculo de Medidas de posición: cuartiles, deciles y percentiles. & \begin{itemize}[leftmargin=*, itemindent=0pt, labelsep=0.5em]
+                        \item Si algún cálculo arroja un error matemático, mostrar Indeterminado.
+                        \item Si algún cálculo no se puede efectuar para un conjunto de datos directamente no mostrarlo.
+                        \item Mostrar las medidas en el orden Cuartiles, Deciles, Percentiles.
+                        \item Para los percentiles, mostrar únicamente: $P_1$, $P_{10}$, $P_{25}$, $P_{50}$, $P_{75}$ y $P_{90}$.
+                        \item Para acceder al resto de los percentiles brindar un buscador.
+                        \item Mostrar las fórmulas usadas para el cálculo de las medidas de posición.
+                    \end{itemize} & \tblCellMoscowMust \\
+                \hline
+                    \cellcolor{tblRowMain01}\textbf{R05} & Cálculo de Medidas de forma: asimetría, coef. de asimetría de Kurtosis, de Fisher, de Pearson y de Bowley. & \begin{itemize}[leftmargin=*, itemindent=0pt, labelsep=0.5em]
+                        \item Si algún cálculo arroja un error matemático, mostrar Indeterminado.
+                        \item Si algún cálculo no se puede efectuar para un conjunto de datos directamente no mostrarlo.
+                        \item Adjuntar una interpretación o significado del resultado obtenido para cada medida de forma.
+                        \item Mostrar las medidas en el orden Coef. de asimetría de Kurtosis, de Fisher, de Pearson y de Bowley.
+                        \item Mostrar las fórmulas usadas para el cálculo de las medidas de forma.
+                        \item Si existen 2 fórmulas para calcular la misma medida de forma, realizar el cálculo con ambas y mostrarlas al usuario.
+                    \end{itemize} & \tblCellMoscowShould \\
+                \hline
+                    \cellcolor{tblRowMain01}\textbf{R06} & Cálculo de tablas cruzadas (contingencia). & \begin{itemize}[leftmargin=*, itemindent=0pt, labelsep=0.5em]
+                        \item Permitir solo el ingreso de datos de tipo cualitativos.
+                        \item Se podrán ingresar un máximo de dos variables a la vez.
+                        \item Permitir modificar los nombres de las variables en la tabla de contingencia obtenida.
+                        \item Permitir al usuario cambiar entre una vista de total y una de proporciones o porcentajes para los conteos y resultados en la tabla de contingencia.
+                    \end{itemize} & \tblCellMoscowWont \\
+                \hline
+                    \cellcolor{tblRowMain01}\textbf{R07.1} & Visualización de distribuciones de frecuencia & \begin{itemize}[leftmargin=*, itemindent=0pt, labelsep=0.5em]
+                        \item Visualización de Distribuciones de frecuencia para variables cuantitativas y cualitativas.
+                        \item Mostrar los resultados cuantitativos sin agrupar y cualitativos por medio de una tabla con las siguientes columnas Elemento, Frecuencia Absoluta ($f_i$), Frecuencia Absoluta Acumulada ($F_i$), Frecuencia Relativa ($h_i$), Frecuencia Relativa Porcentual($h_i \%$), Frecuencia Relativa Acumulada ($H_i$) y Frecuencia Relativa Acumulada Porcentual ($H_i \%$).
+                        \item Mostrar los resultados cuantitativos agrupados por medio de una tabla con las siguientes columnas Intervalos $L_i$, $L_s$, Marca de Clase ($X_i$), Frecuencia Absoluta ($f_i$), Frecuencia Absoluta Acumulada ($F_i$), Frecuencia Relativa ($h_i$), Frecuencia Relativa Porcentual($h_i \%$), Frecuencia Relativa Acumulada ($H_i$) y Frecuencia Relativa Acumulada Porcentual ($H_i \%$).
+                        \item Soporte con Scroll para múltiples filas de resultados.
+                    \end{itemize} & \alta{ALTO} \\
+                \hline
+                    \cellcolor{tblRowMain01}\textbf{R07.2} & Mostrar medidas de resumen junto a distribuciones de frecuencia. & \begin{itemize}[leftmargin=*, itemindent=0pt, labelsep=0.5em]
+                        \item Agrupar medidas de resumen por tipo para mejorar la visualización.
+                        \item Mostrar la fórmula usada para el cálculo.
+                    \end{itemize} & \alta{ALTO} \\
+                \hline
+                    \cellcolor{tblRowMain01}\textbf{R07.3} & Permitir modificar la forma en que se calculan los intervalos inferiores ($L_i$) y superiores ($L_s$). & \begin{itemize}[leftmargin=*, itemindent=0pt, labelsep=0.5em]
+                        \item Brindar un botón al usuario para cambiar el modo de cálculo de intervalos.
+                        \item Solo aplica a variables cuantitativas continuas o cuantitativas discretas agrupadas.
+                        \item Calcular los intervalos usando una amplitud ($C$) resultado de aplicar redondeo por exceso, además, el valor de $L_s$ para el último intervalo excederá al valor máximo de los datos y será abierto $L_s\rangle$.
+                        \item Calcular los intervalos usando una amplitud ($C$) resultado de aplicar redondeo estándar, además, el valor de $L_s$ para el último intervalo debe de ser igual al valor máximo de los datos y será cerrado $[L_i , L_s]$.
+                    \end{itemize} & \alta{ALTO} \\
+                \hline
+                    \cellcolor{tblRowMain01}\textbf{R08} & Cálculo de frecuencias absolutas y relativas. & \begin{itemize}[leftmargin=*, itemindent=0pt, labelsep=0.5em]
+                        \item Cálculo de frecuencias absolutas y frecuencias absolutas acumuladas.
+                        \item Cálculo de frecuencias relativas y frecuencias relativas acumuladas.
+                    \end{itemize} & \alta{ALTO} \\
+                \hline
+                    \cellcolor{tblRowMain01}\textbf{R09} & Para el cálculo de frecuencias se deben aceptar variables cuantitativas y cualitativas. & \begin{itemize}[leftmargin=*, itemindent=0pt, labelsep=0.5em]
+                        \item Aceptar variables cuantitativas continuas (pueden tomar valores decimales o negativos entre un intervalo) y discretas (solo pueden tomar valores enteros positivos).
+                        \item Aceptar variables cualitativas ordinales (con jerarquía) y nominales (sin jerarquía).
+                    \end{itemize} & \alta{ALTO} \\
+                \hline
+                    \cellcolor{tblRowMain01}\textbf{R10} & Se debe poder ajustar el nivel de precisión de decimales para los resultados obtenidos. & \begin{itemize}[leftmargin=*, itemindent=0pt, labelsep=0.5em]
+                        \item El ajuste será hasta un mínimo de 2 decimales.
+                        \item El ajuste será hasta un máximo de 15 decimales.
+                        \item El ajuste afectará a todo resultado decimal que se obtenga del cálculo.
+                        \item El ajuste mostrará los decimales incluso de resultados enteros.
+                    \end{itemize} & \alta{ALTO} \\
+                \hline
+                    \cellcolor{tblRowMain01}\textbf{R10.1} & Manejar errores de punto flotante. & \begin{itemize}[leftmargin=*, itemindent=0pt, labelsep=0.5em]
+                        \item 
+                    \end{itemize} & \alta{ALTO} \\
+                \hline
+                    \cellcolor{tblRowMain01}\textbf{R11} & Se debe proporcionar al usuario una forma manual de ingresar los datos a analizar. & \begin{itemize}[leftmargin=*, itemindent=0pt, labelsep=0.5em]
+                        \item No se podrán ingresar datos con longitud mayor a 2000 caracteres en la versión desktop.
+                        \item No se podrán ingresar datos con longitud mayor a 1500 caracteres en la versión web.
+                        \item Cada una de las observaciones se separarán por comas o puntos y comas.
+                        \item Se usarán puntos para separar la parte entera de la parte decimal de un número.
+                        \item Los valores cualitativos serán sensibles a mayúsculas, minúsculas, acentos, etc.
+                        \item El input de datos será un área Scrolleable.
+                    \end{itemize} & \alta{ALTO} \\
+                \hline
+                    \cellcolor{tblRowMain01}\textbf{R12} & Generación de gráficos para las frecuencias obtenidas según el tipo de variable (cualitativa o cuantitativa). & \begin{itemize}[leftmargin=*, itemindent=0pt, labelsep=0.5em]
+                        \item Gráficos de Histogramas, Polígono de Frecuencias, Ojiva y Diagrama de Cajas para resultados cuantitativos agrupados.
+                        \item Gráficos de Barras, Gráfico de Bastones, Gráfico de Pastel y Gráfico de Escalones para resultados cuantitativos sin agrupar y cualitativos.
+                        \item En gráficos cualitativos respetar el orden para resultados cualitativos ordinales.
+                    \end{itemize} & \media{MEDIO} \\
+                \hline
+                    \cellcolor{tblRowMain01}\textbf{R13} & Permitir seleccionar la calidad de un gráfico antes de exportar & \begin{itemize}[leftmargin=*, itemindent=0pt, labelsep=0.5em]
+                        \item Permitir seleccionar la Resolución (Píxeles).
+                        \item Permitir seleccionar la Densidad de Píxeles (PPP/DPI).
+                        \item Permitir seleccionar Formato de Archivo y Compresión.
+                    \end{itemize} & \baja{BAJO} \\
+                \hline
+                    \cellcolor{tblRowMain01}\textbf{R14} & Permitir exportar los gráficos generados. & \begin{itemize}[leftmargin=*, itemindent=0pt, labelsep=0.5em]
+                        \item Especificar el nombre del gráfico antes de exportar.
+                        \item Especificar la ruta a la cual se exportará el gráfico.
+                    \end{itemize} & \media{MEDIO} \\
+                \hline
+                    \cellcolor{tblRowMain01}\textbf{R15.1} & Permitir especificar cuando los datos ingresados para el cálculo de distribuciones de frecuencia y medidas de resumen se tratan de datos provenientes de una población o muestra. & \begin{itemize}[leftmargin=*, itemindent=0pt, labelsep=0.5em]
+                        \item Se mostrará un Combobox con las opciones ``población'' y ``muestra''.
+                        \item El valor por defecto es siempre ``muestra''.
+                        \item No se permite un valor vacío.
+                    \end{itemize} & \baja{BAJO} \\
+                \hline
+                    \cellcolor{tblRowMain01}\textbf{R15.2} & Permitir modificar la forma en la que se calculan las Medidas de Resumen (para muestra o población). & \begin{itemize}[leftmargin=*, itemindent=0pt, labelsep=0.5em]
+                        \item Usar fórmulas de población para las Medidas de Resumen cuando se especifiquen datos provenientes de una población.
+                        \item Usar fórmulas de muestra para las Medidas de Resumen cuando se especifiquen datos provenientes de una muestra.
+                    \end{itemize} & \baja{BAJO} \\
+                \hline
+                    \cellcolor{tblRowMain01}\textbf{R16.1} & Registrar todas las acciones realizadas y los errores que se den en el sistema. & \begin{itemize}[leftmargin=*, itemindent=0pt, labelsep=0.5em]
+                        \item Los Logs se almacenarán en una ubicación temporal del sistema en la versión Desktop de la aplicación.
+                        \item Los Logs se almacenarán en formato ``.json''
+                        \item Los Logs no estarán disponibles en la versión Web de la aplicación.
+                        \item Los Logs tendrán los siguientes campos: Timestamp, Importancia (DEBUG, INFO, WARNING, ERROR, FATAL), ID de proceso (PID) o nombre del hilo, Mensaje y Código de Error.
+                        \item Los Logs tienen un TTL (Time To Live) de entre 1 hora y 1 día.
+                    \end{itemize} & \baja{BAJO} \\
+                \hline
+                    \cellcolor{tblRowMain01}\textbf{R16.2} & Añadir una ventana especial para visualizar los Logs  & \begin{itemize}[leftmargin=*, itemindent=0pt, labelsep=0.5em]
+                        \item La ventana leerá todos los Logs y los mostrará en una tabla organizada.
+                        \item Se podrá ordenar los resultados por fecha
+                        \item Se podrá filtrar los resultados por Importancia.
+                        \item Se podrá filtrar los resultados por Código de Error.
+                    \end{itemize} & \baja{BAJO} \\
+                \hline
+                    \cellcolor{tblRowMain01}\textbf{R17} & Detener la ejecución del programa si algún error grave ocurre. & \begin{itemize}[leftmargin=*, itemindent=0pt, labelsep=0.5em]
+                        \item Cuando ocurran condiciones de carrera.
+                        \item Cuando ocurra un bloqueo de la aplicación.
+                    \end{itemize} & \media{MEDIO} \\
+                \hline
+                    \cellcolor{tblRowMain01}\textbf{R18.1} & Manejo avanzado de excepciones en el sistema. & \begin{itemize}[leftmargin=*, itemindent=0pt, labelsep=0.5em]
+                        \item Usar códigos de error para distinguir cada error de forma única, el código tendrá la siguiente estructura: \{Dominio\}\_\{Categoria\}\_\{Número Secuencial 001-999\}.
+                        \item Aplicar lógica transversal para capturar excepciones, para evitar duplicar lógica.
+                        \item Crear excepciones personalizadas según cada tipo de cálculo.
+                        \item Usar una excepción base para agrupar las excepciones propias de la aplicación.
+                    \end{itemize} & \alta{ALTO} \\
+                \hline
+                    \cellcolor{tblRowMain01}\textbf{R18.2} & Mostrar errores de forma adecuada al usuario. & \begin{itemize}[leftmargin=*, itemindent=0pt, labelsep=0.5em]
+                        \item Mostrar ventanas o mensajes de error al usuario.
+                        \item Las ventanas o mensajes deben tener iconos descriptivos.
+                        \item Las excepciones personalizadas deben devolver información relevante para ser mostradas luego al usuario o para Log. Deben mostrar Timestamp, Importancia (DEBUG, INFO, WARNING, ERROR, FATAL), ID de proceso (PID) o nombre del hilo, Mensaje y Código de Error.
+                        \item Las ventanas o mensajes deben contar con un mensaje sencillo que describa el error y un código de error (si el error es conocido).
+                    \end{itemize} & \alta{ALTO} \\
+                \hline
+                    \cellcolor{tblRowMain01}\textbf{R19} & Implementar ventanas de carga o progreso en las operaciones más pesadas. & \begin{itemize}[leftmargin=*, itemindent=0pt, labelsep=0.5em]
+                        \item Las ventanas de carga deben contar con un mensaje que indique el proceso que se está ejecutando.
+                        \item Las ventanas de carga deben contar con un spin (si la operación no se puede medir) y loader (si la operación es estimable).
+                        \item Implementar lógica transversal para monitorear el progreso de una operación.
+                        \item Impedir el cierre de la aplicación (si es posible) y de la ventana de carga si este último está presente.
+                        \item En operaciones multithread medir el progreso según el número de hilos que terminen la operación.
+                    \end{itemize} & \media{MEDIO} \\
+                \hline
+                    \cellcolor{tblRowMain01}\textbf{R20} & Procesamiento paralelo para las operaciones más complejas del sistema. & \begin{itemize}[leftmargin=*, itemindent=0pt, labelsep=0.5em]
+                        \item Operaciones como generación de gráficos, cálculo de más de 10000 datos, exportación de múltiples archivos o datos en simultáneo.
+                        \item Implementar procesamiento en múltiples hilos de forma paralela.
+                    \end{itemize} & \media{MEDIO} \\
+                \hline
+                    \cellcolor{tblRowMain01}\textbf{R21.1} & Permitir agrupar en intervalos las frecuencias obtenidas para valores cuantitativos continuos. & \begin{itemize}[leftmargin=*, itemindent=0pt, labelsep=0.5em]
+                        \item Después de realizar un cálculo de distribución de frecuencias, se le brindará al usuario la opción de agrupar o no los resultados en intervalos, esto para variables cuantitativas continuas o discretas.
+                        \item Al cambiar entre resultados agrupados y no agrupados, se afectarán la distribución de frecuencias obtenidas y las medidas de resumen.
+                        \item Guardar los resultados previamente obtenidos de un cálculo agrupado o no agrupado para evitar lentitud al cambiar entre enfoques.
+                        \item Cada vez que se cambie entre resultados agrupados y no agrupados colocar una ventana de carga solo para indicar que se está realizando un proceso de recálculo de los resultados.
+                    \end{itemize} & \media{MEDIO} \\
+                \hline
+                    \cellcolor{tblRowMain01}\textbf{R21.2} & Detectar cuando los resultados para un grupo de datos cuantitativos solo se puedan mostrar de forma no agrupada o agrupada en intervalos. & \begin{itemize}[leftmargin=*, itemindent=0pt, labelsep=0.5em]
+                        \item Agrupar los resultados obtenidos en intervalos solo cuando: El número de datos sea mayor a 500, cuando el valor de m (amplitud de intervalos) este entre 5 y 15 y cuando el número de observaciones supere el 10\% del total de observaciones.
+                        \item No agrupar los resultados obtenidos cuando se cumpla el escenario contrario al especificado antes. 
+                    \end{itemize} & \baja{BAJO} \\
+                \hline
+                    \cellcolor{tblRowMain01}\textbf{R22} & Organizar de mejor manera las observaciones obtenidas para la distribución de frecuencias para variables cualitativas. & \begin{itemize}[leftmargin=*, itemindent=0pt, labelsep=0.5em]
+                        \item Las observaciones obtenidas para la distribución de frecuencia para variables cualitativas ordinales se deben ordenar de mayor jerarquía a menor jerarquía.
+                        \item Las observaciones obtenidas para la distribución de frecuencia para variables cualitativas nominales se deben ordenar por orden alfabético.
+                    \end{itemize} & \media{MEDIO} \\
+                \hline
+                    \cellcolor{tblRowMain01}\textbf{R23} & Permitir modificar aspectos estéticos de los gráficos generados. & \begin{itemize}[leftmargin=*, itemindent=0pt, labelsep=0.5em]
+                        \item Permitir modificar colores de los gráficos, brindando la libertad de escoger un mismo color para todo el gráfico (si es de barras, histograma o similar) o un esquema de colores (si es de pastel).
+                        \item Permitir modificar el estilo del gráfico, si es para presentación, informe o trabajo de investigación.
+                        \item Permitir modificar la fuente, tamaño y estilo (normal, bold, italic) de las etiquetas de los gráficos (títulos, eje x, eje y, etc.).
+                        \item Permitir variar la precisión de los resultados que se muestran en los gráficos, pudiendo variar entre 2 y 5 decimales.
+                    \end{itemize} & \baja{BAJO} \\
+                \hline
+                    \cellcolor{tblRowMain01}\textbf{R24.1} & Permitir exportar un documento con los resultados obtenidos. & \begin{itemize}[leftmargin=*, itemindent=0pt, labelsep=0.5em]
+                        \item Se podrá seleccionar qué resultados exportar en el documento (distribuciones de frecuencias, ciertas medidas de resumen, pruebas de hipótesis, etc.).
+                        \item Como mínimo se debe seleccionar un resultado para poder exportar.
+                        \item Especificar nombre del documento de salida.
+                        \item Especificar ruta de exportación del documento.
+                    \end{itemize} & \media{MEDIO} \\
+                \hline
+                    \cellcolor{tblRowMain01}\textbf{R24.2} & Permitir exportar resultados de Medidas de Resumen en forma de tabla o en forma de texto. & \begin{itemize}[leftmargin=*, itemindent=0pt, labelsep=0.5em]
+                        \item Al exportar los resultados como tabla o como texto evitar incluir resultados demasiado largos, como percentiles o deciles completos.
+                        \item Agrupar las Medidas de Resumen en una única tabla o sección por Medidas de Tendencia Central, Medidas de Dispersión, Medidas de Posición y Medidas de Forma.
+                        \item Junto a cada Medida de Resumen incluir la fórmula usada junto a su desarrollo (sin incluir todo el procedimiento de sumas y multiplicaciones) y resultado final.
+                    \end{itemize} & \media{MEDIO} \\
+                \hline
+                    \cellcolor{tblRowMain01}\textbf{R25.1} & Permitir modificar la fuente tipográfica del documento con los resultados a exportar. & \begin{itemize}[leftmargin=*, itemindent=0pt, labelsep=0.5em]
+                        \item Proporcionar fuentes tipográficas usadas para presentación como Arial 11, Times New Roman 12 y Calibri 11.
+                    \end{itemize} & \baja{BAJO} \\
+                \hline
+                    \cellcolor{tblRowMain01}\textbf{R25.2} & Permitir variar el interlineado del texto en el documento con los resultados a exportar. & \begin{itemize}[leftmargin=*, itemindent=0pt, labelsep=0.5em]
+                        \item Brindar al usuario la opción de usar interlineados estándar de 1.5 o 2.
+                    \end{itemize} & \baja{BAJO} \\
+                \hline
+                    \cellcolor{tblRowMain01}\textbf{R25.3} & Permitir modificar la numeración de títulos y subtítulos en el documento con los resultados a exportar. & \begin{itemize}[leftmargin=*, itemindent=0pt, labelsep=0.5em]
+                        \item Brindar opciones de numeración arábiga o romana.
+                    \end{itemize} & \baja{BAJO} \\
+                \hline
+                    \cellcolor{tblRowMain01}\textbf{R25.4} & Permitir modificar el tamaño y estilo tipográfico de títulos y subtítulos en el documento con los resultados a exportar. & \begin{itemize}[leftmargin=*, itemindent=0pt, labelsep=0.5em]
+                        \item Brindar opciones de variación de tamaño de mayor a menor cuando más profundo es el título.
+                        \item Limitar la variación de tamaño a máximo títulos de nivel 4.
+                        \item Brindar opciones de estilo tipográfico como Título 1 Bold, Título 2 Bold, Título 3 Bold + Italic y Título 4 Italic.
+                        \item Limitar la variación de estilo tipográfico a máximo títulos de nivel 4.
+                    \end{itemize} & \baja{BAJO} \\
+                \hline
+                    \cellcolor{tblRowMain01}\textbf{R26} & Permitir modificar aspectos estéticos de las tablas de distribución de frecuencias y tablas de medidas de resumen exportadas en el documento. & \begin{itemize}[leftmargin=*, itemindent=0pt, labelsep=0.5em]
+                        \item Permitir modificar el color de encabezados de las tablas de resultados obtenidos.
+                        \item Permitir modificar estilo tipográfico de los encabezados de las tablas de resultados obtenidos, proporcionar opciones como Bold + Italic o solo Bold.
+                        \item Permitir modificar el color de la columna de observaciones o intervalos en la tabla de distribución de frecuencias.
+                        \item Permitir modificar la fuente tipografía usada en las tablas, brindar las opciones Console 11 y Courier New 11.
+                    \end{itemize} & \baja{BAJO} \\
+                \hline
+                    \cellcolor{tblRowMain01}\textbf{R27} & Permitir exportar el documento con los resultados obtenidos en formato .pdf, .docx o .xlsx. & \begin{itemize}[leftmargin=*, itemindent=0pt, labelsep=0.5em]
+                        \item Proporcionar un Combobox para seleccionar entre los 3 formatos disponibles.
+                    \end{itemize} & \alta{ALTO} \\
+                \hline
+                    \cellcolor{tblRowMain01}\textbf{R28.1} & Brindar un editor donde puedas añadir texto al documento a exportar. & \begin{itemize}[leftmargin=*, itemindent=0pt, labelsep=0.5em]
+                        \item Antes de exportar el documento habrá una opción para editar el contenido del archivo antes de exportarlo.
+                        \item En la versión Desktop se mostrará un pequeño editor con el contenido en formato .qmd.
+                        \item En la versión Web se mostrará un pequeño editor con el contenido en formato .md.
+                        \item Validar errores antes de compilar el nuevo contenido.
+                    \end{itemize} & \media{MEDIO} \\
+                \hline
+                    \cellcolor{tblRowMain01}\textbf{R28.2} & El editor permitirá añadir o modificar los títulos de las secciones, subsecciones y subsubsecciones. & \begin{itemize}[leftmargin=*, itemindent=0pt, labelsep=0.5em]
+                        \item Limitar el nivel máximo de secciones a tres.
+                        \item Limitar el número máximo de caracteres de un título para una sección a 50.
+                    \end{itemize} & \baja{BAJO} \\
+                \hline
+                    \cellcolor{tblRowMain01}\textbf{R29} & Brindar al usuario la posibilidad de añadir una portada al documento a exportar y permitirle modificar la información de dicha portada. & \begin{itemize}[leftmargin=*, itemindent=0pt, labelsep=0.5em]
+                        \item La portada se podrá seleccionar de un pool predeterminado.
+                        \item Existirá una portada básica que incluirá título del documento, autor, asignatura (opcional), docente (opcional) y fecha.
+                        \item Existirá una portada para presentación el cual incluirá la misma información que la portada básica, pero con un diseño tipo informe.
+                    \end{itemize} & \baja{BAJO} \\
+                \hline
+                    \cellcolor{tblRowMain01}\textbf{R30} & Permitir al usuario añadir una tabla de contenido o índice al documento a exportar. & \begin{itemize}[leftmargin=*, itemindent=0pt, labelsep=0.5em]
+                        \item La tabla de contenido asociará automáticamente los títulos de las secciones, subsecciones y subsubsecciones.
+                    \end{itemize} & \baja{BAJO} \\
+                \hline
+                    \cellcolor{tblRowMain01}\textbf{R31} & Permitir al usuario elegir qué resultados se van a incluir en el documento exportado. & \begin{itemize}[leftmargin=*, itemindent=0pt, labelsep=0.5em]
+                        \item Agrupar los resultados disponibles por tipo.
+                        \item Brindar un checklist al usuario para seleccionar los resultados de forma individual.
+                        \item Brindar una opción al usuario para seleccionar todos los resultados de un tipo determinado.
+                        \item Prohibir exportar un documento sin resultados.
+                    \end{itemize} & \media{MEDIO} \\
+                \hline
+                    \cellcolor{tblRowMain01}\textbf{R32} & Brindar al usuario una opción para incluir gráficos al documento a exportar. (como máximo 2).  & \begin{itemize}[leftmargin=*, itemindent=0pt, labelsep=0.5em]
+                        \item Los gráficos disponibles para generar e insertar dependerán del tipo de variable.
+                        \item Los gráficos se insertarán por defecto justo después de una tabla de frecuencias.
+                        \item Los gráficos se insertarán por defecto justo después de los resultados de una prueba de hipótesis.
+                        \item Validar que el gráfico sea correcto antes de compilar el contenido.
+                    \end{itemize} & \baja{BAJO} \\
+                \hline
+                    \cellcolor{tblRowMain01}\textbf{R33} & Permitir al usuario modificar aspectos estéticos del programa, como bordes, fuente, etc.  & \begin{itemize}[leftmargin=*, itemindent=0pt, labelsep=0.5em]
+                        \item Centralizar y agrupar estas configuraciones en un panel de configuración.
+                    \end{itemize} & \baja{BAJO} \\
+                \hline
+                    \cellcolor{tblRowMain01}\textbf{R34} & El programa debe proporcionar una sección para el cálculo de tamaño de muestra por medio del M.A.S. (Muestreo Aleatorio Simple). & \begin{itemize}[leftmargin=*, itemindent=0pt, labelsep=0.5em]
+                        \item Mostrar en sección dedicada.
+                    \end{itemize} & \media{MEDIO} \\
+                \hline
+                    \cellcolor{tblRowMain01}\textbf{R35.1} & Permitir especificar si el cálculo de tamaño de muestra será sobre una población finita o infinita. & \begin{itemize}[leftmargin=*, itemindent=0pt, labelsep=0.5em]
+                        \item Brindar un ComboBox con las opciones ``población finita'' y ``población infinita''.
+                        \item No habrá un valor por defecto.
+                        \item No se permiten valores vacíos.
+                    \end{itemize} & \baja{BAJO} \\
+                \hline
+                    \cellcolor{tblRowMain01}\textbf{R35.2} & Permitir modificar la forma en que se calcula el tamaño de muestra por M.A.S (población finita o infinita). & \begin{itemize}[leftmargin=*, itemindent=0pt, labelsep=0.5em]
+                        \item Usar fórmulas para población finita para el cálculo de tamaño de muestra cuando se especifique población finita.
+                        \item Usar fórmulas para población infinita para el cálculo de tamaño de muestra cuando se especifique población finita.
+                    \end{itemize} & \baja{BAJO} \\
+                \hline
+                    \cellcolor{tblRowMain01}\textbf{R36.1} & Permitir especificar el tipo de los datos a recolectar sobre la población para el cálculo de tamaño de muestra será sobre una población finita o infinita. & \begin{itemize}[leftmargin=*, itemindent=0pt, labelsep=0.5em]
+                        \item Esta selección estará bloqueada si no se selecciona el tamaño de población (finita o infinita).
+                        \item Brindar un ComboBox con las opciones ``cuantitativa'' y ``cualitativa''.
+                        \item No habra un valor por defecto.
+                        \item No se permiten valores vacíos.
+                    \end{itemize} & \baja{BAJO} \\
+                \hline
+                    \cellcolor{tblRowMain01}\textbf{R36.2} & Permitir modificar la forma en que se calcula el tamaño de muestra por M.A.S (datos cuantitativos o datos cualitativos). & \begin{itemize}[leftmargin=*, itemindent=0pt, labelsep=0.5em]
+                        \item Usar fórmulas para datos cuantitativos para el cálculo de tamaño de muestra cuando se especifique población finita o infinita.
+                        \item Usar fórmulas para datos cualitativos para el cálculo de tamaño de muestra cuando se especifique población finita  o infinita.
+                    \end{itemize} & \baja{BAJO} \\
+                \hline
+                    \cellcolor{tblRowMain01}\textbf{R37.1} & Cálculo de pruebas de hipótesis t-test con la media de una sola muestra (One-Sample t-test). & \begin{itemize}[leftmargin=*, itemindent=0pt, labelsep=0.5em]
+                        \item Solicitar la media de la muestra como valor de referencia ($\mu_0$).
+                        \item Si no se cuenta con la media, solicitar los datos de la muestra para calcular la media ($\mu_0$).
+                        \item Solicitar Hipótesis Nula ($H_0$).
+                        \item Solicitar Hipótesis Alternativa ($H_1$).
+                        \item Mostrar Hipótesis válida.
+                    \end{itemize} & \alta{ALTO} \\
+                \hline
+                    \cellcolor{tblRowMain01}\textbf{R37.2} & Cálculo de pruebas de hipótesis t-test con una la media de dos muestras independientes (Two-Sample t-test). & \begin{itemize}[leftmargin=*, itemindent=0pt, labelsep=0.5em]
+                        \item Solicitar la media de cada muestra como valor de referencia ($\mu_1$, $\mu_2$).
+                        \item Si no se cuenta con la media, solicitar los datos de cada muestra para calcular la media ($\mu_1$, $\mu_2$). 
+                        \item Solicitar Hipótesis Nula ($H_0$).
+                        \item Solicitar Hipótesis Alternativa ($H_1$).
+                        \item Mostrar Hipótesis válida.
+                    \end{itemize} & \media{MEDIO} \\
+                \hline
+                    \cellcolor{tblRowMain01}\textbf{R37.3} & Cálculo de pruebas de hipótesis t-test con una la media de dos muestras relacionadas (Two-Sample t-test). & \begin{itemize}[leftmargin=*, itemindent=0pt, labelsep=0.5em]
+                        \item Solicitar las medias de la muestra ($\mu_1$, $\mu_2$) para calcular el valor de referencia ($\mu_d$).
+                        \item Calcular el valor de referencia ($\mu_d$) a partir de las medias de la muestra.
+                        \item Si no se cuenta con la media, solicitar los datos de la muestra para calcular las medias ($\mu_1$, $\mu_2$). Tener en cuenta que los datos serán diferentes pero de la misma muestra. 
+                        \item Solicitar Hipótesis Nula ($H_0$).
+                        \item Solicitar Hipótesis Alternativa ($H_1$).
+                        \item Mostrar Hipótesis válida.
+                    \end{itemize} & \media{MEDIO} \\
+                \hline
+                    \cellcolor{tblRowMain01}\textbf{R38} & Cálculo de ANOVA (Analysis of Variance / Análisis de Varianza) de uno y varios factores.  & \begin{itemize}[leftmargin=*, itemindent=0pt, labelsep=0.5em]
+                        \item 
+                    \end{itemize} & \baja{BAJO} \\
+                \hline
+                    \cellcolor{tblRowMain01}\textbf{R39} & Cálculo de pruebas no paramétricas (Mann-Whitney, Kruskal-Wallis). & \begin{itemize}[leftmargin=*, itemindent=0pt, labelsep=0.5em]
+                        \item 
+                    \end{itemize} & \baja{BAJO} \\
+                \hline
+                    \cellcolor{tblRowMain01}\textbf{R40} & Cálculo de pruebas de Chi-cuadrado (x2). & \begin{itemize}[leftmargin=*, itemindent=0pt, labelsep=0.5em]
+                        \item 
+                    \end{itemize} & \alta{ALTO} \\
+                \hline
+                    \cellcolor{tblRowMain01}\textbf{R41} & Cálculo de intervalos de confianza automáticos. & \begin{itemize}[leftmargin=*, itemindent=0pt, labelsep=0.5em]
+                        \item Si el tipo de cálculo lo permite, mostrar los intervalos de confianza resultantes.
+                        \item Mostrar la fórmula usada para el cálculo.
+                        \item Comparar los intervalos de confianza con el resultado obtenido.
+                    \end{itemize} & \alta{ALTO} \\
+                \hline
+                    \cellcolor{tblRowMain01}\textbf{R42} & Validación de supuestos (normalidad, homoscedasticidad). & \begin{itemize}[leftmargin=*, itemindent=0pt, labelsep=0.5em]
+                        \item 
+                    \end{itemize} & \baja{BAJO} \\
+                \hline
+                    \cellcolor{tblRowMain01}\textbf{R43} & Se debe mostrar al usuario un gráfico que muestre los intervalos de confianza. & \begin{itemize}[leftmargin=*, itemindent=0pt, labelsep=0.5em]
+                        \item 
+                    \end{itemize} & \media{MEDIO} \\
+                \hline
+                    \cellcolor{tblRowMain01}\textbf{R44} & Contrastar de forma gráfica los resultados de una prueba de hipótesis. & \begin{itemize}[leftmargin=*, itemindent=0pt, labelsep=0.5em]
+                        \item 
+                    \end{itemize} & \media{MEDIO} \\
+                \hline
+                    \cellcolor{tblRowMain01}\textbf{R47} & Drag \& drop para variables. & \begin{itemize}[leftmargin=*, itemindent=0pt, labelsep=0.5em]
+                        \item 
+                    \end{itemize} & \baja{BAJO} \\
+                \hline
+                    \cellcolor{tblRowMain01}\textbf{R48.1} & Modo oscuro & \begin{itemize}[leftmargin=*, itemindent=0pt, labelsep=0.5em]
+                        \item Brindar un modo oscuro y modo claro.
+                    \end{itemize} & \media{MEDIO} \\
+                \hline
+                    \cellcolor{tblRowMain01}\textbf{R48.1} & Accesibilidad visual & \begin{itemize}[leftmargin=*, itemindent=0pt, labelsep=0.5em]
+                        \item Permitir al usuario configurar tamaño de fuente de la aplicación, entre 10 a 15 en fuentes de la aplicación y entre 8 a 13 en fuentes para resultados.
+                        \item Permitir al usuario configurar el contraste de la aplicación.
+                    \end{itemize} & \media{MEDIO} \\
+                \hline
+                    \cellcolor{tblRowMain01}\textbf{R49} & Tooltips explicativos (educativos). & \begin{itemize}[leftmargin=*, itemindent=0pt, labelsep=0.5em]
+                        \item 
+                    \end{itemize} & \media{MEDIO} \\
+                \hline
+                    \cellcolor{tblRowMain01}\textbf{R50} & Recomendación automática de pruebas estadísticas. & \begin{itemize}[leftmargin=*, itemindent=0pt, labelsep=0.5em]
+                        \item 
+                    \end{itemize} & \baja{BAJO} \\
+                \hline
+                    \cellcolor{tblRowMain01}\textbf{R51} & Sistema de ayuda contextual.  & \begin{itemize}[leftmargin=*, itemindent=0pt, labelsep=0.5em]
+                        \item La ayuda se mostrará al iniciar el programa por primera vez.
+                        \item La ayuda guiará al usuario en sus primeros cálculos mediante el uso de datos de prueba.
+                        \item El usuario podrá saltar la ayuda.
+                        \item El usuario podrá activar la ayuda en cualquier momento.
+                    \end{itemize} & \baja{BAJO} \\
+                \hline
+                    \cellcolor{tblRowMain01}\textbf{R52} & Accesibilidad para personas con discapacidad (WCAG). & \begin{itemize}[leftmargin=*, itemindent=0pt, labelsep=0.5em]
+                        \item 
+                    \end{itemize} &  \\
+                \hline
+                    \cellcolor{tblRowMain01}\textbf{R53} & Soporte multilenguaje. & \begin{itemize}[leftmargin=*, itemindent=0pt, labelsep=0.5em]
+                        \item Para la primera versión considerar idiomas como español (latinoamericano), e inglés (americano).
+                    \end{itemize} & \alta{ALTO} \\
+                \hline
+            \end{longtable}
+
+        \subsection{Requisitos No Funcionales}
+
+    \newpage
+
+    \section{Análisis de Viabilidad}
+    
+        % TODO: Realizar analisis de viabilidad de requisitos
+        % QUESTION: ¿Como se hace un analisis de viabilidad de requisitos?
+        % QUESTION: ¿Se deberia incluir esta tabla aqui o deberia ir aparte en otro documento?
+
+        \begin{longtable}{C{0.03\textwidth} | L{0.3\textwidth} | C{0.12\textwidth} | L{0.33\textwidth} | C{0.1\textwidth}}
+            \caption{Análisis de Viabilidad} \label{tab:table-analisis-viabilidad} \\
+    
+            \hline
+                \rowcolor{tblHeaderMain01}
+                \textbf{ID} & \textbf{Descripción} & \textbf{Viabilidad} & \textbf{Justificación} & \textbf{Acción} \\
+            \hline
+            \endfirsthead
+            
+            \hline
+                \rowcolor{tblHeaderMain01}
+                \textbf{ID} & \textbf{Descripción} & \textbf{Viabilidad} & \textbf{Justificación} & \textbf{Acción} \\
+            \hline
+            \endhead
+
+                \cellcolor{tblRowMain01}\textbf{R01} & El sistema debe ser portable (versión de escritorio y web). & Viable con Restricciones & Se requiere de tiempo adicional para planificar la arquitectura y desarrollar ambas versiones en tecnologías y plataformas diferentes. & Implementar Parcialmente  \\
+            \hline
+                \cellcolor{tblRowMain01}\textbf{R02} & Cálculo de Medidas de tendencia central: media aritmética, media geométrica, mediana y moda. & Viable & Se cuentan con los conocimientos necesarios sobre estas medidas, por lo que es posible implementar las fórmulas de cálculo en un tiempo relativamente corto. & Implementar \\
+            \hline
+                \cellcolor{tblRowMain01}\textbf{R03} & Cálculo de Medidas de dispersión: varianza, desviación estándar y coeficiente de variación porcentual. & Viable & Se cuentan con los conocimientos necesarios sobre estas medidas, por lo que es posible implementar las fórmulas de cálculo en un tiempo relativamente corto. & Implementar \\
+            \hline
+                \cellcolor{tblRowMain01}\textbf{R04} & Cálculo de Medidas de posición: cuartiles, deciles y percentiles. & Viable & Se cuentan con los conocimientos necesarios sobre estas medidas, por lo que es posible implementar las fórmulas de cálculo en un tiempo relativamente corto. \\
+            \hline
+                \cellcolor{tblRowMain01}\textbf{R05} & Cálculo de Medidas de forma: asimetría, coef. de asimetría de Kurtosis, de Fisher, de Pearson y de Bowley. & Parcialmente Viable & Se requiere investigar más sobre estas medidas, se podrían llegar a implementar las fórmulas de cálculo en un tiempo medianamente corto. & Replanificar \\
+            \hline
+                \cellcolor{tblRowMain01}\textbf{R06} & Cálculo de tablas cruzadas (contingencia). & No Viable & Se tiene muy poco conocimiento sobre esta herramienta, además, llevaría mucho tiempo planificar y desarrollar la logica necesaria. & Posponer para una versión futura \\
+            \hline
+                \cellcolor{tblRowMain01}\textbf{R07} & Visualización de distribuciones. & Viable & Se deben investigar las diferentes formas de mostrar los resultados. & Implementar \\
+            \hline
+                \cellcolor{tblRowMain01}\textbf{R08} & Cálculo de frecuencias absolutas y relativas. & Viable & Se tienen los conocimientos necesarios para el cálculo de estas frecuencias, por lo que se podría llegar a implementar en un tiempo corto. & Implementar \\
+            \hline
+                \cellcolor{tblRowMain01}\textbf{R09} & Para el cálculo de frecuencias se deben aceptar variables cuantitativas y cualitativas. & & & \\
+            \hline
+                \cellcolor{tblRowMain01}\textbf{R10} & Se debe poder ajustar el nivel de precisión de decimales para las frecuencias obtenidas. & & & \\
+            \hline
+                \cellcolor{tblRowMain01}\textbf{R11} & Se debe proporcionar al usuario una forma manual de ingresar los datos a analizar. & & & \\
+            \hline  
+                \cellcolor{tblRowMain01}\textbf{R12} & Generación de gráficos para las frecuencias obtenidas según el tipo de variable (cualitativa o cuantitativa). & & & \\
+            \hline
+                \cellcolor{tblRowMain01}\textbf{R13} & & & & \\
+            \hline
+                \cellcolor{tblRowMain01}\textbf{R14} & & & & \\
+            \hline
+                \cellcolor{tblRowMain01}\textbf{R15} & & & & \\
+            \hline
+                \cellcolor{tblRowMain01}\textbf{R16} & & & & \\
+            \hline
+                \cellcolor{tblRowMain01}\textbf{R17} & & & & \\
+            \hline
+                \cellcolor{tblRowMain01}\textbf{} & & & & \\
+            \hline
+                \cellcolor{tblRowMain01}\textbf{} & & & & \\
+            \hline
+                \cellcolor{tblRowMain01}\textbf{} & & & & \\
+            \hline
+                \cellcolor{tblRowMain01}\textbf{} & & & & \\
+            \hline
+                \cellcolor{tblRowMain01}\textbf{} & & & & \\
+            \hline
+                \cellcolor{tblRowMain01}\textbf{} & & & & \\
+            \hline
+        \end{longtable}
+
+    \newpage
+
+    \section{Priorización de Requisitos}
+    
+        % TODO: Priorizar requsitios aplicando metodo MoSCoW
+        % QUESTION: ¿Como se hace una buena priorizacion de requisitos?
+
+    \newpage
+
+    \section{Riesgos}
+    
+    \newpage
+
+    \section{Relaciones entre Requisitos}
+
+    \newpage
+
+    \section{Modularización}
+    
+        \subsection{Relaciones entre Módulos}
+
+    \newpage
+
+    \section{Prototipos}
+    
+        \subsection{Sketches}
+
+        \subsection{Wireframes}
+
+    \newpage
+
+    \section{Modelos del Sistema}
+
+        \subsection{Casos de Uso}
+
+        \subsection{Diagramas de Actividad}
+    
+    \newpage
+
+    \section{Supuestos y Restricciones}
+
+    \newpage
+    
+    \section{Problemas Identificados}
+    
+    \newpage
+
+    \section{Matriz de Trazabilidad}
+
+        \subsection{Requisitos Funcionales}
+
+            \begin{longtable}{C{0.04\textwidth} | L{0.35\textwidth} | C{0.2\textwidth} | C{0.085\textwidth} | C{0.085\textwidth} | C{0.1\textwidth}}
+                \caption{Matriz de Trazabilidad - Requisitos Funcionales}\label{tab:mt-rf-1} \\
+
+                \hline
+                    \rowcolor{tblHeaderMain01}
+                    \textbf{ID} & \textbf{Descripción} & \textbf{Fuente} & \textbf{Prioridad} & \textbf{Cambio} & \textbf{Fecha} \\
+                \hline
+                \endfirsthead
+
+                \hline
+                    \rowcolor{tblHeaderMain01}
+                    \textbf{ID} & \textbf{Descripción} & \textbf{Fuente} & \textbf{Prioridad} & \textbf{Cambio} & \textbf{Fecha} \\
+                \hline
+                \endhead
+
+                    \cellcolor{tblRowMain01} & & & & & \\
+                \hline
+                    \cellcolor{tblRowMain01} & & & & & \\
+                \hline
+            \end{longtable}
+
+        \subsection{Requisitos No Funcionales}
+
+            \begin{longtable}{C{0.04\textwidth} | L{0.35\textwidth} | C{0.2\textwidth} | C{0.085\textwidth} | C{0.085\textwidth} | C{0.1\textwidth}}
+                \caption{Matriz de Trazabilidad - Requisitos No Funcionales}\label{tab:mt-rnf-1} \\
+
+                \hline
+                    \rowcolor{tblHeaderMain01}
+                    \textbf{ID} & \textbf{Descripción} & \textbf{Fuente} & \textbf{Prioridad} & \textbf{Cambio} & \textbf{Fecha} \\
+                \hline
+                \endfirsthead
+
+                \hline
+                    \rowcolor{tblHeaderMain01}
+                    \textbf{ID} & \textbf{Descripción} & \textbf{Fuente} & \textbf{Prioridad} & \textbf{Cambio} & \textbf{Fecha} \\
+                \hline
+                \endhead
+
+                    \cellcolor{tblRowMain01} & & & & & \\
+                \hline
+                    \cellcolor{tblRowMain01} & & & & & \\
+                \hline
+            \end{longtable}
+
+    \newpage
+
+    \section{Especificación de Requisitos}
+
+    \section{Conclusión}
+
+        El sistema está compuesto por los siguientes módulos funcionales:
+
+        \begin{enumerate}
+            \item \textbf{Cálculo de Frecuencias:} Permite organizar y resumir un conjunto de datos para determinar cuántas veces aparece cada valor o grupo de valores. Es parte fundamental de la Estadística Descriptiva.
+            \item \textbf{Cálculo de Medidas de Resumen:} Valores numéricos o categóricos (proporciones o porcentajes) que sintetizan un conjunto de datos, facilitando el análisis estadístico. Se clasifican en Medidas de Tendencia Central, Medidas de Dispersión, Medidas de Posición y Medidas de Forma. Es parte de la Estadística Descriptiva.
+            \item \textbf{Pruebas de Hipótesis:} Procedimiento estadístico estandarizado que utiliza datos muestrales para evaluar la validez de una aseveración sobre un parámetro poblacional. Consiste en confrontar una Hipótesis Nula contra una Hipótesis Alternativa, decidiendo si se rechaza o no basándose en la evidencia. Es parte de la Estadística Inferencial.
+            \item \textbf{Obtención de Datos:} Leer o cargar los datos de forma manual o desde una fuente externa para su posterior procesamiento dentro del programa.
+            \item \textbf{Creación de Gráficos:} Generar, personalizar y exportar gráficos que muestren los resultados estadísticos tanto descriptivos como inferenciales.
+            \item \textbf{Exportación de Resultados:} Exportar los resultados estadísticos tanto descriptivos como inferenciales, a documentos tipo presentación o estudio.
+            \item \textbf{Cálculo de Poblaciones:} Calcular el tamaño de la muestra necesario para estudiar la población real con precisión. Es parte de la Estadística Inferencial.
+            \item \textbf{Educación Estadística:} Mostrar guías, problemas resueltos y recursos para enseñar sobre los diferentes métodos de cálculo estadístico descriptivo e inferencial.
+        \end{enumerate}
+
+\end{document}
