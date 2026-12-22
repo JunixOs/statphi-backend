@@ -1,0 +1,1163 @@
+\documentclass[10pt,a4paper]{article}
+
+% ================================ Paquetes escenciales y basicos ================================
+\usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{amssymb}
+\usepackage{graphicx}
+\usepackage[left=1.275cm , right=1.275cm , top=2.50cm , bottom=2.00cm]{geometry}
+% ================================ Paquetes escenciales y basicos ================================
+
+\usepackage{float}
+
+\usepackage{fontspec} % Para usar fuentes del sistema
+\setmainfont{Times New Roman} % Configura Times New Roman como fuente principal
+\setsansfont{Times New Roman} % Configura Times New Roman como fuente serif \textsf{}
+
+\usepackage{fancyhdr} % Para texto en encabezados de pagina
+\renewcommand{\headrulewidth}{0pt} % Modificamos el head
+\renewcommand{\footrulewidth}{0pt} % Modificamos el foot
+\renewcommand{\headrulewidth}{0.6mm}
+
+\usepackage{tocloft} % Para modificar la tabla de contenido
+\usepackage{etoolbox}
+\usepackage[hidelinks]{hyperref} % Para enlaces y referencias, y para evitar que se muestre un cuadro rojo en los enlaces
+\usepackage{cleveref} % Para referencias
+
+% ================================ Modificar TOC ================================
+% Cambia el título
+\addto\captionsspanish{\renewcommand{\contentsname}{\small{Contenido}}}
+
+% Cambiar el color de las entradas de sección y subsección
+\renewcommand{\cftsecfont}{\color{azul}\small}       % sección
+\renewcommand{\cftsubsecfont}{\color{azul}\small}    % subsección
+\renewcommand{\cftsubsubsecfont}{\color{azul}\small}    % página subsubsección
+% Cambiar el color de los números de página
+\renewcommand{\cftsecpagefont}{\color{azul}\small}       % página sección
+\renewcommand{\cftsubsecpagefont}{\color{azul}\small}    % página subsección
+\renewcommand{\cftsubsubsecpagefont}{\color{azul}\small}    % página subsubsección
+
+% Ajusta el espaciado entre entradas
+\setlength{\cftbeforesecskip}{1pt}
+\setlength{\cftbeforesubsecskip}{1pt}
+\setlength{\cftbeforesubsubsecskip}{1pt}
+
+% Sangrías personalizadas
+\setlength{\cftsecindent}{0pt}        % Secciones sin sangría
+\setlength{\cftsubsecindent}{20pt}    % Subseciones con 20pt de sangría
+\setlength{\cftsubsubsecindent}{40pt} % Subsubsecciones con 40pt de sangría
+
+% Ajusta los puntos de relleno
+\renewcommand{\cftsecleader}{\cftdotfill{\cftdotsep}}
+\renewcommand{\cftsubsecleader}{\cftdotfill{\cftdotsep}}
+% Ajusta la separación de los puntos en la tabla de contenidos
+\renewcommand{\cftdotsep}{1}
+
+% Ajusta la sangría
+\setlength{\cftsecindent}{0pt}
+\setlength{\cftsubsecindent}{20pt}
+% ================================ Modificar TOC ================================
+
+\usepackage{multirow} % Para poder unir celdas en una tabla
+
+\renewcommand{\arraystretch}{1.4} % Ajustar el padding vertical en las celdas de las tablas
+
+\usepackage{caption} % Para configurar titulo y descripcion de tablas y figuras
+\captionsetup[table]{
+    labelfont=bf,        % "Tabla X" en negrita
+    textfont=normalfont, % Texto normal
+    justification=raggedright, % Alineado a la izquierda
+    singlelinecheck=false,      % Para que también las captions cortas se alineen a la izquierda
+    position=top,        % Coloca la caption arriba de la tabla
+    labelsep=newline % Añadir nueva lines entre Tavla X y caption
+}
+\addto\captionsspanish{\renewcommand{\tablename}{\textbf{Tabla}}} % cambia Cuadro -> Tabla cuanto uso "label" en una tabla
+
+\usepackage{tabularx} % Permite tablas mas estrticas y personalizables
+\usepackage{array} % Para alineacion de texto en celdas de una tabla
+% ================================ Columnas Personalizadas ================================
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}m{#1}} % Alineacion Izquierda (al usar m{} en lugar de p{} le digo que centre tambien verticalmente)
+\newcolumntype{C}[1]{>{\centering\arraybackslash}m{#1}} % Alineacion Centro
+\newcolumntype{R}[1]{>{\raggedleft\arraybackslash}m{#1}} % Alineacion Derecha
+
+\renewcommand\tabularxcolumn[1]{m{#1}} % redefinir X usando m{} internamente para centrado vertical
+\newcolumntype{Y}{>{\centering\arraybackslash}X} % Alineacion Centrada Flexible
+\newcolumntype{V}[1]{>{\centering\arraybackslash}m{#1}} % Alineacion vertical
+% ================================ Columnas Personalizadas ================================
+
+\usepackage{setspace} % Para controlar el interlineado del texto
+
+\usepackage{xcolor}
+\definecolor{azul}{rgb}{0.17 , 0.49 , 0.69}
+\definecolor{tblHeaderMain01}{gray}{0.6} % Gris neutro para documentacion, encabezado
+\definecolor{tblHeaderMain02}{gray}{0.75} % Gris neutro para documentacion, encabezado
+\definecolor{tblRowMain01}{gray}{0.9} % Gris neutro para documentacion, filas
+\definecolor{tblRowMain02}{gray}{0.95} % Gris neutro para documentacion, filas
+
+\usepackage{titlesec} % Para modificar los titulos
+\titleformat*{\subsection}{\bfseries} % Texto de seccion unicamente en negrita
+\titleformat*{\subsubsection}{\bfseries\itshape} % Texto de subseccion en negrita e italic
+
+\setlength{\tabcolsep}{6pt} % (opcional) reduce padding horizontal
+
+\usepackage{longtable} % Para tablas que se extienden por mas de una pagina
+\usepackage{enumitem} % Para configuacion de begin{itemize}
+
+% Colores para prioridades de requisitos
+\definecolor{prioridadAlta}{RGB}{192,0,0}     % rojo fuerte
+\definecolor{prioridadMedia}{RGB}{230,120,0}  % naranja
+\definecolor{prioridadBaja}{RGB}{0,128,0}     % verde
+
+% ================== Color para Priorizacion MoSCoW ==================
+% Colores principales
+\definecolor{moscowMust}{HTML}{E74C3C}
+\definecolor{moscowShould}{HTML}{F1C40F}
+\definecolor{moscowCould}{HTML}{3498DB}
+\definecolor{moscowWont}{HTML}{95A5A6}
+
+% Texto
+\definecolor{moscowMustText}{HTML}{FFFFFF}
+\definecolor{moscowShouldText}{HTML}{000000}
+\definecolor{moscowCouldText}{HTML}{FFFFFF}
+\definecolor{moscowWontText}{HTML}{FFFFFF}
+% ================== Color para Priorizacion MoSCoW ==================
+
+% Comandos personalizados para prioridades de requisitos
+\newcommand{\alta}[1]{\textcolor{prioridadAlta}{\textbf{#1}}}
+\newcommand{\media}[1]{\textcolor{prioridadMedia}{\textbf{#1}}}
+\newcommand{\baja}[1]{\textcolor{prioridadBaja}{#1}}
+
+\newcommand{\tblCellMustMoscow}{
+    \cellcolor{moscowMust}\textcolor{moscowMustText}{\textbf{Must}}
+}
+\newcommand{\tblCellShouldMoscow}{
+    \cellcolor{moscowShould}\textcolor{moscowShouldText}{\textbf{Should}}
+}
+\newcommand{\tblCellCouldMoscow}{
+    \cellcolor{moscowCould}\textcolor{moscowCouldText}{\textbf{Could}}
+}
+\newcommand{\tblCellWontMoscow}{
+    \cellcolor{moscowWont}\textcolor{moscowWontText}{\textbf{Won't}}
+}
+
+\usepackage{colortbl} % Para poder colorear las celdas de las tablas
+
+\newcommand{\docVersion}{5.0.0}
+
+\begin{document}
+
+    \onehalfspacing % Interlineado 1.5 a todo el texto del documento
+    \pagenumbering{gobble} % Desactivar numeracion de portada e indice
+
+    \fancyhead{}
+    \fancyfoot{}
+
+    % Titulo en la parte superior del documento
+    \begin{center}
+        \textbf{\Large Documento de Elicitación} \\[0.1cm]    
+    \end{center}
+    
+    \vspace*{-0.4cm}
+    \noindent
+    \rule{\linewidth}{0.1mm}
+    
+    % Portada del Documento
+    \begin{table}[H]
+        \raggedright
+        \resizebox{\linewidth}{!}{
+            \begin{tabular}{ll}
+                \begin{minipage}{0.6\linewidth}
+                    \begin{flushleft} % Alineacion del texto a la izquierda
+                        {\small \textbf{Autor: } Ordoñez Silva, Junior \\[0.1cm]
+                        \textbf{Nombre del Proyecto: } StatPhi \\[0.1cm]
+                        \textbf{Version: } \docVersion \\[0.1cm]}
+                    \end{flushleft}
+                \end{minipage} & \begin{minipage}{0.4\linewidth}
+                    \begin{flushright} % Alineacion del logo a la derecha
+                        \includegraphics[width=0.2\linewidth , height=0.2\textwidth , keepaspectratio]{../../100-global-resources/statphi-logo.png}
+                    \end{flushright}
+                \end{minipage} \\
+            \end{tabular}
+        }
+    \end{table}
+
+    \vspace*{-0.3cm}
+    \noindent
+    \rule{\linewidth}{0.1mm}
+    
+    \vfill
+    \begin{center}
+        \textsf{\textbf{\footnotesize Tingo María - Perú \\
+        agosto - 2026}}
+    \end{center}
+
+    \vspace*{-0.3cm}
+    \tableofcontents
+    \noindent
+    
+    \newpage
+    \listoftables
+    \newpage
+
+    \pagestyle{fancy}
+    \pagenumbering{arabic} % Activar numeracion de nuevo
+    \setcounter{page}{1} % Activar para que comienze en 1
+    \fancyfoot[R]{ }
+    
+    \fancyfoot[C]{\thepage}
+    \lhead[]{\textsf{\textit{Junior Ordoñez}}}
+    \rhead[]{\textsf{\textit{Documento de Elicitación v\docVersion}}}
+
+    \section{Cuadro de Versiones}
+
+    % Cuadro de Versiones del Documento de Elicitacion
+    \begin{table}[H]
+        \centering
+        \caption{Cuadro de Versiones}
+        \label{tab:tabla-cuadro-versiones}
+        % El primer parametro indica que la tabla ocupe todo el ancho de pagina
+        % Los p{} indican un porcentaje del ancho para que la columna la ocupe
+        % Aqui uso C{}, el nuevo comando para centrar la columna y ajustar su ancho a un porcentaje
+        \begin{tabularx}{\textwidth}{C{0.05\textwidth} | C{0.1\textwidth} | L{0.3\textwidth} | X} % La X indica que la columna se ajusta al espacio restante
+            % NOTA: Siempre procura que todos los numeros sumen entre 0.90 a 0.95 ya que LaTeX añade espacios internos lo que hace que la tabla se pase del ancho y termine deformándose si sobrepasas el 0.95
+            \hline
+                \rowcolor{tblHeaderMain01}
+                \textbf{Versión} & \textbf{Fecha} & \textbf{Autor(es)} & \textbf{Descripción} \\
+            \hline
+                \cellcolor{tblRowMain01}1.0.0 & 02/01/2026 & Junior Ordoñez & Primera versión del documento de elicitación. \\
+            \hline
+                \cellcolor{tblRowMain01}2.0.0 & 29/03/2026 & Junior Ordoñez & Agrega nuevos requerimientos y un nuevo módulo funcional. \\
+            \hline
+                \cellcolor{tblRowMain01}3.0.0 & 30/03/2026 & Junior Ordoñez & Modifica formatos y añade división en Épicas. \\
+            \hline
+                \cellcolor{tblRowMain01}4.0.0 & 12/06/2026 & Junior Ordoñez & Modifica secciones, añade nuevos requisitos y elimina modularización y Épicas. \\
+            \hline
+                \cellcolor{tblRowMain01}5.0.0 & 03/08/2026 & Junior Ordoñez & Agrega un nuevo sprint para documentar la Revisión por Expertos. Añade nuevos requisitos. \\
+            \hline
+                \cellcolor{tblRowMain01} & & & \\
+            \hline
+                \cellcolor{tblRowMain01} & & & \\
+            \hline
+                \cellcolor{tblRowMain01} & & & \\
+            \hline
+                \cellcolor{tblRowMain01} & & & \\
+            \hline
+                \cellcolor{tblRowMain01} & & & \\
+            \hline
+                \cellcolor{tblRowMain01} & & & \\
+            \hline
+        \end{tabularx}
+    \end{table}
+
+    \newpage
+
+    \section{Introducción}
+
+        \subsection{Propósito}
+
+            Este documento de elicitación tiene como finalidad capturar, organizar y registrar de manera estructurada las necesidades, problemas y expectativas de los stakeholders (partes interesadas), esto con el fin de entender mejor el dominio del problema. 
+            
+            Este documento nos servirá más tarde como base para definir el alcance del software, reduciendo ambigüedades y errores futuros.
+
+        \subsection{Descripción del Proyecto}
+
+            El proyecto \textit{StatPhi} tiene como objetivo principal desarrollar una solución digital que facilite el cálculo de medidas estadísticas a alumnos, docentes e investigadores. Este sistema está alineado con los Objetivos de Desarrollo Sostenible (ODS), particularmente el ODS 4 (Educación de Calidad).
+
+            Para la recopilación de los requisitos del sistema, se utilizaron algunas técnicas de elicitación, tales como una entrevista semiestructurada a un docente del área de estadística de la Universidad Nacional Agraria de la Selva (UNAS) y una sesión de lluvia de ideas con el equipo de desarrollo. También se llevaron a cabo investigaciones comparativas de otras plataformas existentes que abordan el cálculo estadístico (\textit{Benchmarking}), con el fin de identificar buenas prácticas, funcionalidades deseadas y oportunidades de mejora.
+
+            El desarrollo del sistema se estructurará bajo el marco de trabajo ágil Scrum, organizándose en múltiples \textit{Sprints}, cada uno con entregables concretos y medibles. En esta primera etapa, se documentaron los requisitos iniciales que permitirán la construcción del \textit{Product Backlog}, facilitando al \textit{Product Owner} la priorización de funcionalidades y proporcionando al equipo de desarrollo una visión clara para los primeros \textit{Sprints}.
+
+            Este proyecto busca ser una herramienta que ayude a los alumnos, docentes e investigadores a reducir los tiempos de cálculo, mientras se mantiene la coherencia con los resultados.
+
+        \subsection{Alcance}
+        
+            La elicitación de requisitos para el sistema \textit{StatPhi} se centrará inicialmente en identificar las funcionalidades principales que permitan a los usuarios calcular medidas estadísticas de forma intuitiva y sencilla. En esta fase inicial, se recopilarán los requisitos esenciales para la creación del \textit{Product Backlog}, incluyendo funcionalidades como:
+
+            \begin{itemize}
+                \item Ingreso de datos.
+                \item Alta disponibilidad del sistema.
+                \item Gráficos basados en los resultados obtenidos.
+                \item Documentos basados en los resultados obtenidos.
+                \item Portabilidad y acceso desde múltiples platafomas.
+            \end{itemize}
+
+            Dado que se trabaja bajo el enfoque ágil de \textit{Scrum}, se reconoce que la elicitación de requisitos es un proceso iterativo y continuo, por lo que nuevos requerimientos podrán surgir y serán refinados a lo largo del desarrollo del producto. Estos se evaluarán y priorizarán en eventos clave de \textit{Scrum}, como el \textit{Sprint Planning} y el \textit{Refinamiento del Backlog}, permitiendo que el sistema evolucione de acuerdo con las necesidades reales de los usuarios y otros \textit{Stakeholders}. 
+
+    \newpage
+
+    \section{Contexto}
+
+        \subsection{Descripción del Problema}
+
+            Cuando los estudiantes necesitan aplicar cálculos estadísticos sobre un conjunto de datos, esto con fines educativos o de investigación, muchas veces tienen que recurrir a programas o muy especializados como SPSS o Python, los cuales no son muy amigables con el usuario primerizo y requieren de tiempo para aprender a usar sus funciones de forma correcta, o a programas muy sencillos de usar pero limitados en cuanto a potencia y funciones como lo vendría a ser Excel.
+                
+            Por otra parte, los docentes investigadores y/o educadores sufren del mismo problema, la falta de herramientas potentes fáciles de usar para analizar estadísticamente sus datos, además de la falta de recursos que permitan la enseñanza de temas relacionados con la estadística, con un enfoque teórico y práctico.
+
+        \subsection{Procesos Actuales}
+
+            \begin{itemize}
+                \item \textbf{Estudiantes}
+                    \begin{itemize}
+                        \item \textbf{Aprender sobre estadística:} Se realiza de forma manual, viendo los procesos en videos o libros relacionados con el tema.
+                        \item \textbf{Contrastar resultados:} Ya sea con fines educativos o de comprobación, el proceso incluye el uso de herramientas de análisis estadístico, en su mayoría muy sencillas de usar debido a la poca rigurosidad que se necesita.
+                        \item \textbf{Realizar cálculos estadísticos:} Si no se cuenta con tiempo se debe buscar una alternativa fácil de usar y específica para el cálculo a efectuar, si se dispone de tiempo se puede optar por aprender a usar una herramienta de análisis estadístico para obtener resultados más decentes.
+                    \end{itemize}
+                \item \textbf{Docentes Investigadores y/o Educadores:}
+                    \begin{itemize}
+                        \item \textbf{Realizar cálculos estadísticos:} Obligatoriamente se debe aprender a usar una herramienta de análisis estadístico debido a la rigurosidad que debe tener el análisis y por la cantidad de datos a analizar.
+                        \item \textbf{Enseñar sobre estadística:} Los docentes deben enseñar la estadística de forma tradicional, incluyendo teoría y ejercicios prácticos.
+                    \end{itemize}
+            \end{itemize}
+
+    \newpage
+
+    \section{Fuentes de Requisitos}
+
+        \begin{table}[H]
+            \raggedright
+            \caption{Fuentes de Requisitos}
+            \label{tab:table-fuentes-requisitos}
+            \begin{tabularx}{\textwidth}{C{0.2\textwidth} | C{0.2\textwidth} | X}
+                \hline
+                    \rowcolor{tblHeaderMain01}
+                    \textbf{Nombre de la Fuente} & \textbf{Origen} & \textbf{Descripción de la Fuente} \\
+                \hline
+                    Sistemas existentes & Externo & Son sistemas de software, programas o lenguajes de programación que tienen el mismo propósito que el sistema a desarrollar, estos pueden ser open source o enterprise. \\
+                \hline
+                    Especialistas en Estadística & Interno & Son docentes o investigaciones que poseen conocimientos estadísticos que pueden ser de utilidad para el desarrollo del software. \\
+                \hline
+                    Estudiantes de Estadística & Interno & Esta fuente de requisitos es importante, ya que ofrecerán feedback desde el punto de vista del usuario convencional. \\
+                \hline
+            \end{tabularx}
+        \end{table}
+
+    \newpage
+    
+    \section{Stakeholders}
+    
+        \begin{table}[H]
+            \centering
+            \caption{Stakeholders Identificados}
+            \label{tab:id-stkh}
+            \begin{tabularx}{\textwidth}{C{0.2\textwidth} | X | C{0.15\textwidth}}
+                \hline
+                    \rowcolor{tblHeaderMain01}
+                    \textbf{Stakeholder} & \textbf{Descripción} & \textbf{Importancia (MoSCoW)} \\
+                \hline
+                    \cellcolor{tblRowMain01}\textbf{Estudiantes de Estadística} & Alumno que estudia la carrera de estadística o que lleva el curso de estadística como parte de su plan de estudios. & \tblCellShouldMoscow \\
+                \hline
+                    \cellcolor{tblRowMain01}\textbf{Profesores de Estadística} & Docentes que imparten el curso de estadística. & \tblCellMustMoscow \\
+                \hline
+                    \cellcolor{tblRowMain01}\textbf{Profesores de Matemática} & Docentes que enseñan cursos de matemática, pero que en algún momento tienen que adentrar en la estadística.  & \tblCellCouldMoscow \\
+                \hline
+                    \cellcolor{tblRowMain01}\textbf{Docentes Investigadores} & Docentes que están realizando investigaciones que involucran análisis estadísticos exhaustivos. & \tblCellCouldMoscow \\
+                \hline
+                    \cellcolor{tblRowMain01}\textbf{Estudiantes Investigadores} & Estudiantes que comienzan a investigar por su cuenta y requieren ayuda en el análisis estadístico. & \tblCellShouldMoscow \\
+                \hline
+                    \cellcolor{tblRowMain01}\textbf{Institutos} & Necesitan enseñar cursos sobre estadística. & \tblCellWontMoscow \\
+                \hline
+            \end{tabularx}
+        \end{table}
+
+        \newpage
+
+        \begin{longtable}{C{0.3\textwidth} | L{0.3\textwidth} | L{0.33\textwidth}}
+            \caption{Roles de Scrum Identificados}\label{tab:toles-scrum-identificados} \\
+
+            \hline
+                \rowcolor{tblHeaderMain01}
+                \textbf{Rol Scrum} & \textbf{Decripción} & \textbf{Responsabilidades} \\
+            \hline
+            \endfirsthead
+
+            \hline
+                \rowcolor{tblHeaderMain01}
+                \textbf{Rol Scrum} & \textbf{Decripción} & \textbf{Responsabilidades} \\
+            \hline
+            \endhead
+
+                \cellcolor{tblRowMain01}\textbf{Scrum Master} & Profesional que lidera un equipo usando la metodología \textbf{Scrum}. & \begin{itemize}[leftmargin=*, itemindent=0pt, labelsep=0.5em]
+                    \item \textbf{Eliminar Impedimentos:} Detecta y resuelve problemas como bloqueos o barreras que impidan a los desarrolladores realizar su trabajo.
+                    \item \textbf{Apoyo al Product Owner:} Le ayuda a gestionar y priorizar de manera efectiva la lista de tareas pendientes.
+                    \item \textbf{Promoción de la Cultura Ágil:} Enseña y expande los valores de mejora continua y adaptabilidad en todo el equipo.
+                \end{itemize} \\
+            \hline
+                \cellcolor{tblRowMain01}\textbf{Backend Developer} & Persona encargada de construir y mantener la logica del servidor, procesar los datos y garantizar que la aplicación funcione de manera rápida, segura y estable en todo momento. & \begin{itemize}[leftmargin=*, itemindent=0pt, labelsep=0.5em]
+                    \item \textbf{Lógica de Negocio:} Escribe las reglas del sistema (por ejemplo, cómo se calcula un descuento, quién puede acceder a ciertas secciones o cómo se procesa un registro).
+                    \item \textbf{Seguridad:} Implementa sistemas de autenticación y autorización (como contraseñas encriptadas y tokens) para proteger los datos de accesos no autorizados.
+                    \item \textbf{Optimización del Rendimiento:} Asegura que el sistema pueda manejar a miles de usuarios al mismo tiempo sin caerse, mejorando los tiempos de respuesta.
+                \end{itemize} \\
+            \hline
+                \cellcolor{tblRowMain01}\textbf{Frontend Developer} & Persona que construye la parte visual y funcional de una aplicación o sitio web. & \begin{itemize}[leftmargin=*, itemindent=0pt, labelsep=0.5em]
+                    \item \textbf{Traducción de Diseños}: Convierte los bosquejos y prototipos de los diseñadores (UX/UI) en código real.
+                    \item \textbf{Programación de Interfaces}: Estructura el contenido, define los estilos (colores, fuentes) y agrega interactividad.
+                    \item \textbf{Diseño Responsivo}: Asegura que la página se vea y funcione correctamente en cualquier dispositivo (computadoras, tablets o celulares).
+                    \item \textbf{Comunicación continua:} Colabora con los desarrolladores back end para conectar la interfaz con los servidores y bases de datos.
+                \end{itemize} \\
+            \hline
+                \cellcolor{tblRowMain01}\textbf{Stakeholder Principal} & Cualquier individuo, grupo o entidad que tiene un interés directo en los resultados de una empresa o proyecto y experimenta un impacto directo (positivo o negativo) por sus acciones & \begin{itemize}[leftmargin=*, itemindent=0pt, labelsep=0.5em]
+                    \item \textbf{Dirección y Estrategia:} Toman decisiones críticas y definen el rumbo y los objetivos de la organización o proyecto.
+                    \item \textbf{Uso de Resultados:} Actúan como los clientes o usuarios finales que reciben y evalúan el producto o servicio entregado.
+                \end{itemize} \\
+            \hline
+                \cellcolor{tblRowMain01}\textbf{QA} & Persona encargada de evaluar y garantizar la calidad de un software antes de que llegue al usuario final. & \begin{itemize}[leftmargin=*, itemindent=0pt, labelsep=0.5em]
+                    \item \textbf{Análisis y Prevención Temprana:} Participar desde el inicio del proyecto analizando requisitos para definir criterios de aceptación claros y anticipar posibles fallos.
+                    \item \textbf{Estrategia y Diseño de Pruebas:} Planificar qué se va a probar, cómo y con qué herramientas, creando casos de prueba detallados.
+                    \item \textbf{Ejecución de Pruebas:} Realizar pruebas manuales y automatizadas para verificar la funcionalidad, rendimiento y seguridad del software.
+                    \item \textbf{Gestión de Incidencias:} Documentar y reportar los errores (bugs) de forma clara, para luego validar que hayan sido solucionados correctamente por el equipo de desarrollo.
+                \end{itemize} \\
+            \hline
+                \cellcolor{tblRowMain01}\textbf{Tester} & Persona encargada de evaluar sistemas para garantizar su correcto funcionamiento. & \begin{itemize}[leftmargin=*, itemindent=0pt, labelsep=0.5em]
+                    \item \textbf{Diseño de Pruebas:} Crear casos de prueba que cubran múltiples escenarios de uso, incluyendo casos límite o inusuales.
+                    \item \textbf{Ejecución y Verificación:} Llevar a cabo las pruebas planificadas tanto de forma manual como mediante automatización para asegurar que el software funcione correctamente.
+                \end{itemize} \\
+            \hline
+        \end{longtable}
+
+        \newpage
+
+        % Tabla de Stakeholders y Roles
+        \begin{table}[H]
+            \centering
+            \caption{Información de Stakeholders}
+            \label{tab:table-informacion-de-stakeholders}
+            % @{} --> Elimina espacio extra lateral
+            \begin{tabularx}{\textwidth}{C{0.02\textwidth} | X | C{0.2\textwidth} | C{0.08\textwidth} | C{0.14\textwidth} | C{0.13\textwidth} | C{0.10\textwidth}}
+                \hline
+                    \rowcolor{tblHeaderMain01}
+                    \multicolumn{7}{c}{\textbf{Información de los Interesados}} \\
+                \hline
+                    \multirow{2}{*}{\textbf{N.º}} & \multirow{2}{*}{\textbf{Apellidos y Nombres}} & \multirow{2}{*}{\textbf{Posición Organizacional}} & \multirow{2}{*}{\textbf{Localidad}} & \multirow{2}{*}{\textbf{Rol en el Proyecto}} & \multicolumn{2}{c}{\textbf{Información de Contacto}} \\
+                \cline{6-7}
+                     & & & & & \textbf{Email} & \textbf{Teléfono} \\
+                \hline
+                    1 & Bremudez Pino, Wilmer Julio & Docente FIIS & Tingo María & Stakeholder Principal & wilmer.bermudez@unas.edu.pe & 952 846 248 \\
+                \hline
+                    2 & Rannoverng Yanac Montesino & Docente FIIS & Tingo María & Stakeholder Principal & rannoverng.yanac@unas.edu.pe & 947 465 572 \\
+                \hline
+                    3 & Ordoñez Silva, Yonel Junior & Estudiante & Tingo María & Developer, Scrum Master & yonel.ordonez@unas.edu.pe & 956 125 216 \\
+                \hline
+                    4 & Tarazona Benancio, Paul Marco & Estudiante & Tingo María & Usuario Final, Stakeholder & paul.tarazona@unas.edu.pe & 978 750 660 \\
+                \hline
+            \end{tabularx}
+        \end{table}
+
+    \newpage
+    
+    \section{Plan de Elicitación de Stakeholders}
+    
+        \subsection{Product Backlog de Elicitación}
+
+            En el contexto del desarrollo ágil con \textit{Scrum}, la elicitación de requisitos no se realiza como una actividad única, sino como un proceso continuo que acompaña al proyecto durante todo su ciclo de vida. En este proyecto, orientado al desarrollo de un sistema de cálculo estadístico, se han utilizado técnicas específicas para recopilar, organizar y refinar los requisitos que darán forma al \textit{Product Backlog} inicial.
+
+            % Tabla de Product Backlog con Tareas que se desarrollaran por Sprint
+            \begin{table}[H]
+                \centering
+                \caption{Product Backlog de Elicitación}
+                \label{tab:table-product-backlog}
+                \begin{tabularx}{\textwidth}{C{0.2\textwidth} | L{0.3\textwidth} | X | C{0.1\textwidth} | C{0.1\textwidth}} % Usar siempre \textwidth en lugar de \linewidth para el ancho de las columnas en "tabularx"
+                    \hline
+                        \rowcolor{tblHeaderMain01}
+                        \textbf{ID} & \textbf{Actividades para la Obtención de Requisitos} & \textbf{Participantes Clave} & \textbf{Esfuerzo (1-10)} & \textbf{Prioridad} \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{E01} & Lluvia de ideas (Brainstorming) & Equipo de desarrollo & 6 & \tblCellMustMoscow \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{E02} & Benchmarking & Equipo de desarrollo & 7 & \tblCellShouldMoscow \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{E03} & Entrevista a docente de estadística & Equipo de desarrollo y docente & 9 & \tblCellMustMoscow \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{E04} & Revisión por expertos & Equipo de desarrollo y docente consultado & 10 & \tblCellShouldMoscow \\
+                    \hline
+                \end{tabularx}
+            \end{table}
+
+        \subsection{Ciclo de Trabajo y Cronograma}
+
+            El siguiente ciclo de trabajo describe las actividades planificadas para la fase de elicitación de requerimientos del proyecto \textbf{StatPhi}, considerando técnicas de levantamiento de información, los participantes involucrados y los entregables asociados a cada sprint.
+
+            % Tabla del Ciclo de Trabajo por Sprints
+            \begin{table}[H]
+                \centering
+                \caption{Ciclo de Trabajo y Cronograma}
+                \label{tab:table-ciclo-trabajo-cronograma}
+                \begin{tabularx}{\textwidth}{C{0.1\textwidth} | L{0.3\textwidth} | X | L{0.3\textwidth}}
+                    \hline
+                        \rowcolor{tblHeaderMain01}
+                        \textbf{Sprint} & \textbf{Actividades de elicitación} & \textbf{Técnicas Aplicadas} & \textbf{Entregables} \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{Sprint 1} & Reunión inicial para definir el propósito del sistema y lluvia de ideas sobre funcionalidades clave. & Brainstorming & Lista preliminar de requerimientos, criterios de evaluación, primeras ideas del Backlog. \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{Sprint 2} & Se realizó un benchmarking de plataformas similares de cálculo estadístico, con el fin de identificar buenas prácticas, funcionalidades destacadas y elementos diferenciadores. & Benchmarking & Guiar el diseño funcional y visual del sistema de cálculo estadístico, tomando como base estándares exitosos y buenas prácticas identificadas en otras plataformas. \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{Sprint 3} & Se realizó una entrevista a un docente del curso de Estadística General de la UNAS con el objetivo de identificar sus percepciones, necesidades y expectativas frente al sistema de cálculo estadístico. Estos insumos permitirán consolidar una base sólida de requisitos funcionales y no funcionales para el desarrollo del sistema. & Entrevista & Se presentará un informe consolidado que incluirá los hallazgos obtenidos a partir de la entrevista, detallando las necesidades, percepciones y expectativas del docente encuestado, e incluyendo una síntesis de requisitos priorizados que servirán como base para el diseño funcional del sistema. \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{Sprint 4} & Se envió el documento de elicitación de requisitos del proyecto a un docente experto con el objetivo de validar y obtener nuevos requerimientos. & Revisión por expertos & Se obtendrá un listado de requerimientos revisados por módulo asi como observaciones y nuevos requerimientos para complementar los ya existentes. \\ 
+                    \hline
+                \end{tabularx}
+            \end{table}
+
+    \newpage
+    
+    \section{Aplicación y Resultados de las Técnicas de Elicitación}
+    
+        \subsection{Sprint 01: Lluvia de Ideas}
+
+            \subsubsection{Sprint Planning}
+
+                % Tabla de informacion sobre el Sprint 01
+                \begin{table}[H]
+                    \centering
+                    \caption{Sprint 01 - Sprint Planning}
+                    \label{tab:table-sprint-planning-sprint01}
+                    \begin{tabularx}{\textwidth}{L{0.475\textwidth} | L{0.478\textwidth}}
+                        \hline
+                            \rowcolor{tblHeaderMain01}
+                            \textbf{Elemento} & \textbf{Descripción} \\
+                        \hline
+                            \cellcolor{tblRowMain01}Objetivo & Realizar una lluvia de ideas para identificar posibles requisitos, funcionalidades clave e ideas iniciales que puedan aportar valor al desarrollo del sistema. \\
+                        \hline
+                            \cellcolor{tblRowMain01}Duración & 2 horas \\
+                        \hline
+                            \cellcolor{tblRowMain01}Actividades & \begin{itemize}
+                                \item Introducción y objetivo del Sprint: 10 min
+                                \item Lluvia de ideas: 30 min
+                                \item Discusión y análisis de ideas: 30 min
+                                \item Priorización de requisitos: 20 min
+                                \item Selección de tareas para el Sprint Backlog: 10 min
+                            \end{itemize} \\
+                        \hline
+                            \cellcolor{tblRowMain01}Participantes & Equipo de desarrollo \\
+                        \hline
+                            \cellcolor{tblRowMain01}Herramientas & Word, NotePad, Google \\
+                        \hline
+                    \end{tabularx}
+                \end{table}
+
+            \subsubsection{Sprint Backlog}
+
+                % Tabla de Sprint Backlog
+                \begin{table}[H]
+                    \centering
+                    \caption{Sprint 01 - Sprint Backlog}
+                    \label{tab:table-sprint-backlog-sprint01}
+                    \begin{tabularx}{\textwidth}{C{0.05\textwidth} | L{0.2\textwidth} | X | C{0.15\textwidth}}
+                        \hline
+                            \rowcolor{tblHeaderMain01}
+                            \textbf{ID} & \textbf{Tarea} & \textbf{Descripción} & \textbf{Esfuerzo (Puntos 1-10)} \\
+                        \hline
+                            \cellcolor{tblRowMain01}\textbf{SB01} & Preparar sesión de lluvia de ideas & Definir fecha, agenda y herramientas & 3 \\
+                        \hline
+                            \cellcolor{tblRowMain01}\textbf{SB02} & Ejecutar sesión de lluvia de ideas & Generar ideas con enfoque en necesidades del usuario final & 4 \\
+                        \hline
+                            \cellcolor{tblRowMain01}\textbf{SB03} & Documentar requisitos obtenidos & Registrar todas las ideas en formato organizado & 5 \\
+                        \hline
+                            \cellcolor{tblRowMain01}\textbf{SB04} & Validar requisitos con stakeholders & Asegurar alineación con necesidades reales & 7 \\
+                        \hline
+                    \end{tabularx}
+                \end{table}
+
+            \newpage
+
+            \subsubsection{Requisitos Identificados}
+
+                En la \autoref{tab:table-requerimientos-identificados-sprint01} se muestra la lista de requerimientos obtenidos al culminar el Sprint 01.
+
+                % Tabla con Requisitos Obtenidos para Sprint 01
+                \begin{longtable}{C{0.04\textwidth} | L{0.45\linewidth} | C{0.2\linewidth} | C{0.1\linewidth} | C{0.1\linewidth}} % Usa longtable para que tu tabla se extienda por varias paginas sin romperla manualmente
+                    \caption{Sprint 01 - Lista de Requerimientos} \label{tab:table-requerimientos-identificados-sprint01} \\ % Etiquetas de la tabla
+
+                    % Encabezado de la primera página
+                    \hline
+                        \rowcolor{tblHeaderMain01}
+                        \textbf{ID} & \textbf{Requisito} & \textbf{Fuente} & \textbf{Prioridad} & \textbf{Fecha} \\
+                    \hline
+                    \endfirsthead
+
+                    % Encabezado que se repite en las siguientes páginas
+                    \hline
+                        \rowcolor{tblHeaderMain01}
+                        \textbf{ID} & \textbf{Requisito} & \textbf{Fuente} & \textbf{Prioridad} & \textbf{Fecha} \\
+                    \hline
+                    \endhead
+                    
+                        \cellcolor{tblRowMain01}\textbf{R01} & El sistema debe ser portable (versión de escritorio y web). & Integrantes del Equipo & \alta{ALTO} & 10-01-26 \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{R02} & Cálculo de Medidas de tendencia central: media aritmética, media geométrica, mediana y moda. & Integrantes del Equipo & \alta{ALTO} & 10-01-26 \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{R03} & Cálculo de Medidas de dispersión: varianza, desviación estándar y coeficiente de variación porcentual. & Integrantes del Equipo & \alta{ALTO} & 10-01-26 \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{R04} & Cálculo de Medidas de posición: cuartiles, deciles y percentiles. & Integrantes del Equipo & \alta{ALTO} & 10-01-26 \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{R05} & Cálculo de Medidas de forma: asimetría, coef. de asimetría de Kurtosis, de Fisher, de Pearson y de Bowley. & Integrantes del Equipo & \baja{BAJO} & 10-01-26 \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{R06} & Cálculo de tablas cruzadas (contingencia). & Integrantes del Equipo & \baja{BAJO} & 10-01-26 \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{R07} & Visualización de distribuciones. & Integrantes del Equipo & \alta{ALTO} & 10-01-26 \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{R08} & Cálculo de frecuencias absolutas y relativas. & Integrantes del Equipo & \alta{ALTO} & 10-01-26 \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{R09} & Para el cálculo de frecuencias se deben aceptar variables cuantitativas y cualitativas. & Integrantes del Equipo & \alta{ALTO} & 10-01-26 \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{R10} & Se debe poder ajustar el nivel de precisión de decimales para las frecuencias obtenidas. & Integrantes del Equipo & \media{MEDIO} & 10-01-26 \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{R11} & Se debe proporcionar al usuario una forma manual de ingresar los datos a analizar. & Integrantes del Equipo & \alta{ALTO} & 10-01-26 \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{R12} & Generación de gráficos para las frecuencias obtenidas según el tipo de variable (cualitativa o cuantitativa). & Integrantes del Equipo & \media{MEDIO} & 10-01-26 \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{R13} & Permitir modificar el formato, DPI, etc. de un gráfico. & Integrantes del Equipo & \baja{BAJO} & 10-01-26 \\ 
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{R14} & Permitir exportar los gráficos generados. & Integrantes del Equipo & \media{MEDIO} & 10-01-26 \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{R15} & Permitir modificar la forma en la que se calculan las Medidas de Resumen (para muestra o población). & Integrantes del Equipo & \baja{BAJO} & 10-01-26 \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{R16} & Añadir un Sistema de Logs para asegurar la integridad de las operaciones, donde se registren todas las acciones y errores del sistema. & Integrantes del Equipo & \baja{BAJO} & 10-01-26 \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{R17} & Detener la ejecución del programa si algún error grave ocurre. & Integrantes del Equipo & \alta{ALTO} & 10-01-26 \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{R18} & Mostrar excepciones de forma adecuada al usuario. & Integrantes del Equipo & \media{MEDIO} & 10-01-26 \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{R19} & Implementar ventanas de carga o progreso en las operaciones más pesadas. & Integrantes del Equipo & \alta{ALTO} & 10-01-26 \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{R20} & Procesamiento paralelo para las operaciones más complejas del sistema. & Integrantes del Equipo & \alta{ALTO} & 10-01-26 \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{R21} & Permitir agrupar en intervalos las frecuencias obtenidas para valores cuantitativos continuos y detectar cuando solo se pueda calcular en intervalos. & Integrantes del Equipo & \media{MEDIO} & 10-01-26 \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{R22} & Formatear las frecuencias obtenidas para variables cualitativas, Ej.: los valores cualitativos ordinales se ordenan según jerarquía. & Integrantes del Equipo & \baja{BAJO} & 10-01-26 \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{R23} & Permitir modificar aspectos estéticos de los gráficos generados, como color, estilo, etiquetas, precisión, etc. & Integrantes del Equipo & \baja{BAJO} & 10-01-26 \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{R24} & Permitir exportar un documento con los resultados obtenidos. & Integrantes del Equipo & \media{MEDIO} & 10-01-26 \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{R25} & Brindar al usuario algunos formatos estándar (siguiendo estructuras o convenciones) para el documento a exportar. & Integrantes del Equipo & \baja{BAJO} & 10-01-26 \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{R26} & Permitir modificar aspectos básicos del documento como color de las tablas, fuente, tamaño de fuente, etc. & Integrantes del Equipo & \baja{BAJO} & 10-01-26 \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{R27} & Permitir exportar el documento en formato .pdf, .docx o .xlsx. & Integrantes del Equipo & \alta{ALTO} & 10-01-26 \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{R28} & Brindar un editor donde puedas añadir texto, modificar los títulos y labels del documento a exportar. & Integrantes del Equipo & \media{MEDIO} & 10-01-26 \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{R29} & Brindar al usuario la posibilidad de añadir una portada al documento a exportar y permitirle modificar la información de dicha portada. & Integrantes del Equipo & \baja{BAJO} & 10-01-26 \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{R30} & Permitir al usuario añadir una tabla de contenido o índice al documento a exportar. & Integrantes del Equipo & \baja{BAJO} & 10-01-26 \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{R31} & Permitir al usuario elegir qué resultados se van a incluir en el documento exportado. & Integrantes del Equipo & \media{MEDIO} & 10-01-26 \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{R32} & Brindar al usuario una opción para incluir gráficos al documento a exportar (como máximo 2). & Integrantes del Equipo & \baja{BAJO} & 10-01-26 \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{R33} & Permitir al usuario modificar aspectos estéticos del programa, como aspecto, bordes, fuente, etc. & Integrantes del Equipo & \baja{BAJO} & 10-01-26 \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{R34} & El programa debe proporcionar una opción para el cálculo de población por medio del M.A.S. (Muestreo Aleatorio Simple). & Integrantes del Equipo & \media{MEDIO} & 10-01-26 \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{R35} & Ajustar el cálculo poblacional para muestras y poblaciones. & Integrantes del Equipo & \baja{BAJO} & 10-01-26 \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{R36} & Ajustar el cálculo de poblaciones para variables cualitativas y cuantitativas. & Integrantes del Equipo & \baja{BAJO} & 10-01-26 \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{R37} & Cálculo de pruebas de hipótesis t-test (una y dos muestras). & Integrantes del Equipo & \alta{ALTO} & 10-01-26 \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{R38} & Cálculo de ANOVA (Analysis of Variance / Análisis de Varianza) de uno y varios factores. & Integrantes del Equipo & \baja{BAJO} & 10-01-26 \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{R39} & Cálculo de pruebas no paramétricas (Mann-Whitney, Kruskal-Wallis). & Integrantes del Equipo & \baja{BAJO} & 10-01-26 \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{R40} & Cálculo de pruebas de Chi-cuadrado ($x^2$). & Integrantes del Equipo & \alta{ALTO} & 10-01-26 \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{R41} & Cálculo de intervalos de confianza automáticos. & Integrantes del Equipo & \alta{ALTO} & 10-01-26 \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{R42} & Validación de supuestos (normalidad, homoscedasticidad). & Integrantes del Equipo & \baja{BAJO} & 10-01-26 \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{R43} & Se debe mostrar al usuario un gráfico que muestre los intervalos de confianza. & Integrantes del Equipo & \media{MEDIO} & 10-01-26 \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{R44} & Permitir al usuario ingresar valores para una prueba de hipótesis y contrastarla de forma gráfica. & Integrantes del Equipo & \media{MEDIO} & 10-01-26 \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{R45} & Se debe poder ajustar el nivel de precisión de decimales para las medidas de resumen obtenidas. & Integrantes del Equipo & \media{MEDIO} & 10-01-26 \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{R46} & Se debe poder ajustar el nivel de precisión de decimales para los resultados de las pruebas de hipótesis. & Integrantes del Equipo & \media{MEDIO} & 10-01-26 \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{R47} & Sistema de ayuda contextual. & Integrantes del Equipo & \baja{BAJO} & 10-01-26 \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{R48} & Tooltips explicativos (educativos). & Integrantes del Equipo & \media{MEDIO} & 10-01-26 \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{R49} & Modo oscuro / accesibilidad visual. & Integrantes del Equipo & \baja{BAJO} & 10-01-26 \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{R50} & Accesibilidad para personas con discapacidad (WCAG). & Integrantes del Equipo & \baja{BAJO} & 10-01-26 \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{R51} & Soporte multilenguaje. & Integrantes del Equipo & \baja{BAJO} & 10-01-26 \\
+                    \hline
+                \end{longtable}
+
+            \subsubsection{Sprint Retrospective}
+                
+                Se generaron exitosamente 46 requisitos iniciales organizados en categorías funcionales y no funcionales.
+
+            \subsubsection{Sprint Review}
+
+                Se evaluó la efectividad de la sesión de lluvia de ideas y se concluyó que la dinámica fue adecuada para fomentar la participación de todos los miembros del equipo. Para futuras sesiones, se considerará la inclusión de herramientas colaborativas digitales para una mejor organización y documentación de las ideas.
+
+            \newpage
+
+
+    \newpage
+
+        \subsection{Sprint 02: Análisis de Plataformas Similares (Benchmarking)}
+            
+            \subsubsection{Sprint Planning}
+
+                % Tabla de informacion sobre el Sprint 02
+                \begin{table}[H]
+                    \centering
+                    \caption{Sprint 02 - Sprint Planning}
+                    \label{tab:table-sprint-planning-sprint02}
+                    \begin{tabularx}{\textwidth}{L{0.475\textwidth} | L{0.478\textwidth}}
+                        \hline
+                            \rowcolor{tblHeaderMain01}
+                            \textbf{Elemento} & \textbf{Descripción} \\
+                        \hline
+                            \cellcolor{tblRowMain01}Objetivo & Investigar y comparar al menos 3 sistemas de cálculo estadístico desarrollado por otras personas o empresas. \\
+                        \hline
+                            \cellcolor{tblRowMain01}Duración & 3 horas \\
+                        \hline
+                            \cellcolor{tblRowMain01}Actividades & \begin{itemize}
+                                \item Selección de sistemas a analizar: 15 min
+                                \item Investigación y recopilación de información: 90 min
+                                \item Análisis comparativo: 60 min
+                                \item Reunión de conclusiones: 45 min
+                            \end{itemize} \\
+                        \hline
+                            \cellcolor{tblRowMain01}Participantes & Equipo de desarrollo \\
+                        \hline
+                            \cellcolor{tblRowMain01}Herramientas & Google, sitios web de empresas, GitHub, fichas comparativas \\
+                        \hline
+                    \end{tabularx}
+                \end{table}
+
+            \subsubsection{Sprint Backlog}
+            
+                % Tabla de Sprint Backlog
+                \begin{table}[H]
+                    \centering
+                    \caption{Sprint 02 - Sprint Backlog}
+                    \label{tab:table-sprint-backlog-sprint02}
+                    \begin{tabularx}{\textwidth}{C{0.05\textwidth} | L{0.2\textwidth} | X | C{0.15\textwidth}}
+                        \hline
+                            \rowcolor{tblHeaderMain01}
+                            \textbf{ID} & \textbf{Tarea} & \textbf{Descripción} & \textbf{Esfuerzo (Puntos 1-10)} \\
+                        \hline
+                            \cellcolor{tblRowMain01}\textbf{SB05} & Seleccionar plataformas para benchmarking. & Identificar al menos 3 plataformas para cálculo estadístico. & 2 \\
+                        \hline
+                            \cellcolor{tblRowMain01}\textbf{SB06} & Recopilar información sobre los sistemas. & Investigar funcionalidades, diseño, procesos y puntos fuertes/débiles. & 5 \\
+                        \hline
+                            \cellcolor{tblRowMain01}\textbf{SB07} & Elaborar cuadro comparativo. & Crear una tabla que resuma y compare las características de cada sistema. & 7 \\
+                        \hline
+                            \cellcolor{tblRowMain01}\textbf{SB08} & Analizar resultados. & Identificar ideas aplicables y posibles mejoras para el sistema \textit{StatPhi}. & 5 \\ 
+                        \hline
+                            \cellcolor{tblRowMain01}\textbf{SB09} & Presentar hallazgos al equipo. & Compartir los resultados del benchmarking con el equipo de desarrollo. & 2 \\
+                        \hline
+                    \end{tabularx}
+                \end{table}
+                
+            \subsubsection{Requisitos Identificados}
+
+                En la \autoref{tab:table-requerimientos-identificados-sprint02} se muestra la lista de requerimientos obtenidos al culminar el Sprint 02.
+
+                % Tabla con Requisitos Obtenidos para Sprint 02
+                \begin{longtable}{C{0.04\textwidth} | L{0.45\linewidth} | C{0.2\linewidth} | C{0.1\linewidth} | C{0.1\linewidth}}
+                    \caption{Sprint 02 - Lista de Requerimientos} \label{tab:table-requerimientos-identificados-sprint02} \\
+
+                    \hline
+                        \rowcolor{tblHeaderMain01}
+                        \textbf{ID} & \textbf{Requisito} & \textbf{Fuente} & \textbf{Prioridad} & \textbf{Fecha} \\
+                    \hline
+                    \endfirsthead
+                    
+                    \hline
+                        \rowcolor{tblHeaderMain01}
+                        \textbf{ID} & \textbf{Requisito} & \textbf{Fuente} & \textbf{Prioridad} & \textbf{Fecha} \\
+                    \hline
+                    \endhead
+                    
+                        \cellcolor{tblRowMain01}\textbf{R52} & Permitir seleccionar variables antes de un cálculo por medio de una ventana de inclusión/exclusión o de filtrado por condiciones o muestra aleatoria. & Benchmarking & \alta{ALTO} & 17-01-26 \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{R53} & Mostrar los datos ingresados por medio de una hoja de cálculo. & Benchmarking & \alta{ALTO} & 17-01-26 \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{R54} & Mostrar información sobre cada variable por medio de una hoja de cálculo diferente a la hoja de datos. & Benchmarking & \media{MEDIO} & 17-01-26 \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{R55} & Almacenar datos o resultados de uno o varios cálculos en un archivo especial. & Benchmarking & \media{MEDIO} & 17-01-26 \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{R56} & Permitir el uso de funcionalidades del programa a sistemas externos de forma sencilla. & Benchmarking & \alta{ALTO} & 17-01-26 \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{R57} & Permitir la conexión con bases de datos para extraer datos. & Benchmarking & \alta{ALTO} & 17-01-26 \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{R58} & Mostrar datos o resultados almacenados en una ventana donde también se podrá eliminar estos datos. & Benchmarking & \baja{BAJO} & 17-01-26 \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{R59} & Importar datos de archivos (Excel, CSV y de texto plano). & Benchmarking & \media{MEDIO} & 17-01-26 \\
+                    \hline
+                \end{longtable}
+
+            \subsubsection{Descripción de Plataformas Analizadas}
+                
+                En el ámbito del cálculo estadístico, existen 3 plataformas representativas y muy usadas, estas son:
+
+                \begin{itemize}
+                    \item \textbf{IBM SPSS Statistics}: Es un software líder de análisis estadístico avanzado, reconocido por su interfaz intuitiva de arrastrar y soltar, que permite gestionar, analizar y modelar grandes volúmenes de datos sin necesidad de programar. Ideal para empresas e investigadores, facilita la estadística descriptiva, regresiones y analítica predictiva. 
+                    \item \textbf{Rstudio}: R es un lenguaje de programación y entorno de código abierto especializado en computación estadística y gráficos. RStudio es un Entorno de Desarrollo Integrado (IDE) creado por Posit que facilita el uso de R, ofreciendo una interfaz amigable con herramientas para gestionar datos, escribir código, visualizar gráficos y depurar, haciendo el trabajo más eficiente. 
+                    \item \textbf{Excel}: Es un programa informático diseñado por Microsoft el cual permite organizar, analizar y manipular datos numéricos y alfanuméricos mediante una hoja de cálculo que organiza los datos en filas y columnas, permite la creación de gráficos y el manejo de bases de datos.
+                \end{itemize}
+
+                \begin{longtable}{C{0.3\textwidth} | C{0.2\textwidth} | C{0.2\textwidth} | C{0.2\textwidth}}
+                    \caption{Sprint 02 - Análisis de Plataformas} \label{tab:table-descripcion-plataformas-sprint02} \\
+
+                    \hline
+                        \rowcolor{tblHeaderMain01}
+                        \textbf{Criterio} & \textbf{SPSS} & \textbf{R (RStudio/jamovi)} & \textbf{Excel} \\
+                    \hline
+                    \endfirsthead
+
+                    \hline
+                        \rowcolor{tblHeaderMain01}
+                        \textbf{Criterio} & \textbf{SPSS} & \textbf{Rstudio} & \textbf{Excep} \\
+                    \hline
+                    \endhead
+
+                        \cellcolor{tblRowMain01}\textbf{Tipo de usuario} & No técnico & Académico / estadístico & No técnico \\ 
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{Interfaz (UI)} & Gráfica (GUI) intuitiva & Mixta (código + GUI opcional) & Gráfica (GUI) \\ 
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{Facilidad de uso} & Alta & Media & Alta \\ 
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{Curva de aprendizaje} & Media & Alta & Baja \\ 
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{Cálculo de frecuencias} & Integrada en un menú especial de Estadística Descriptiva dentro del apartado de Frecuencias & Integrada con funciones, las funciones solo entregan resultados parciales y no una tabla completa, para ello se debe usar el paquete \textit{``dplyr''} & Integrada con una fórmula, para mayor control se requiere usar varias fórmulas y organizar los resultados en forma de tabla. \\ 
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{Medidas de tendencia central} & Integradas en un menú especial de Estadística Descriptiva dentro del apartado de Frecuencias & Integradas con funciones & Integradas con fórmulas \\ 
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{Medidas de dispersión} & Integradas en un menú especial de Estadística Descriptiva dentro del apartado de Frecuencias o Descriptivos & Integradas con funciones & Integradas con fórmulas \\ 
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{Medidas de posición} & Integradas en un menú especial de Estadística Descriptiva dentro del apartado de Frecuencias & Integradas con funciones & Integradas con fórmulas \\ 
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{Medidas de forma} & Integradas en un menú especial de Estadística Descriptiva dentro del apartado de Frecuencias o Descriptivos, solo Asimetría y Curtosis & Integradas con funciones, solo Asimetría y Curtosis, para otros coeficientes se debe codificar la lógica o usar paquetes externos & Integradas con fórmulas, solo Asimetría y Curtosis \\ 
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{Pruebas de hipótesis} & Integradas, se pueden calcular pruebas de T de Student, Análisis de Varianza (ANOVA) y Correlaciones. & Integrada con funciones, permite calcular pruebas T de Student, Correlación, Comparación de Varianzas y Proporciones. & Integrada con fórmulas, solo calcula los valores p, para pruebas Z y pruebas T de Student, si se realizan configuraciones avanzadas se pueden llegar a calcular Pruebas F y ANOVA. \\ 
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{Pruebas no paramétricas} & Integradas en un menú especial de Análisis en el apartado de Pruebas No Paramétricas, permite realizar pruebas para una muestra (Chi-cuadrado ($x^2$), Binomial, Rachas), para dos muestras independientes (U de Mann-Whitney), para más de dos muestras independientes (Kruskal-Wallis), para dos muestras relacionadas (Rangos con Signo de Wilcoxon y McNemar) y para más de dos muestras relacionadas (Prueba de Friedman). & Integrada con funciones, permite realizar pruebas de U de Mann-Whitney, Rangos con Signo de Wilcoxon, Kruskal-Wallis, Friedman y Rho de Spearman. & No viene integrado, se requiere construir el cálculo con fórmulas propias de Excel. \\ 
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{Visualización de datos} & Almacena los datos en hojas de cálculo, se distinguen dos vistas una de datos y otra de variables, en la vista de datos las columnas representan variables y las filas cada uno de los registros, en la vista de variables las filas describen cada variable y las columnas contienen los atributos de cada variable (Nombre, Tipo, Anchura, Decimales, Etiqueta, Valores, Perdidos, Columnas, Alineación, Medida y Rol). & Almacena los datos en estructuras de datos como vectores, listas, matrices y data frames, además estas estructuras de datos se pueden exportar en archivos con extensión \textit{``.RData''}. & Almacena los datos en hojas de cálculo, el usuario tiene la libertad de colocar cualquier tipo de valor donde desee. \\ 
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{Selección de Variables o Datos} & Permite seleccionar los datos antes de cada cálculo por medio de la opción Seleccionar Casos, esta te permite seleccionar datos según una condición, usando una muestra aleatoria o basándose en un intervalo de casos, luego puedes filtrar, copiar los datos no seleccionados a un nuevo conjunto de datos o eliminarlos del archivo actual. También ofrece una ventana para seleccionar los datos de una variable específica. & Usa funciones integradas para manipular, filtrar y seleccionar los datos almacenados en una estructura de datos. & Permite seleccionar cualquier conjunto de datos usando el cursor o la sintaxis de fórmulas. \\ 
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{Reproducibilidad} & Limitada & Excelente & Excelente \\ 
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{Integración con sistemas externos} & Permite la ejecución de script y el uso de librerías de Python y R, permite la conexión con servidores de bases de datos relacionales, es compatible con ecosistemas en la nube para extraer o alojar información y permite leer y exportar datos desde Excel, Google Sheets, SAS y archivos de texto plano. & Permite consumo de APIs (RESTful o GraphQL), crear APIs, conexión a servidores de bases de datos relacionales, conexión a bases de datos NoSQL y Big Data con librerías especializadas e integración con lenguajes como Python, C/C++ o Java. & Permite la conexión a servidores de bases de datos relacionales, conexión con servicios en la nube mediante complementos de VBA e importación de tablas dinámicas desde sitios web. \\ 
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{Importación de datos} & Permite importar datos desde hojas de cálculo, bases de datos, archivos CSV u hojas de texto. & Permite importar datos desde hojas de cálculo, bases de datos, archivos CSV u hojas de texto. & Permite importar datos desde hojas de cálculo, bases de datos, archivos CSV, hojas de texto, archivos Word, archivos PDF, imágenes y sitios web. \\ 
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{Costo} & Alto & Gratis & Alto \\ 
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{Uso en investigación} & Muy usado & Estándar académico & Medianamente usado \\ 
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{Uso en industria} & Medianamente usado & Medianamente usado & Muy usado \\ 
+                    \hline
+                \end{longtable}
+
+            \subsubsection{Sprint Retrospective}
+            
+                Evaluar la efectividad del análisis comparativo de plataformas de cálculo estadístico y ajustar los procesos de investigación para mejorar la selección de características clave. Documentar las lecciones aprendidas para integrar prácticas valiosas en futuros sprints y optimizar la personalización y motivación del usuario.
+
+            \subsubsection{Sprint Review}
+        
+                Se identificaron prácticas relevantes y posibles características a incorporar en el sistema. Se priorizó el desarrollo de elementos que contribuyan a la motivación y aprendizaje progresivo del usuario.
+
+            \newpage
+
+        \subsection{Sprint 03: Entrevista al Docente de Estadística}
+
+            \subsubsection{Sprint Planning}
+                
+                % Tabla de informacion sobre el Sprint 03
+                \begin{table}[H]
+                    \centering
+                    \caption{Sprint 03 - Sprint Planning}
+                    \label{tab:table-sprint-planning-sprint03}
+                    \begin{tabularx}{\textwidth}{L{0.475\textwidth} | L{0.478\textwidth}}
+                        \hline
+                            \rowcolor{tblHeaderMain01}
+                            \textbf{Elemento} & \textbf{Descripción} \\
+                        \hline
+                            \cellcolor{tblRowMain01}Objetivo & Se realizará la recolección de requisitos clave mediante una entrevista dirigida a un docente de Estadística, con el fin de comprender sus necesidades y percepciones respecto al sistema actual y proponer mejoras para el nuevo sistema de cálculo estadístico. \\
+                        \hline
+                            \cellcolor{tblRowMain01}Duración & 1 hora con 30 minutos \\
+                        \hline
+                            \cellcolor{tblRowMain01}Actividades & \begin{itemize}
+                                \item Preparación de las preguntas de la entrevista: 15 min
+                                \item Realización de entrevistas: 60 min
+                                \item Análisis preliminar de los datos: 15 min
+                            \end{itemize} \\
+                        \hline
+                            \cellcolor{tblRowMain01}Participantes & Docente de Estadística y el equipo de desarrollo del sistema. \\
+                        \hline
+                            \cellcolor{tblRowMain01}Herramientas & Grabadora de voz (si se permite) \\
+                        \hline
+                    \end{tabularx}
+                \end{table}
+
+            \subsubsection{Sprint Backlog}
+                
+                % Backlog del Sprint 03
+                \begin{table}[H]
+                    \centering
+                    \caption{Sprint 03 - Sprint Backlog}
+                    \label{tab:table-sprint-backlog-sprint03}
+                    \begin{tabularx}{\textwidth}{C{0.05\textwidth} | L{0.2\textwidth} | X | C{0.15\textwidth}}
+                        \hline
+                            \rowcolor{tblHeaderMain01}
+                            \textbf{ID} & \textbf{Tarea} & \textbf{Descripción} & \textbf{Esfuerzo (Puntos 1-10)} \\
+                        \hline
+                            \cellcolor{tblRowMain01}\textbf{SB10} & Preparar sesión de entrevista & Definir fecha, agenda y herramientas & 7 \\
+                        \hline
+                            \cellcolor{tblRowMain01}\textbf{SB11} & Ejecutar sesión de entrevista & Generar ideas con enfoque en necesidades del usuario final & 8 \\
+                        \hline
+                            \cellcolor{tblRowMain01}\textbf{SB12} & Documentar requisitos obtenidos & Registrar todas las ideas en formato organizado & 6 \\
+                        \hline
+                            \cellcolor{tblRowMain01}\textbf{SB13} & Validar requisitos con stakeholders & Asegurar alineación con necesidades reales & 9 \\
+                        \hline
+                    \end{tabularx}
+                \end{table}
+
+            \subsubsection{Requisitos Identificados}
+
+                En la \autoref{tab:table15} se muestra la lista de requerimientos obtenidos al culminar el Sprint 03.
+                
+                % Tabla con Requisitos Obtenidos para Sprint 03
+                \begin{longtable}{C{0.04\textwidth} | L{0.45\linewidth} | C{0.2\linewidth} | C{0.1\linewidth} | C{0.1\linewidth}}
+                    \caption{Sprint 03 - Lista de Requerimientos} \label{tab:table15} \\
+                    
+                        \hline
+                            \rowcolor{tblHeaderMain01}
+                            \textbf{ID} & \textbf{Requisito} & \textbf{Fuente} & \textbf{Prioridad} & \textbf{Fecha} \\
+                        \hline
+                        \endfirsthead
+                        
+                        \hline
+                            \rowcolor{tblHeaderMain01}
+                            \textbf{ID} & \textbf{Requisito} & \textbf{Fuente} & \textbf{Prioridad} & \textbf{Fecha} \\
+                        \hline
+                        \endhead
+
+                            \cellcolor{tblRowMain01}\textbf{R60} & Permitir importar datos desde fuentes externas, como hojas de cálculo o conexiones a bases de datos. & Docente de Estadística & \alta{ALTO} & 24-01-26 \\
+                        \hline
+                            \cellcolor{tblRowMain01}\textbf{R61} & Proporcionar una interfaz similar a la proporcionada por el programa Excel para visualizar los datos importados. & Docente de Estadística & \alta{ALTO} & 24-01-26 \\
+                        \hline
+                            \cellcolor{tblRowMain01}\textbf{R62} & Brindarle al usuario una previsualización del dataset completo a importar. & Docente de Estadística & \alta{ALTO} & 24-01-26 \\
+                        \hline
+                            \cellcolor{tblRowMain01}\textbf{R63} & Permitir al usuario importar múltiples conjuntos de datos que correspondan a múltiples variables. & Docente de Estadística & \media{MEDIO} & 24-01-26 \\
+                        \hline
+                            \cellcolor{tblRowMain01}\textbf{R64} & Si hay múltiples variables diferentes, mostrar una vista individual con las frecuencias obtenidas para cada uno. & Docente de Estadística & \media{MEDIO} & 24-01-26 \\
+                        \hline
+                            \cellcolor{tblRowMain01}\textbf{R65} & Permitir al usuario configurar aspectos básicos para la importación de datos, como número de datos máximo en la previsualización o el motor de importación de datos. & Docente de Estadística & \baja{BAJO} & 24-01-26 \\
+                        \hline
+                            \cellcolor{tblRowMain01}\textbf{R66} & Brindarle al usuario una manera sencilla de seleccionar sus datos, como especificando los números de columnas a importar, o de forma similar a la selección de celdas en Excel (Ej.: C1:C100). & Docente de Estadística & \alta{ALTO} & 24-01-26 \\
+                        \hline
+                            \cellcolor{tblRowMain01}\textbf{R67} & La importación de datos de una fuente externa debe ser rápida. & Docente de Estadística & \alta{ALTO} & 24-01-26 \\
+                        \hline
+                            \cellcolor{tblRowMain01}\textbf{R68} & El cálculo de frecuencias, así como de otros resultados estadísticos, debe ser rápido. & Docente de Estadística & \alta{ALTO} & 24-01-26 \\
+                        \hline
+                            \cellcolor{tblRowMain01}\textbf{R69} & Evitar que el usuario importe solo datos vacíos o nulos. & Docente de Estadística & \alta{ALTO} & 24-01-26 \\
+                        \hline
+                            \cellcolor{tblRowMain01}\textbf{R70} & Al detectar datos faltantes se debe preguntar al usuario que desea hacer con ellos, si eliminarlos o reemplazarlos con algún valor por defecto. & Docente de Estadística & \media{MEDIO} & 24-01-26 \\
+                        \hline
+                            \cellcolor{tblRowMain01}\textbf{R71} & Validar que los datos estén en formato correcto antes de cualquier cálculo de frecuencias. & Docente de Estadística & \alta{ALTO} & 24-01-26 \\
+                        \hline
+                            \cellcolor{tblRowMain01}\textbf{R72} & El usuario debe poder ingresar datos de múltiples variables de manera manual. & Docente de Estadística & \baja{BAJO} & 24-01-26 \\
+                        \hline
+                            \cellcolor{tblRowMain01}\textbf{R73} & Añadir un apartado de soporte y de reconocimiento a las diferentes personas que aporten al sistema. & Docente de Estadística & \baja{BAJO} & 24-01-26 \\
+                        \hline
+                            \cellcolor{tblRowMain01}\textbf{R74} & Manejo de grandes volúmenes de datos & Docente de Estadística & \alta{ALTO} & 24-01-26 \\
+                        \hline
+                            \cellcolor{tblRowMain01}\textbf{R75} & Si hay múltiples variables diferentes, mostrar una vista individual con las medidas de resumen obtenidas para cada uno. & Docente de Estadística & \media{MEDIO} & 24-01-26 \\
+                        \hline
+                            \cellcolor{tblRowMain01}\textbf{R76} & Si se realizan múltiples pruebas a la vez, mostrar una vista individual con los resultados obtenidos para cada uno. & Docente de Estadística & \media{MEDIO} & 24-01-26 \\
+                        \hline
+                            \cellcolor{tblRowMain01}\textbf{R77} & Validar que los datos estén en formato correcto antes de cualquier importación de una fuente externa, por ejemplo evitar importar datos numéricos como cadenas de texto, o fechas como números enteros. & Docente de Estadística & \alta{ALTO} & 24-01-26 \\
+                        \hline
+                            \cellcolor{tblRowMain01}\textbf{R78} & Validar que los datos estén en formato correcto antes de cualquier cálculo de medidas de resumen. & Docente de Estadística & \alta{ALTO} & 24-01-26 \\
+                        \hline
+                            \cellcolor{tblRowMain01}\textbf{R79} & Validar que los datos estén en formato correcto antes de cualquier cálculo de prueba de hipótesis. & Docente de Estadística & \alta{ALTO} & 24-01-26 \\
+                        \hline
+                            \cellcolor{tblRowMain01}\textbf{R80} & Mostrar al usuario información teórica sobre el cálculo estadístico que se va a realizar. & Docente de Estadística & \baja{BAJO} & 24-01-26 \\
+                        \hline
+                            \cellcolor{tblRowMain01}\textbf{R81} & Brindar interpretaciones sobre los resultados obtenidos cuando se realicen cálculos. & Docente de Estadística & \media{MEDIO} & 24-01-26 \\
+                        \hline
+                            \cellcolor{tblRowMain01}\textbf{R82} & Ofrecer información teórica por medio de datos de prueba que puedan ser procesadas por la plataforma. & Docente de Estadística & \baja{BAJO} & 24-01-26 \\
+                        \hline
+                \end{longtable}
+
+            \subsubsection{Sprint Retrospective}
+                
+                Se evaluó la efectividad de la entrevista con el especialista. Se identificaron mejoras necesarias en los módulos de cálculo estadístico y en la interfaz del sistema, como multilenguaje y un diseño intuitivo. Las lecciones aprendidas permitirán que el sistema se adapte a las necesidades reales del usuario, manteniendo claridad, usabilidad y pertinencia técnica en futuros sprints.
+
+            \subsubsection{Sprint Review}
+                
+                La entrevista ayudó a delimitar con mayor precisión las funcionalidades mínimas necesarias para lograr un impacto significativo.
+
+            \newpage
+
+        \subsection{Sprint 04: Revisión por Expertos}
+
+            \subsubsection{Sprint Planning}
+
+                % Tabla de informacion sobre el Sprint 04
+                \begin{table}[H]
+                    \centering
+                    \caption{Sprint 04 - Sprint Planning}
+                    \label{tab:table-sprint-planning-sprint04}
+                    \begin{tabularx}{\textwidth}{L{0.475\textwidth} | L{0.478\textwidth}}
+                        \hline
+                            \rowcolor{tblHeaderMain01}
+                            \textbf{Elemento} & \textbf{Descripción} \\
+                        \hline
+                            \cellcolor{tblRowMain01}Objetivo & Validar los requerimientos listados y obtener nuevos requerimientos para completar vacíos funcionales. \\
+                        \hline
+                            \cellcolor{tblRowMain01}Duración & 1 semana \\
+                        \hline
+                            \cellcolor{tblRowMain01}Actividades & \begin{itemize}
+                                \item Preparación del material a enviar: 15 min
+                                \item Revisión por parte del experto: 5 días
+                                \item Análisis preliminar de los resultados recibidos: 1 día
+                            \end{itemize} \\
+                        \hline
+                            \cellcolor{tblRowMain01}Participantes & Docente experto y el equipo de desarrollo del sistema. \\
+                        \hline
+                            \cellcolor{tblRowMain01}Herramientas & WhatsApp \\
+                        \hline
+                    \end{tabularx}
+                \end{table}
+
+            \subsubsection{Sprint Backlog}
+
+                % Backlog del Sprint 04
+                \begin{table}[H]
+                    \centering
+                    \caption{Sprint 04 - Sprint Backlog}
+                    \label{tab:table-sprint-backlog-sprint04}
+                    \begin{tabularx}{\textwidth}{C{0.05\textwidth} | L{0.2\textwidth} | X | C{0.15\textwidth}}
+                        \hline
+                            \rowcolor{tblHeaderMain01}
+                            \textbf{ID} & \textbf{Tarea} & \textbf{Descripción} & \textbf{Esfuerzo (Puntos 1-10)} \\
+                        \hline
+                            \cellcolor{tblRowMain01}\textbf{SB14} & Coordinar con el experto & Coordinar que elementos o artefactos del proyecto se pueden revisar & 7 \\
+                        \hline
+                            \cellcolor{tblRowMain01}\textbf{SB15} & Preparar material a enviar & Documentar y listar correctamente el material a enviar & 5 \\
+                        \hline
+                            \cellcolor{tblRowMain01}\textbf{SB12} & Ejecutar la revisión & Enviar el material y esperar la respuesta del experto & 4 \\
+                        \hline
+                            \cellcolor{tblRowMain01}\textbf{SB13} & Revisar resultados & Documentar nuevos requerimientos y modificar artefactos bajo observación & 9 \\
+                        \hline
+                    \end{tabularx}
+                \end{table}
+
+            \subsubsection{Requisitos Identificados}
+
+                En la \autoref{tab:sprint04-lista-requerimientos} se muestra la lista de requerimientos obtenidos al culminar el Sprint 04.
+                
+                % Tabla con Requisitos Obtenidos para Sprint 03
+                \begin{longtable}{C{0.04\textwidth} | L{0.45\linewidth} | C{0.2\linewidth} | C{0.1\linewidth} | C{0.1\linewidth}}
+                    \caption{Sprint 04 - Lista de Requerimientos} \label{tab:sprint04-lista-requerimientos} \\
+                    
+                        \hline
+                            \rowcolor{tblHeaderMain01}
+                            \textbf{ID} & \textbf{Requisito} & \textbf{Fuente} & \textbf{Prioridad} & \textbf{Fecha} \\
+                        \hline
+                        \endfirsthead
+                        
+                        \hline
+                            \rowcolor{tblHeaderMain01}
+                            \textbf{ID} & \textbf{Requisito} & \textbf{Fuente} & \textbf{Prioridad} & \textbf{Fecha} \\
+                        \hline
+                        \endhead
+
+
+                        \cellcolor{tblRowMain01}\textbf{R83} & Permitir aplicar ponderaciones (weights) en el cálculo de frecuencias. & Docente Experto & \alta{ALTO} & 03-08-2026 \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{R84} & Mostrar porcentaje válido, acumulado y valores perdidos. & Docente Experto & \alta{ALTO} & 03-08-2026 \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{R85} & Permitir filtros antes del cálculo. & Docente Experto & \media{MEDIO} & 03-08-2026 \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{R86} & Exportar tablas directamente a Excel o Word. & Docente Experto & \media{MEDIO} & 03-08-2026 \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{R87} & Calcular Coeficiente de Variación (``CV''), Rango Intercuartílico (``IQR'') y ``MAD''. & Docente Experto & \alta{ALTO} & 03-08-2026 \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{R88} & Detectar valores atípicos automáticamente. & Docente Experto & \alta{ALTO} & 03-08-2026 \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{R89} & Calcular tamaño del efecto. & Docente Experto & \alta{ALTO} & 03-08-2026 \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{R90} & Calcular potencia estadística. & Docente Experto & \media{MEDIO} & 03-08-2026 \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{R91} & Corrección por múltiples comparaciones. & Docente Experto & \media{MEDIO} & 03-08-2026 \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{R92} & Importar datos de ``CSV'', ``SAV'', ``DTA'', ``Parquet'' y ``API''. & Docente Experto & \alta{ALTO} & 03-08-2026 \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{R93} & Perfilamiento automático de datos. & Docente Experto & \alta{ALTO} & 03-08-2026 \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{R94} & Diccionario de datos con información sobre cada variable en el espacio de trabajo. & Docente Experto & \media{MEDIO} & 03-08-2026 \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{R95} & Generar histogramas, boxplots, dispersión y mapas de calor. & Docente Experto & \alta{ALTO} & 03-08-2026 \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{R96} & Gráficos interactivos. & Docente Experto & \media{MEDIO} & 03-08-2026 \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{R97} & Permitir exportar datos en documentos de formato ``HTML'' y ``PPTX''. & Docente Experto & \media{MEDIO} & 03-08-2026 \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{R98} & Guardar proyecto reproducible. & Docente Experto & \alta{ALTO} & 03-08-2026 \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{R99} & Cálculo de tamaño de muestra para diseños probabilísticos. & Docente Experto & \alta{ALTO} & 03-08-2026 \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{R100} & Soporte para muestreo estratificado y conglomerados. & Docente Experto & \alta{ALTO} & 03-08-2026 \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{R101} & Arquitectura de plugins. & Docente Experto & \media{MEDIO} & 03-08-2026 \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{R102} & Indicadores de rendimiento y uso de memoria. & Docente Experto & \media{MEDIO} & 03-08-2026 \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{R103} & Asistente paso a paso para análisis. & Docente Experto & \media{MEDIO} & 03-08-2026 \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{R104} & Autenticación y control por roles. & Docente Experto & \alta{ALTO} & 03-08-2026 \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{R105} & Cifrado de datos. & Docente Experto & \alta{ALTO} & 03-08-2026 \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{R106} & Recuperación automática ante fallos. & Docente Experto & \alta{ALTO} & 03-08-2026 \\
+                    \hline
+                \end{longtable}
+
+            \subsubsection{Sprint Retrospective}
+
+                Gracias al apoyo del especialista, se pudo obtener una buena retroalimentación, que nos permitió conocer el estado actual de los requerimientos listados hasta el Sprint 3. Para una próxima revisión se puede solicitar una conversación o entrevista informal al experto para conocer más información sobre algunos puntos negativos que se puedan llegar a observar.
+
+            \subsubsection{Sprint Review}
+
+                La revisión del experto nos ayudó a obtener requerimientos que impulsaran las funcionalidades y características del producto final. 
+
+        \newpage
+
+        \subsection{Consolidación de Requisitos}
+        
+            Se identificaron un total de 105 requisitos, entre funcionales y no funcionales, distribuidos en los 4 sprints de elicitación realizados. A continuación, en \ref{tab:table-consolidacion-requisitos} se presenta la consolidación organizada por tipo y categoría.
+
+            \begin{table}[H]
+                \centering
+                \caption{Consolidación de Requisitos}
+                \label{tab:table-consolidacion-requisitos}
+                \begin{tabularx}{\textwidth}{C{0.2\textwidth} | C{0.3\textwidth} | C{0.43\textwidth}}
+                    \hline
+                        \rowcolor{tblHeaderMain01}
+                        \textbf{Sprint} & \textbf{Técnica aplicada} & \textbf{Requisitos identificados} \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{Sprint 1} & Lluvia de Ideas & 51 requisitos (R01 - R51) \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{Sprint 2} & Benchmarking & 8 requisitos (R52 - R59) \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{Sprint 3} & Entrevista a Docente de Estadística & 23 requisitos (R60 - R82) \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{Sprint 4} & Revisión por Expertos & 24 requisitos (R83 - R106) \\
+                    \hline
+                \end{tabularx}
+            \end{table}
+
+\end{document}
