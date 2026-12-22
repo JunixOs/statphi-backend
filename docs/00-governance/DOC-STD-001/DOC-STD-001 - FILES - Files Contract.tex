@@ -1,0 +1,826 @@
+\documentclass[10pt,a4paper]{article}
+
+% ================================ Paquetes escenciales y basicos ================================
+\usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{amssymb}
+\usepackage{graphicx}
+\usepackage[left=1.275cm , right=1.275cm , top=2.50cm , bottom=2.00cm]{geometry}
+% ================================ Paquetes escenciales y basicos ================================
+
+\usepackage{float}
+
+\usepackage{fontspec} % Para usar fuentes del sistema
+\setmainfont{Times New Roman} % Configura Times New Roman como fuente principal
+\setsansfont{Times New Roman} % Configura Times New Roman como fuente serif \textsf{}
+
+\usepackage{fancyhdr} % Para texto en encabezados de pagina
+\renewcommand{\headrulewidth}{0pt} % Modificamos el head
+\renewcommand{\footrulewidth}{0pt} % Modificamos el foot
+\renewcommand{\headrulewidth}{0.6mm}
+
+\usepackage{tocloft} % Para modificar la tabla de contenido
+\usepackage{etoolbox}
+\usepackage[hidelinks]{hyperref} % Para enlaces y referencias, y para evitar que se muestre un cuadro rojo en los enlaces
+\usepackage{cleveref} % Para referencias
+
+% ================================ Modificar TOC ================================
+% Cambia el título
+\addto\captionsspanish{\renewcommand{\contentsname}{\small{Contenido}}}
+
+% Cambiar el color de las entradas de sección y subsección
+\renewcommand{\cftsecfont}{\color{textColor01}\small}       % sección
+\renewcommand{\cftsubsecfont}{\color{textColor02}\small}    % subsección
+\renewcommand{\cftsubsubsecfont}{\color{textColor02}\small}    % página subsubsección
+% Cambiar el color de los números de página
+\renewcommand{\cftsecpagefont}{\color{textColor01}\small}       % página sección
+\renewcommand{\cftsubsecpagefont}{\color{textColor02}\small}    % página subsección
+\renewcommand{\cftsubsubsecpagefont}{\color{textColor02}\small}    % página subsubsección
+
+% Ajusta el espaciado entre entradas
+\setlength{\cftbeforesecskip}{1pt}
+\setlength{\cftbeforesubsecskip}{1pt}
+\setlength{\cftbeforesubsubsecskip}{1pt}
+
+% Sangrías personalizadas
+\setlength{\cftsecindent}{0pt}        % Secciones sin sangría
+\setlength{\cftsubsecindent}{20pt}    % Subseciones con 20pt de sangría
+\setlength{\cftsubsubsecindent}{40pt} % Subsubsecciones con 40pt de sangría
+
+% Ajusta los puntos de relleno
+\renewcommand{\cftsecleader}{\cftdotfill{\cftdotsep}}
+\renewcommand{\cftsubsecleader}{\cftdotfill{\cftdotsep}}
+% Ajusta la separación de los puntos en la tabla de contenidos
+\renewcommand{\cftdotsep}{1}
+
+% Ajusta la sangría
+\setlength{\cftsecindent}{0pt}
+\setlength{\cftsubsecindent}{20pt}
+% ================================ Modificar TOC ================================
+
+\usepackage{multirow} % Para poder unir celdas en una tabla
+
+\renewcommand{\arraystretch}{1.4} % Ajustar el padding vertical en las celdas de las tablas
+
+\usepackage{caption} % Para configurar titulo y descripcion de tablas y figuras
+\captionsetup[table]{
+    labelfont=bf,        % "Tabla X" en negrita
+    textfont=normalfont, % Texto normal
+    justification=raggedright, % Alineado a la izquierda
+    singlelinecheck=false,      % Para que también las captions cortas se alineen a la izquierda
+    position=top,        % Coloca la caption arriba de la tabla
+    labelsep=newline % Añadir nueva lines entre Tavla X y caption
+}
+\addto\captionsspanish{\renewcommand{\tablename}{\textbf{Tabla}}} % cambia Cuadro -> Tabla cuanto uso "label" en una tabla
+
+\usepackage{tabularx} % Permite tablas mas estrticas y personalizables
+\usepackage{array} % Para alineacion de texto en celdas de una tabla
+% ================================ Columnas Personalizadas ================================
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}m{#1}} % Alineacion Izquierda (al usar m{} en lugar de p{} le digo que centre tambien verticalmente)
+\newcolumntype{C}[1]{>{\centering\arraybackslash}m{#1}} % Alineacion Centro
+\newcolumntype{R}[1]{>{\raggedleft\arraybackslash}m{#1}} % Alineacion Derecha
+
+\renewcommand\tabularxcolumn[1]{m{#1}} % redefinir X usando m{} internamente para centrado vertical
+\newcolumntype{Y}{>{\centering\arraybackslash}X} % Alineacion Centrada Flexible
+\newcolumntype{V}[1]{>{\centering\arraybackslash}m{#1}} % Alineacion vertical
+% ================================ Columnas Personalizadas ================================
+
+\usepackage{setspace} % Para controlar el interlineado del texto
+
+\usepackage{xcolor}
+\definecolor{azul}{rgb}{0.17 , 0.49 , 0.69}
+\definecolor{gris-box}{gray}{0.9} % Color basado en el gray, 0 mas negro, 1 mas blanco, color para la linea de encabezado
+\definecolor{tblHeaderMain01}{HTML}{CA26D9} % encabezado de tabla
+\definecolor{tblHeaderMain02}{HTML}{D34DE0} % encabezado de tabla 2
+\definecolor{tblRowMain01}{HTML}{E79BED} % filas de tabla
+\definecolor{tblRowMain02}{HTML}{F0C2F4} % filas de tabla 2
+
+\definecolor{textColor01}{HTML}{CA26D9} % color de texto principal
+\definecolor{textColor02}{HTML}{D34DE0} % color de texto secundario
+\definecolor{textColor03}{HTML}{E79BED} % color de texto terciario
+
+\definecolor{governanceBaseColor}{HTML}{86198F}
+\definecolor{governanceBaseColor}{HTML}{86198F}
+
+\usepackage{titlesec} % Para modificar los titulos
+\titleformat*{\subsection}{\bfseries} % Texto de seccion unicamente en negrita
+\titleformat*{\subsubsection}{\bfseries\itshape} % Texto de subseccion en negrita e italic
+
+\setlength{\tabcolsep}{6pt} % (opcional) reduce padding horizontal
+
+\usepackage{longtable} % Para tablas que se extienden por mas de una pagina
+
+% Colores para prioridades de requisitos
+\definecolor{prioridadAlta}{RGB}{192,0,0}     % rojo fuerte
+\definecolor{prioridadMedia}{RGB}{230,120,0}  % naranja
+\definecolor{prioridadBaja}{RGB}{0,128,0}     % verde
+
+% Comandos personalizados para prioridades de requisitos
+\newcommand{\alta}[1]{\textcolor{prioridadAlta}{\textbf{#1}}}
+\newcommand{\media}[1]{\textcolor{prioridadMedia}{\textbf{#1}}}
+\newcommand{\baja}[1]{\textcolor{prioridadBaja}{#1}}
+
+\usepackage{tikz}
+% Comando para insertar una imagen
+\newcommand{\insertImage}[5]{
+    \begin{figure}[H]
+        \centering
+            \includegraphics[width=#1\linewidth, height=#2\textheight, keepaspectratio]{#3}  
+            \caption{#4}
+            \label{#5}
+    \end{figure}
+}
+
+\usepackage{colortbl}
+\usepackage{dirtree} % Sirve para representar carpetas en forma de arbol
+
+\newcommand{\docVersion}{v1.0.0}
+
+\begin{document}
+
+    \onehalfspacing % Interlineado 1.5 a todo el texto del documento
+    \pagenumbering{gobble} % Desactivar numeracion de portada e indice
+
+    \fancyhead{}
+    \fancyfoot{}
+
+    \usetikzlibrary{backgrounds}
+
+    \pgfdeclarelayer{background}
+    \pgfdeclarelayer{foreground}
+
+    \pgfsetlayers{background,main,foreground}
+
+    \raggedright
+    % usar shift={(current page.center)} para mover el origen
+    % de coordenadas al centro de la hoja
+    % ========================= PORTADA =========================
+    \begin{tikzpicture}[remember picture, overlay, shift={(current page.center)}]
+        \begin{pgfonlayer}{foreground}
+            % Logo de StatPhi
+            \node at (-8.3 , 12) {\includegraphics[width=2.5cm , height=2.5cm , keepaspectratio]{../../100-global-resources/statphi-logo.png}};
+
+            % \draw[gris-box , fill=gris-box] (-6.8 , 13) rectangle (0.2 , 11); % Cuadro para testear la posicion del texto
+            \node at (-3.3 , 12) [align=justify, text width=7cm] {%
+                \textbf{\textrm{\LARGE StatPhi}} \\[0.5mm]
+                \textbf{\textrm{\LARGE Statistical Calculation App}}
+            };
+
+            % Bloque verde en el fondo de la pagina
+            \draw[governanceBaseColor , fill=governanceBaseColor] (-11 , -13.8) rectangle (11 , -15);
+        \end{pgfonlayer}
+
+        \begin{pgfonlayer}{main}
+            % \draw[gris-box , fill=gris-box] (-4.5 , 7) rectangle (4.5 , 6.3);
+            \node at (0 , 6.65) [align=center, text width=18cm] {%
+                \Large \textcolor{governanceBaseColor}{
+                \textsc{\textbf{DOC-STD-001}}} \\[0.5mm]
+                \Large \textcolor{governanceBaseColor}{
+                \textsc{\textbf{Files Contract}}}
+            };
+
+            % \draw[gris-box , fill=gris-box] (-4.5 , 5.6) rectangle (4.5 , 4.9);
+            \node at (0 , 5.25) {\textsf{ORDO\~{N}EZ JUNIOR}};
+            
+            % \draw[gris-box , fill=gris-box] (-4.5 , 0.3) rectangle (4.5 , -0.4);
+            \node at (0 , -2.05) {\Large Contract Documentation};
+            
+            % \draw[gris-box , fill=gris-box] (-5 , -0.9) rectangle (5 , -1.6);
+            
+            % \draw[gris-box , fill=gris-box] (-4.5 , -2.5) rectangle (4.5 , -5);
+            \node at (0 , -3.75) [align=center, text width=9cm] {%
+                \Large \textbf{\textsf{Estado:}} \\[0.5mm]
+                \Large APPROVED
+            };
+            
+            % \draw[gris-box , fill=gris-box] (-6 , -5.7) rectangle (6 , -7.1);
+            \node at (0 , -5.85) [align=center, text width=16cm] {%
+                \Large \textbf{\textsf{Versión:}} \\[0.5mm]
+                \Large \docVersion
+            };
+
+            % \draw[gris-box , fill=gris-box] (-4.5 , -7.6) rectangle (4.5 , -8.3);
+            \node at (0 , -7.95) [align=center, text width=12cm] {%
+                \large \textit{\textbf{Tingo María \- Perú}} \\[0.5mm]
+                \large \textit{\textbf{20 de diciembre de 2026}}
+            };
+        \end{pgfonlayer}
+
+        \begin{pgfonlayer}{background}
+            % Icono pero en el fondo de todos los elementos, con opacidad
+            \node[opacity=0.1] at (4 , -7) {\includegraphics[width=25cm , height=25cm , keepaspectratio]{../../100-global-resources/icons-sdlc/L_Governance/57_files_contract-positive.png}};
+        \end{pgfonlayer}
+
+    \end{tikzpicture}
+    % ========================= PORTADA =========================
+    
+    \newpage
+    \tableofcontents
+    \newpage
+
+    \newpage
+    \listoftables
+    \newpage
+
+    \pagestyle{fancy}
+    \pagenumbering{arabic} % Activar numeracion de nuevo
+    \setcounter{page}{1} % Activar para que comienze en 1
+    \fancyfoot[R]{ }
+    
+    \fancyfoot[C]{\thepage}
+    \lhead[]{\textsf{\textit{Junior Ordoñez}}}
+    \rhead[]{\textsf{\textit{DOC-STD-001 - \docVersion}}}
+
+    \section{Cuadro de Versiones}
+
+    % Cuadro de Versiones del Documento de Elicitacion
+    \begin{table}[H]
+        \centering
+        \caption{Cuadro de Versiones}
+        \label{tab:tabla1}
+        % El primer parametro indica que la tabla ocupe todo el ancho de pagina
+        % Los p{} indican un porcentaje del ancho para que la columna la ocupe
+        % Aqui uso C{}, el nuevo comando para centrar la columna y ajustar su ancho a un porcentaje
+        \begin{tabularx}{\textwidth}{C{0.1\textwidth} | C{0.1\textwidth} | L{0.3\textwidth} | X} % La X indica que la columna se ajusta al espacio restante
+            % NOTA: Siempre procura que todos los numeros sumen entre 0.90 a 0.95 ya que LaTeX añade espacios internos lo que hace que la tabla se pase del ancho y termine deformándose si sobrepasas el 0.95
+            \hline
+                \rowcolor{tblHeaderMain01}
+                \textbf{Versión} & \textbf{Fecha} & \textbf{Autor(es)} & \textbf{Descripción} \\
+            \hline
+                \cellcolor{tblRowMain01}1.0.0 & 20/12/2026 & Junior Ordoñez & Redacción de la primera versión aprobada de DOC-STD-001. \\
+            \hline
+                \cellcolor{tblRowMain01} & & & \\
+            \hline
+                \cellcolor{tblRowMain01} & & & \\
+            \hline
+                \cellcolor{tblRowMain01} & & & \\
+            \hline
+                \cellcolor{tblRowMain01} & & & \\
+            \hline
+                \cellcolor{tblRowMain01} & & & \\
+            \hline
+                \cellcolor{tblRowMain01} & & & \\
+            \hline
+                \cellcolor{tblRowMain01} & & & \\
+            \hline
+                \cellcolor{tblRowMain01} & & & \\
+            \hline
+                \cellcolor{tblRowMain01} & & & \\
+            \hline
+                \cellcolor{tblRowMain01} & & & \\
+            \hline
+        \end{tabularx}
+    \end{table}
+
+    \newpage
+
+    \section{Convención para Nombrar Documentos}
+
+        \subsection{Formato General}
+
+            El formato general para nombrar documentos sigue la siguiente estructura, en \autoref{tab:formato-general-nombrar-documentos} se muestra que significa cada elemento:
+
+            % Fuente monoespaciada (permite dar estilo o color)
+            \texttt{[FILE-ID] - [FILE-INFO] - TITLE - [DATE].[EXT]}
+
+            \begin{table}[H]
+                \centering
+                \caption{Elementos en Formato General para Nombrar Documentos}
+                \label{tab:formato-general-nombrar-documentos}
+                \begin{tabularx}{\textwidth}{C{0.1\textwidth} | C{0.1\textwidth} | X}
+                    \hline
+                        \rowcolor{tblHeaderMain01}
+                        \textbf{Elemento} & \textbf{Obligatorio} & \textbf{Descripción} \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{FILE-ID} & No & Identificador único o secuencial del documento o archivo, sigue el formato \textit{[PREFIX-XXX]}. \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{FILE-INFO} & No & Metadatos que permiten clasificar el documento o archivo. \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{TITLE} & Si & Nombre descriptivo del contenido. \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{DATE} & No & Fecha de creación o emisión del documento o archivo. \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{EXT} & Si & Extensión del documento o archivo. \\
+                    \hline
+                \end{tabularx}
+            \end{table}
+
+            Algunos ejemplos de como nombrar documentos son:
+
+            \begin{itemize}
+                \item \texttt{DOC-GD-001 - Guía de Instalación.tex}
+                \item \texttt{DOC-GD-002 - Guía de Configuración - 2026-11-13.md}
+                \item \texttt{DOC-REQ-EL-001 - Documento de Elicitación.tex}
+                \item \texttt{DOC-REQ-SRS-020 - MOD-DESSTAT - Especificación de Requisitos.md}
+                \item \texttt{DOC-ADR-001 - Patron Arquitectonico - Arquitectura por Capas.md}
+                \item \texttt{DOC-TEST-REP-001 - API - Reporte de Pruebas.tex}
+            \end{itemize}
+
+            No necesariamente todos los archivos deben tener fecha ni identificador. Son metadatos útiles en determinados documentos, pero innecesarios en archivos cuyo contenido evoluciona continuamente. Por ejemplo, un \textit{README.md}, \textit{CONTRIBUTING.md} o \textit{ARCHITECTURE.md} no necesita una fecha en su nombre.
+
+            Es obligatorio incluir tener fecha e identificador a los documentos de \textit{Meeting Minutes}.
+
+        \newpage
+
+        \subsection{FILE-ID: Identificadores Documentales}
+
+            En la \autoref{tab:table-catalogo-prefijos} se muestra un catálogo de prefijos según la naturaleza del documento, el identificador puede incorporar un número correlativo siguiendo el formato \textit{[PREFIX-XXX]}:
+
+            \begin{table}[H]
+                \centering
+                \caption{Catálogo de Prefijos Documentales - FILE-ID}
+                \label{tab:table-catalogo-prefijos}
+                \begin{tabularx}{\textwidth}{C{0.2\textwidth} | L{0.3\textwidth} | X}
+                    \hline
+                        \rowcolor{tblHeaderMain01}
+                        \textbf{Prefijo} & \textbf{Significado} & \textbf{Aplicación} \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{DOC-GD} & Guide Documentation & Guías de usuario, instalación y configuración. \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{DOC-STD} & Standards or Contracts Documentation & Documentos que agrupan estándares y convenciones técnicas, tales como nomenclatura, formato, estructura de código, documentación y buenas prácticas. \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{DOC-REQ-NFR} & Non Functional Requirements Documentation & Documento de requerimientos no funcionales. \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{DOC-REQ-FR} & Functional Requirements Documentation & Documento de requerimientos funcionales. \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{DOC-REQ-EL} & Requirements Elicitation Documentation & Documento de Elicitación de requerimientos. \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{DOC-REQ-SRS} & Software Requirements Specification Document & Documento de especificación de requerimientos. \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{DOC-UC} & Use Cases Documentation & Documentación de Casos de uso y escenarios. \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{DOC-US} & User Stories Documentation & Documentación de Historias de usuario. \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{DOC-ADR} & Architecture Decision Record & Decisiones arquitectónicas y tecnológicas. \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{DOC-ARC} & Architecture Documentation & Documentación de arquitectura. \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{DOC-DES-UI} & UI Design Documentation & Documentación de diseño interfaces o menús dentro del sistema. \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{DOC-DES-COMP} & Component Design Documentation & Documentación de diseño de componentes. \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{DOC-SEC} & Security Documentation & Seguridad, amenazas y controles. \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{DOC-TEST-PLAN} & Testing Plan Documentation & Planes de pruebas. \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{DOC-TEST-REP} & Testing Report Documentation & Reportes de pruebas. \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{DOC-DEP} & Deployment Documentation & Despliegue e instalación. \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{DOC-OPS} & Operations Documentation & Operación, monitoreo y administración. \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{DOC-MNT} & Maintenance Documentation & Mantenimiento y gestión de incidencias. \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{DOC-REL} & Release Documentation & Notas y documentación de versiones. \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{DOC-MIN} & Meeting Minutes & Actas de reuniones. \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{DOC-REP} & Reports & Informes técnicos y ejecutivos. \\
+                    \hline
+                \end{tabularx}
+            \end{table}
+
+            Algunas reglas para usar correctamente estos prefijos son:
+
+            \begin{itemize}
+                \item El identificador debe ser único dentro de su ámbito documental.
+                \item No reutilizar identificadores eliminados.
+                \item Mantener la numeración correlativa.
+                \item No utilizar identificadores cuando no aporten trazabilidad.
+                \item Si un documento tiene un identificador referenciado por otros documentos, evitar cambiarlo.
+            \end{itemize}
+
+            \textbf{Una distinción importante:} El identificador documental no debe confundirse con el identificador de un requisito, caso de uso o componente. Por ejemplo, \textit{DOC-REQ-ED-01} identifica un documento, mientras que \textit{RF-ANM-001} identifica un requisito (Ver \textit{DOC-STD-002} para más información sobre los identificadores de elementos).
+
+            Si el archivo no es necesariamente un documento se pueden usar estos prefijos:
+
+            \begin{table}[H]
+                \centering
+                \caption{Catálogo de Prefijos para Archivos - FILE-ID}
+                \label{tab:table-catalogo-prefijos-archivos}
+                \begin{tabularx}{\textwidth}{C{0.2\textwidth} | L{0.3\textwidth} | X}
+                    \hline
+                        \rowcolor{tblHeaderMain01}
+                        \textbf{Prefijo} & \textbf{Significado} & \textbf{Aplicación} \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{ASSET-[DIAG]} & Diagram Source & Código fuente de diagramas. Ej.: \textit{ASSET-UC-001 - MOD-DESSTAT}, \textit{ASSET-SD-001 - MOD-DESSTAT}, \textit{ASSET-BPMN-010} \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{ASSET-MIN} & Meeting Minutes Asset & Recursos multimedia de reuniones. \\
+                    \hline
+                \end{tabularx}
+            \end{table}
+
+        \newpage
+
+        \subsection{FILE-INFO: Metadatos del Archivo}
+
+            No es recomendable incorporar todos los metadatos en el nombre. Se deben seleccionar únicamente aquellos que permitan distinguir archivos similares.
+
+            Por ejemplo, si un documento ya está dentro de \textit{requirements/functional/des-stat/}, probablemente no necesitas repetir \textit{MOD-DES-STAT} en su nombre.
+
+            En la \autoref{tab:table-categorias-metadados-archivo} se muestra un conjunto de categorías controladas:
+
+            \begin{table}[H]
+                \centering
+                \caption{Categorías para Metadatos del Archivo - FILE-INFO}
+                \label{tab:table-categorias-metadados-archivo}
+                \begin{tabularx}{\textwidth}{C{0.1\textwidth} | C{0.2\textwidth} | C{0.2\textwidth}| X}
+                    \hline
+                        \rowcolor{tblHeaderMain01}
+                        \textbf{Prefijo} & \textbf{Categoría} & \textbf{Ejemplo} & \textbf{Propósito} \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{MOD} & Módulo & \textbf{MOD-DESSTAT} & Identificar un módulo funcional. \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{CMP} & Componente & \textbf{CMP-AUTH} & Identificar un componente técnico. \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{LYR} & Capa & \textbf{LYR-APPLICATION} & Identificar una capa arquitectónica. \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{TEC} & Tecnología & \textbf{TEC-JAVA} & Identificar una tecnología. \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{ENV} & Ambiente & \textbf{ENV-PROD} & Identificar un entorno. \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{TYPE} & Tipo & \textbf{TYPE-GUIDE} & Clasificar el contenido. \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{STATUS} & Estado & \textbf{STATUS-DRAFT} & Identificar el estado documental. \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{VER} & Versión & \textbf{VER-1.0.0} & Identificar una versión documental. \\
+                    \hline
+                \end{tabularx}
+            \end{table}
+
+            Algunos ejemplos de como usar el elemento \textit{FILE-INFO} son:
+
+            \begin{itemize}
+                \item \texttt{DOC-GD-001 - TYPE-GUIDE - Instalación del Backend.tex}
+                \item \texttt{DOC-ARC-001 - LYR-APPLICATION - Arquitectura de Aplicación.md}
+                \item \texttt{DOC-STD-001 - TEC-JAVA - Contrato de Codificacion.tex}
+                \item \texttt{DOC-DEP-001 - ENV-PROD - Procedimiento de Despliegue.md}
+            \end{itemize}
+
+        \newpage
+
+        \subsection{Convenciones de Escritura}
+
+            \begin{table}[H]
+                \centering
+                \caption{Convenciones de Escritura}
+                \label{tab:table-convenciones-escritura}
+                \begin{tabularx}{\textwidth}{C{0.2\textwidth} | C{0.3\textwidth} | X}
+                    \hline
+                        \rowcolor{tblHeaderMain01}
+                        \textbf{Elemento} & \textbf{Convención} & \textbf{Ejemplo} \\
+                    \hline
+                        Separador principal & \textbf{-} & \texttt{DOC-REQ-NFR-001 - ...} \\
+                    \hline
+                        Separador de palabras & \textbf{Espacio} & \texttt{Guía de Instalación} \\
+                    \hline
+                        Primera palabra & \textbf{Mayúscula inicial} & \texttt{Diseño de Componentes} \\
+                    \hline
+                        Siglas & \textbf{Mayúsculas} & \texttt{API}, \texttt{JWT}, \texttt{SQL} \\
+                    \hline
+                        Identificadores & \textbf{Mayúsculas} & \texttt{MOD-SHOP} \\
+                    \hline
+                        Fechas & Cuando se coloca en el nombre del archivo sigue el formato: \textbf{YYYY-MM-DD}. Cuando se coloca dentro del documento: \textbf{DD/MM/YYYY} & \texttt{2026-11-10} o \texttt{10/11/2026} \\
+                    \hline
+                        Extensiones & \textbf{Minúsculas} & \texttt{.md}, \texttt{.pdf}, \texttt{.png} \\
+                    \hline
+                        Caracteres & \textbf{Preferentemente ASCII} & Evitar caracteres especiales. \\
+                    \hline
+                \end{tabularx}
+            \end{table}
+
+    \newpage
+
+    \section{Estructura de Documentación Durante el SDLC}
+
+        Para organizar la documentación, se utiliza una estructura basada en las etapas del ciclo de vida del software, complementada con carpetas transversales.
+
+        Se recomienda, en la mayoría de los casos, evitar organizar por módulos funcionales, ya que se podrían mezclar los requisitos, diseños, decisiones arquitectónicas, pruebas y manuales de operación.
+
+        \subsection{Estructura de Carpetas}
+
+            \dirtree{%
+            .1 docs/.
+            .2 00-governance/.
+            .3 README.md.
+            .3 templates/.
+            .4 TEMPLATE-DOCUMENT.md.
+            .4 TEMPLATE-ADR.md.
+            .4 TEMPLATE-REQUIREMENTS.md.
+            .4 TEMPLATE-USE-CASE.md.
+            .4 TEMPLATE-USER-STORY.md.
+            .4 TEMPLATE-TEST-CASE.md.
+            .4 TEMPLATE-TEST-REPORT.md.
+            .4 TEMPLATE-MEETING-MINUTES.md.
+            .4 TEMPLATE-TECHNICAL-REPORT.md.
+            .3 DOC-STD-001/.
+            .4 DOC-STD-001 - FILE - Files Contract.tex.
+            .4 \dots.
+            .3 DOC-STD-002/.
+            .4 DOC-STD-002 - ELEMENT - Element Identification Contract.tex.
+            .4 \dots.
+            .3 DOC-STD-003 - Document Control.md.
+            .3 DOC-STD-004/.
+            .4 DOC-STD-004 - Project Charter.tex.
+            .4 \dots.
+            .3 DOC-STD-005/.
+            .4 DOC-STD-005 - Project Plan.tex.
+            .4 \dots.
+            .3 DOC-STD-006 - Stakeholders.md.
+            .3 DOC-STD-007 - Glossary.md.
+            .2 01-discovery/.
+            .3 stakeholder-analysis/.
+            .3 scope/.
+            .2 02-requirements/.
+            .3 functional/.
+            .4 \{module-name\}/.
+            .4 \dots.
+            .3 non-functional/.
+            .3 constraints/.
+            .3 use-cases/.
+            .3 user-stories/.
+            .3 traceability/.
+            .2 03-architecture/.
+            .3 architecture-overview/.
+            .3 architecture-decisions/.
+            .3 deployment-architecture/.
+            .3 infrastructure-architecture/.
+            .3 security-architecture/.
+            .3 integration-architecture/.
+            .2 04-design/.
+            .3 domain-model/.
+            .3 ui-ux-design/.
+            .3 component-design/.
+            .3 diagrams/.
+            .2 05-implementation/.
+            .3 backend/.
+            .3 frontend/.
+            .3 integrations/.
+            .3 coding-standards/.
+            .3 technical-guides/.
+            .2 06-testing/.
+            .3 test-strategy/.
+            .3 test-plans/.
+            .3 test-cases/.
+            .3 test-data/.
+            .3 test-reports/.
+            .3 performance/.
+            .3 security/.
+            .2 07-deployment/.
+            .3 environments/.
+            .3 installation/.
+            .3 configuration/.
+            .3 ci-cd/.
+            .3 migration/.
+            .3 release-procedures/.
+            .2 08-operations/.
+            .3 administration/.
+            .3 monitoring/.
+            .3 backup-recovery/.
+            .3 troubleshooting/.
+            .3 runbooks/.
+            .2 09-maintenance/.
+            .3 incidents/.
+            .3 problems/.
+            .3 change-requests/.
+            .3 technical-debt/.
+            .3 improvements/.
+            .2 10-releases/.
+            .3 v1.0.0/.
+            .3 v1.1.0/.
+            .3 release-history.md.
+            .2 11-meetings-reports/.
+            .3 meeting-minutes/.
+            .3 technical-reports/.
+            .3 progress-reports/.
+            .2 99-archive/.
+            .3 deprecated/.
+            .3 superseded/.
+            .3 obsolete/.
+            }
+        
+        \newpage
+
+        \subsection{Descripción de Cada Carpeta}
+
+            \begin{table}[H]
+                \centering
+                \caption{Descripción de Cada Carpeta}
+                \label{tab:table-descripcion-cada-carpeta}
+                \begin{tabularx}{\textwidth}{C{0.2\textwidth} | L{0.3\textwidth} | X}
+                    \hline
+                        \rowcolor{tblHeaderMain01}
+                        \textbf{Carpeta} & \textbf{Propósito} & \textbf{Documentos Principales} \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{00-governance} & Establecer las reglas y administrar el proyecto. & Contratos, plantillas para estructuras de documentos, planes, glosario y control documental. \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{01-discovery} & Comprender el problema y justificar el proyecto. & Viabilidad, contexto, alcance e interesados. \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{02-requirements} & Especificar qué debe hacer el sistema y sus restricciones. & RF, RNF, casos de uso e historias de usuario. \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{03-architecture} & Definir la estructura y las decisiones arquitectónicas. & C4, ADR, arquitectura de despliegue e integración. \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{04-design} & Detallar cómo se construirán los componentes. & UML, modelos de dominio y UI/UX. \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{05-implementation} & Documentar criterios y aspectos técnicos del desarrollo. & Estándares, guías técnicas y configuración de componentes. \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{06-testing} & Verificar y validar el producto. & Estrategia, planes, casos y resultados de pruebas. \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{07-deployment} & Preparar y ejecutar la entrega del software. & Instalación, CI/CD, ambientes y migraciones. \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{08-operations} & Mantener el sistema funcionando. & Monitoreo, respaldos, administración y runbooks. \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{09-maintenance} & Gestionar cambios y evolución del software. & Incidencias, problemas, deuda técnica y mejoras. \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{10-releases} & Registrar las entregas del producto. & Changelogs, notas de versión y entregables. \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{11-meetings-reports} & Conservar el historial de gestión y comunicación. & Actas e informes. \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{99-archive} & Preservar documentación que ya no está vigente. & Documentos obsoletos y reemplazados. \\
+                    \hline
+                \end{tabularx}
+            \end{table}
+
+        \newpage
+        
+        \subsection{Organización Interna por Módulo}
+
+            En las etapas donde existe documentación específica de cada módulo, se recomienda utilizar una estructura homogénea.
+
+            Por ejemplo:
+
+            \dirtree{%
+                .1 02-requirements/.
+                .2 functional/.
+                .3 des-stat/.
+                .4 DOC-REQ-FR-001/.
+                .5 DOC-REQ-FR-001 - Requisitos Funcionales.tex.
+                .5 \dots.
+                .4 DOC-UC-001/.
+                .5 DOC-UC-001 - Calculo de Media.tex.
+                .5 \dots.
+                .3 inf-stat/.
+                .4 DOC-REQ-FR-002/.
+                .5 DOC-REQ-FR-002 - Requisitos Funcionales.tex.
+                .5 \dots.
+                .4 DOC-UC-010/.
+                .5 DOC-UC-010 - Calculo de ANOVA.tex.
+                .5 \dots.
+            }
+
+            De esta manera, cada módulo puede mantener su propia documentación sin perder la organización general del proyecto.
+
+            Considerar que no es necesario replicar todos los módulos en todas las etapas. Solo se crea una carpeta cuando exista documentación que realmente lo justifique.
+
+    \newpage
+
+    \section{Contrato de Estructura Documental}
+
+        Además de los nombres, se establecen las siguientes reglas para el contenido y mantenimiento de los documentos.
+
+        \subsection{Estructura Estándar de un Documento}
+
+            Los documentos técnicos importantes deberán seguir esta estructura:
+
+            \begin{verbatim}
+# Título del documento
+
+**Estado**: *APPROVED*
+
+## Cuadro de versiones
+
+| Versión | Fecha | Autor(es) | Descripción |
+|---|---|---|---|
+| 1.0.0 | DD/MM/YYYY | Autor | Versión inicial |
+
+## 1. Introducción
+
+### 1.1. Propósito
+### 1.2. Alcance
+### 1.3. Audiencia
+
+## 2. Contenido principal
+
+...
+
+## 3. Referencias
+
+...
+
+## 4. Anexos
+            \end{verbatim}
+
+            No todos los documentos necesitan todas las secciones. Por ejemplo, un \textit{ADR} tendrá una estructura distinta, mientras que un caso de uso tendrá actores, precondiciones, flujo principal y excepciones.
+
+        \newpage
+
+        \subsection{Control de Versiones Documentales}
+
+            Diferencia tres conceptos:
+
+            \begin{itemize}
+                \item \textbf{Versión Documental:} Se usa para rastrear los cambios en el contenido del documento. Ej.: \textit{1.0.0}, \textit{1.0.1}, \textit{2.3.1}.
+                \item \textbf{Versión del Software:} Se usa para rastrear las entregas del producto. Ej.: \textit{v1.0.0}.
+                \item \textbf{Fecha de Modificación:} Es un registro temporal del cambio. Ej.: \textit{2026-11-13}.
+            \end{itemize}
+
+            Para documentos se debe aplicar la siguiente convención de versionado, basada en \textit{SemVer}:
+
+            \begin{itemize}
+                \item \textbf{1.0.0:} Primera versión aprobada.
+                \item \textbf{1.0.1:} Modificación menor.
+                \item \textbf{1.1.0:} Ampliación del contenido actual.
+                \item \textbf{2.0.0:} Cambio importante de estructura, alcance o contenido.
+            \end{itemize}
+
+            Los borradores pueden identificarse mediante el estado \textit{DRAFT}, sin necesidad de asignarles una versión formal.
+
+        \newpage
+
+        \subsection{Estados Documentales}
+
+            Se debe utilizar el catálogo controlado en \autoref{tab:table-estados-documentales}:
+
+            \begin{table}[H]
+                \centering
+                \caption{Estados Documentales}
+                \label{tab:table-estados-documentales}
+                \begin{tabularx}{\textwidth}{C{0.3\textwidth} | X}
+                    \hline
+                        \rowcolor{tblHeaderMain01}
+                        \textbf{Estado} & \textbf{Significado} \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{DRAFT} & En elaboración. \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{IN-REVIEW} & En revisión. \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{APPROVED} & Aprobado. \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{DEPRECATED} & En desuso, pero conservado. \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{SUPERSEDED} & Reemplazado por otro documento. \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{OBSOLETE} & Obsoleto y sin aplicación vigente. \\
+                    \hline
+                \end{tabularx}
+            \end{table}
+
+            Estos estados deben registrarse en la portada o justo después del título dentro del documento. El documento debe tener un Cuadro de Versiones vacío, únicamente si el estado es \textit{DRAFT} o \textit{IN-REVIEW}, debido a que todavía no son aprobados.
+        
+    \newpage
+
+    \section{Archivos Especiales y Documentación Generada}
+
+        Hay algunos tipos de archivos que siguen reglas independientes.
+
+        \begin{table}[H]
+            \centering
+            \caption{Archivos Especiales y Documentación Generada}
+            \label{tab:table-archivos-especiales-documentacion-generada}
+            \begin{tabularx}{\textwidth}{C{0.3\textwidth} | L{0.3\textwidth} | X}
+                \hline
+                    \rowcolor{tblHeaderMain01}
+                    \textbf{Archivo / Carpeta} & \textbf{Ubicación} & \textbf{Consideración} \\
+                \hline
+                    \cellcolor{tblRowMain01}\textbf{README.md} & Raíz y carpetas relevantes & Explicar el propósito y contenido de la carpeta. \\
+                \hline
+                    \cellcolor{tblRowMain01}\textbf{CHANGELOG.md} & Raíz o releases & Historial de cambios del producto. \\
+                \hline
+                    \cellcolor{tblRowMain01}\textbf{CONTRIBUTING.md} & Raíz & Reglas de contribución. \\
+                \hline
+                    \cellcolor{tblRowMain01}\textbf{LICENSE} & Raíz & Licenciamiento. \\
+                \hline
+                    \cellcolor{tblRowMain01}\textbf{CODE\_OF\_CONDUCT.md} & Raíz & Normas de colaboración. \\
+                \hline
+                    \cellcolor{tblRowMain01}\textbf{SECURITY.md} & Raíz & Política de seguridad. \\
+                \hline
+                    \cellcolor{tblRowMain01}\textbf{ADR/} & Arquitectura & Registro de decisiones arquitectónicas. \\
+                \hline
+                    \cellcolor{tblRowMain01}\textbf{templates/} & Gobernanza & Plantillas documentales. \\
+                \hline
+            \end{tabularx}
+        \end{table}
+
+        Si es necesario, también se puede separar los documentos escritos manualmente de los artefactos generados automáticamente.
+
+        Por ejemplo:
+
+        \dirtree{%
+            .1 docs/.
+            .2 03-architecture/.
+            .3 diagrams/.
+            .4 source/.
+            .5 system-context.puml.
+            .5 container-diagram.puml.
+            .4 generated/.
+            .5 system-context.png.
+            .5 container-diagram.png.
+        }
+
+        De esta forma se pueden conservar los archivos fuente de diagramas (como PlantUML) y regenerar sus imágenes cuando sea necesario.
+
+        No se recomienda almacenar resultados temporales de compilación, logs, archivos intermedios o resultados de pruebas en la documentación versionada, salvo que exista una razón concreta.
+
+\end{document}
