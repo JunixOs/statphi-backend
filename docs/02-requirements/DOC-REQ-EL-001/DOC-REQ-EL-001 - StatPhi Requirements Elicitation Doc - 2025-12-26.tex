@@ -1,0 +1,1339 @@
+\documentclass[10pt,a4paper]{article}
+
+% ================================ Paquetes escenciales y basicos ================================
+\usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{amssymb}
+\usepackage{graphicx}
+\usepackage[left=1.275cm , right=1.275cm , top=2.50cm , bottom=2.00cm]{geometry}
+% ================================ Paquetes escenciales y basicos ================================
+
+\usepackage{float}
+
+\usepackage{fontspec} % Para usar fuentes del sistema
+\setmainfont{Times New Roman} % Configura Times New Roman como fuente principal
+\setsansfont{Times New Roman} % Configura Times New Roman como fuente serif \textsf{}
+
+\usepackage{fancyhdr} % Para texto en encabezados de pagina
+\renewcommand{\headrulewidth}{0pt} % Modificamos el head
+\renewcommand{\footrulewidth}{0pt} % Modificamos el foot
+\renewcommand{\headrulewidth}{0.6mm}
+
+\usepackage{tocloft} % Para modificar la tabla de contenido
+\usepackage{etoolbox}
+\usepackage[hidelinks]{hyperref} % Para enlaces y referencias, y para evitar que se muestre un cuadro rojo en los enlaces
+\usepackage{cleveref} % Para referencias
+
+% ================================ Modificar TOC ================================
+% Cambia el título
+\addto\captionsspanish{\renewcommand{\contentsname}{\small{Contenido}}}
+
+% Cambiar el color de las entradas de sección y subsección
+\renewcommand{\cftsecfont}{\color{azul}\small}       % sección
+\renewcommand{\cftsubsecfont}{\color{azul}\small}    % subsección
+\renewcommand{\cftsubsubsecfont}{\color{azul}\small}    % página subsubsección
+% Cambiar el color de los números de página
+\renewcommand{\cftsecpagefont}{\color{azul}\small}       % página sección
+\renewcommand{\cftsubsecpagefont}{\color{azul}\small}    % página subsección
+\renewcommand{\cftsubsubsecpagefont}{\color{azul}\small}    % página subsubsección
+
+% Ajusta el espaciado entre entradas
+\setlength{\cftbeforesecskip}{1pt}
+\setlength{\cftbeforesubsecskip}{1pt}
+\setlength{\cftbeforesubsubsecskip}{1pt}
+
+% Sangrías personalizadas
+\setlength{\cftsecindent}{0pt}        % Secciones sin sangría
+\setlength{\cftsubsecindent}{20pt}    % Subseciones con 20pt de sangría
+\setlength{\cftsubsubsecindent}{40pt} % Subsubsecciones con 40pt de sangría
+
+% Ajusta los puntos de relleno
+\renewcommand{\cftsecleader}{\cftdotfill{\cftdotsep}}
+\renewcommand{\cftsubsecleader}{\cftdotfill{\cftdotsep}}
+% Ajusta la separación de los puntos en la tabla de contenidos
+\renewcommand{\cftdotsep}{1}
+
+% Ajusta la sangría
+\setlength{\cftsecindent}{0pt}
+\setlength{\cftsubsecindent}{20pt}
+% ================================ Modificar TOC ================================
+
+\usepackage{multirow} % Para poder unir celdas en una tabla
+
+\renewcommand{\arraystretch}{1.4} % Ajustar el padding vertical en las celdas de las tablas
+
+\usepackage{caption} % Para configurar titulo y descripcion de tablas y figuras
+\captionsetup[table]{
+    labelfont=bf,        % "Tabla X" en negrita
+    textfont=normalfont, % Texto normal
+    justification=raggedright, % Alineado a la izquierda
+    singlelinecheck=false,      % Para que también las captions cortas se alineen a la izquierda
+    position=top,        % Coloca la caption arriba de la tabla
+    labelsep=newline % Añadir nueva lines entre Tavla X y caption
+}
+\addto\captionsspanish{\renewcommand{\tablename}{\textbf{Tabla}}} % cambia Cuadro -> Tabla cuanto uso "label" en una tabla
+
+\usepackage{tabularx} % Permite tablas mas estrticas y personalizables
+\usepackage{array} % Para alineacion de texto en celdas de una tabla
+% ================================ Columnas Personalizadas ================================
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}m{#1}} % Alineacion Izquierda (al usar m{} en lugar de p{} le digo que centre tambien verticalmente)
+\newcolumntype{C}[1]{>{\centering\arraybackslash}m{#1}} % Alineacion Centro
+\newcolumntype{R}[1]{>{\raggedleft\arraybackslash}m{#1}} % Alineacion Derecha
+
+\newcolumntype{Y}{>{\centering\arraybackslash}X} % Alineacion Centrada Flexible
+\newcolumntype{V}[1]{>{\centering\arraybackslash}m{#1}} % Alineacion vertical
+% ================================ Columnas Personalizadas ================================
+
+\usepackage{setspace} % Para controlar el interlineado del texto
+
+\usepackage{xcolor}
+\definecolor{azul}{rgb}{0.17 , 0.49 , 0.69}
+\definecolor{tblHeader}{gray}{0.9} % Gris neutro para documentacion, encabezado
+\definecolor{tblRow}{gray}{0.97} % Gris neutro para documentacion, filas
+
+\usepackage{titlesec} % Para modificar los titulos
+\titleformat*{\subsection}{\bfseries} % Texto de seccion unicamente en negrita
+\titleformat*{\subsubsection}{\bfseries\itshape} % Texto de subseccion en negrita e italic
+
+\setlength{\tabcolsep}{6pt} % (opcional) reduce padding horizontal
+
+\usepackage{longtable} % Para tablas que se extienden por mas de una pagina
+
+% Colores para prioridades de requisitos
+\definecolor{prioridadAlta}{RGB}{192,0,0}     % rojo fuerte
+\definecolor{prioridadMedia}{RGB}{230,120,0}  % naranja
+\definecolor{prioridadBaja}{RGB}{0,128,0}     % verde
+
+% Comandos personalizados para prioridades de requisitos
+\newcommand{\alta}[1]{\textcolor{prioridadAlta}{\textbf{#1}}}
+\newcommand{\media}[1]{\textcolor{prioridadMedia}{\textbf{#1}}}
+\newcommand{\baja}[1]{\textcolor{prioridadBaja}{#1}}
+
+\newcommand{\docVersion}{1.0.0}
+
+\begin{document}
+
+    \onehalfspacing % Interlineado 1.5 a todo el texto del documento
+    \pagenumbering{gobble} % Desactivar numeracion de portada e indice
+
+    \fancyhead{}
+    \fancyfoot{}
+
+    % Titulo en la parte superior del documento
+    \begin{center}
+        \textbf{\Large Documento de Elicitación} \\[0.1cm]    
+    \end{center}
+    
+    \vspace*{-0.4cm}
+    \noindent
+    \rule{\linewidth}{0.1mm}
+    
+    % Portada del Documento
+    \begin{table}[H]
+        \raggedright
+        \resizebox{\linewidth}{!}{
+            \begin{tabular}{ll}
+                \begin{minipage}{0.6\linewidth}
+                    \begin{flushleft} % Alineacion del texto a la izquierda
+                        {\small \textbf{Autor: } Ordoñez Silva, Junior \\[0.1cm]
+                        \textbf{Nombre del Proyecto: } StatPhi \\[0.1cm]
+                        \textbf{Version: } \docVersion \\[0.1cm]}
+                    \end{flushleft}
+                \end{minipage} & \begin{minipage}{0.4\linewidth}
+                    \begin{flushright} % Alineacion del logo a la derecha
+                        \includegraphics[width=0.2\linewidth , height=0.2\textwidth , keepaspectratio]{../../100-global-resources/statphi-logo.png}
+                    \end{flushright}
+                \end{minipage} \\
+            \end{tabular}
+        }
+    \end{table}
+
+    \vspace*{-0.3cm}
+    \noindent
+    \rule{\linewidth}{0.1mm}
+
+    \vspace*{-0.3cm}
+    \tableofcontents
+    
+    \vfill
+    \begin{center}
+        \textsf{\textbf{\footnotesize Tingo Maria - Perú \\
+        enero - 2026}}
+    \end{center}
+    
+    \newpage
+    \listoftables
+    \newpage
+
+    \pagestyle{fancy}
+    \pagenumbering{arabic} % Activar numeracion de nuevo
+    \setcounter{page}{1} % Activar para que comienze en 1
+    \fancyfoot[R]{ }
+    
+    \fancyfoot[C]{\thepage}
+    \lhead[]{\textsf{\textit{Junior Ordoñez}}}
+    \rhead[]{\textsf{\textit{Documento de Elicitación v\docVersion}}}
+
+    \section{Cuadro de Versiones}
+
+    % Cuadro de Versiones del Documento de Elicitacion
+    \begin{table}[H]
+        \centering
+        \caption{Cuadro de Versiones}
+        \label{tab:tabla1}
+        % El primer parametro indica que la tabla ocupe todo el ancho de pagina
+        % Los p{} indican un porcentaje del ancho para que la columna la ocupe
+        % Aqui uso C{}, el nuevo comando para centrar la columna y ajustar su ancho a un porcentaje
+        \begin{tabularx}{\textwidth}{C{0.1\textwidth} | C{0.1\textwidth} | L{0.3\textwidth} | X} % La X indica que la columna se ajusta al espacio restante
+            % NOTA: Siempre procura que todos los numeros sumen entre 0.90 a 0.95 ya que LaTeX añade espacios internos lo que hace que la tabla se pase del ancho y termine deformándose si sobrepasas el 0.95
+            \hline
+                \textbf{Versión} & \textbf{Fecha} & \textbf{Autor(es)} & \textbf{Descripción} \\
+            \hline
+                1.0.0 & 02/01/2026 & Junior Ordoñez & Primera versión del documento de elicitación \\
+            \hline
+                 & & & \\
+            \hline
+                 & & & \\
+            \hline
+                 & & & \\
+            \hline
+                 & & & \\
+            \hline
+                 & & & \\
+            \hline
+                 & & & \\
+            \hline
+                 & & & \\
+            \hline
+                 & & & \\
+            \hline
+                 & & & \\
+            \hline
+                 & & & \\
+            \hline
+        \end{tabularx}
+    \end{table}
+
+    \newpage
+
+    \section{Descripción}
+
+        El proyecto \textit{StatPhi} tiene como objetivo principal desarrollar una solución digital que facilite el cálculo de medidas estadísticas a alumnos, docentes e investigadores. Este sistema está alineado con los Objetivos de Desarrollo Sostenible (ODS), particularmente el ODS 4 (Educación de Calidad).
+
+        Para la recopilación de los requisitos del sistema, se utilizaron algunas técnicas de elicitación, tales como una entrevista semiestructurada a un docente del área de estadística de la Universidad Nacional Agraria de la Selva (UNAS) y una sesión de lluvia de ideas con el equipo de desarrollo. También se llevaron a cabo investigaciones comparativas de otras plataformas existentes que abordan el cálculo estadístico (\textit{Benchmarking}), con el fin de identificar buenas prácticas, funcionalidades deseadas y oportunidades de mejora.
+
+        El desarrollo del sistema se estructurará bajo el marco de trabajo ágil Scrum, organizándose en múltiples \textit{Sprints}, cada uno con entregables concretos y medibles. En esta primera etapa, se documentaron los requisitos iniciales que permitirán la construcción del \textit{Product Backlog}, facilitando al \textit{Product Owner} la priorización de funcionalidades y proporcionando al equipo de desarrollo una visión clara para los primeros \textit{Sprints}.
+
+        Entre las funcionalidades clave del sistema se incluyen:
+            
+            \begin{itemize}
+                \item Cálculo de poblaciones y conjuntos.
+                \item Cálculo de estadísticas usando variables cualitativas y cuantitativas, con la posibilidad de agrupar los datos cuantitativos.
+                \item Generación de documentos con los resultados obtenidos.
+                \item Generación de gráficos en baja o alta calidad (hasta 2000 DPI).
+                \item Importación de datos de un archivo externo.
+            \end{itemize}
+
+        Este proyecto busca ser una herramienta que ayude a los alumnos, docentes e investigadores a reducir los tiempos de cálculo, mientras se mantiene la coherencia con los resultados.
+
+    \newpage
+
+    \section{Alcance del Sistema}
+            
+            La elicitación de requisitos para el sistema \textit{StatPhi} se centrará inicialmente en identificar las funcionalidades principales que permitan a los usuarios calcular medidas estadísticas de forma intuitiva y sencilla. En esta fase inicial, se recopilarán los requisitos esenciales para la creación del \textit{Product Backlog}, incluyendo funcionalidades como:
+
+            \begin{itemize}
+                \item Ingreso de datos.
+                \item Alta disponibilidad del sistema.
+                \item Gráficos basados en los resultados obtenidos.
+                \item Documentos basados en los resultados obtenidos.
+                \item Portabilidad y acceso desde múltiples platafomas.
+            \end{itemize}
+
+            Dado que se trabaja bajo el enfoque ágil de \textit{Scrum}, se reconoce que la elicitación de requisitos es un proceso iterativo y continuo, por lo que nuevos requerimientos podrán surgir y serán refinados a lo largo del desarrollo del producto. Estos se evaluarán y priorizarán en eventos clave de \textit{Scrum}, como el \textit{Sprint Planning} y el \textit{Refinamiento del Backlog}, permitiendo que el sistema evolucione de acuerdo con las necesidades reales de los usuarios y otros \textit{Stakeholders}. 
+
+    \newpage
+
+    \section{Stakeholders y Roles en Scrum}
+
+        % Tabla de Roles
+        \begin{table}[H]
+            \centering
+            \caption{Descripción de Stakeholders y Roles de Scrum}
+            \label{tab:table2}
+
+            \begin{tabularx}{\textwidth}{C{0.3\textwidth} | L{0.3\textwidth} | X}
+                \hline
+                \textbf{Nombre} & \textbf{Rol Scrum} & \textbf{Responsabilidad} \\
+                \hline
+                \multirow{4}{*}{Equipo} & Scrum Master & \multirow{4}{*}{\parbox{\linewidth}{%
+                    Responsables de definir y priorizar los requisitos del sistema, facilitar la organización del trabajo, desarrollar y probar el producto, así como representar la visión del proyecto y validar que el resultado cumpla con los objetivos planteados. 
+                }} \\[2pt]
+                \cline{2-2}
+                & Development Team & \\
+                \cline{2-2}
+                & Stakeholder Principal & \\
+                \cline{2-2}
+                & Developers & \\[2pt]
+                \hline
+                
+                Estudiantes & \multirow{4}{*}{Usuarios Finales y Stakeholders} & \multirow{4}{*}{\parbox{\linewidth}{%
+                    Aportar necesidades, validar funcionalidades y proporcionar retroalimentación para asegurar que el sistema cumpla el objetivo definido.
+                }} \\
+                \cline{1-1}
+                Profesores & & \\
+                \cline{1-1}
+                Investigadores & & \\
+                \cline{1-1}
+                Institutos & & \\
+                \hline
+            \end{tabularx}
+        \end{table}
+
+        % Tabla de Stakeholders y Roles
+        \begin{table}[H]
+            \centering
+            \caption{Stakeholders y Roles Identificados}
+            \label{tab:table3}
+            % @{} --> Elimina espacio extra lateral
+            \begin{tabularx}{\textwidth}{@{}C{0.02\textwidth} | C{0.17\textwidth} | C{0.2\textwidth} | C{0.08\textwidth} | C{0.14\textwidth} | C{0.13\textwidth} | C{0.12\textwidth}@{}}
+                \hline
+                    \multicolumn{7}{c}{\textbf{Información de los Interesados}} \\
+                \hline
+                    \multirow{2}{*}{\textbf{N°}} & \multirow{2}{*}{\textbf{Apellidos y Nombres}} & \multirow{2}{*}{\textbf{Posición Organizacional}} & \multirow{2}{*}{\textbf{Localidad}} & \multirow{2}{*}{\textbf{Rol en el Proyecto}} & \multicolumn{2}{c}{\textbf{Información de Contacto}} \\
+                \cline{6-7}
+                     & & & & & \textbf{Email} & \textbf{Teléfono} \\
+                \hline
+                    1 & Bremudez Pino, Wilmer Julio & Docente FIIS & Tingo María & Stakeholder Principal & wilmer.bermudez@unas.edu.pe & 952 846 248 \\
+                \hline
+                    2 & Ordoñez Silva, Yonel Junior & Estudiante & Tingo María & Developer, Scrum Master & yonel.ordonez@unas.edu.pe & 956 125 216 \\
+                \hline
+                    3 & Tarazona Benancio, Paul Marco & Estudiante & Tingo María & Usuario Final, Stakeholder & paul.tarazona@unas.edu.pe & 978 750 660 \\
+                \hline
+            \end{tabularx}
+        \end{table}
+
+    \newpage
+
+    \section{Product Backlog}
+
+        En el contexto del desarrollo ágil con \textit{Scrum}, la elicitación de requisitos no se realiza como una actividad única, sino como un proceso continuo que acompaña al proyecto durante todo su ciclo de vida. En este proyecto, orientado al desarrollo de un sistema de cálculo estadístico, se han utilizado técnicas específicas para recopilar, organizar y refinar los requisitos que darán forma al \textit{Product Backlog} inicial.
+
+        % Tabla de Product Backlog con Tareas que se desarrollaran por Sprint
+        \begin{table}[H]
+            \centering
+            \caption{Product Backlog}
+            \label{tab:table4}
+            \begin{tabularx}{\textwidth}{C{0.2\textwidth} | L{0.3\textwidth} | X | C{0.1\textwidth} | C{0.1\textwidth}} % Usar siempre \textwidth en lugar de \linewidth para el ancho de las columnas en "tabularx"
+                \hline
+                    \textbf{ID} & \textbf{Actividades para la Obtención de Requisitos} & \textbf{Participantes Clave} & \textbf{Esfuerzo (1-10)} & \textbf{Prioridad} \\
+                \hline
+                    E01 & Lluvia de ideas (Brainstorming) & Equipo de desarrollo & 6 & 8 \\
+                \hline
+                    E02 & Benchmarking & Equipo de desarrollo & 7 & 6 \\
+                \hline
+                    E03 & Entrevista a docente de estadística & Equipo de desarrollo y docente & 9 & 10 \\
+                \hline
+            \end{tabularx}
+        \end{table}
+
+    \newpage
+
+    \section{Ciclo de Trabajo y Cronograma}
+
+        El siguiente ciclo de trabajo describe las actividades planificadas para la fase de elicitación de requerimientos del proyecto \textbf{StatPhi}, considerando técnicas de levantamiento de información, los participantes involucrados y los entregables asociados a cada sprint.
+
+        % Tabla del Ciclo de Trabajo por Sprints
+        \begin{table}[H]
+            \centering
+            \caption{Ciclo de Trabajo y Cronograma}
+            \label{tab:table5}
+            \begin{tabularx}{\textwidth}{C{0.1\textwidth} | L{0.3\textwidth} | X | L{0.3\textwidth}}
+                \hline
+                \textbf{Sprint} & \textbf{Actividades de elicitación} & \textbf{Técnicas Aplicadas} & \textbf{Entregables} \\
+                \hline
+                Sprint 1 & Reunión inicial para definir el propósito del sistema y lluvia de ideas sobre funcionalidades clave. & Brainstorming & Lista preliminar de historias de usuario, criterios de evaluación, primeras ideas del Backlog. \\
+                \hline
+                Sprint 2 & Se realizó un benchmarking de plataformas similares de calculo estadistico, con el fin de identificar buenas prácticas, funcionalidades destacadas y elementos diferenciadores. & Benchmarking & Guiar el diseño funcional y visual del sistema de calculo estadistico, tomando como base estándares exitosos y buenas prácticas identificadas en otras plataformas. \\
+                \hline
+                Sprint 3 & Se realizo una entrevista a un docente del curso de Estadistica General de la UNAS con el objetivo de identificar sus percepciones, necesidades y expectativas frente al sistema de calculo estadistico. Estos insumos permitirán consolidar una base sólida de requisitos funcionales y no funcionales para el desarrollo del sistema. & Entrevista & Se presentará un informe consolidado que incluirá los hallazgos obtenidos a partir de la entrevista, detallando las necesidades, percepciones y expectativas del docente encuestado, e incluyendo una síntesis de requisitos priorizados que servirán como base para el diseño funcional del sistema. \\
+                \hline
+            \end{tabularx}
+        \end{table}
+
+    \newpage
+
+    \section{Desarrollo de Sprints}
+
+        \subsection{Sprint 01: Lluvia de Ideas}
+
+            \subsubsection{Sprint Planning}
+
+                % Tabla de informacion sobre el Sprint 01
+                \begin{table}[H]
+                    \centering
+                    \caption{Sprint Planning. Sprint 01}
+                    \label{tab:table6}
+                    \begin{tabularx}{\textwidth}{L{0.45\textwidth} | L{0.45\textwidth}}
+                        \hline
+                        \textbf{Elemento} & \textbf{Descripción} \\
+                        \hline
+                        Objetivo & Realizar una lluvia de ideas para identificar posibles requisitos, funcionalidades clave e ideas iniciales que puedan aportar valor al desarrollo del sistema. \\
+                        \hline
+                        Duración & 2 horas \\
+                        \hline
+                        Actividades & \begin{itemize}
+                            \item Introducción y objetivo del Sprint: 10 min
+                            \item Lluvia de ideas: 30 min
+                            \item Discusión y análisis de ideas: 30 min
+                            \item Priorización de requisitos: 20 min
+                            \item Selección de tareas para el Sprint Backlog: 10 min
+                        \end{itemize} \\
+                        \hline
+                        Participantes & Equipo de desarrollo \\
+                        \hline
+                        Herramientas & Word, NotePad, Google \\
+                        \hline
+                    \end{tabularx}
+                \end{table}
+
+            \subsubsection{Sprint Backlog}
+
+                % Tabla de Sprint Backlog
+                \begin{table}[H]
+                    \centering
+                    \caption{Spring Backlog. Sprint 01}
+                    \label{tab:table7}
+                    \begin{tabularx}{\textwidth}{C{0.05\textwidth} | L{0.2\textwidth} | X | C{0.15\textwidth}}
+                        \hline
+                        \textbf{ID} & \textbf{Tarea} & \textbf{Descripción} & \textbf{Esfuerzo (Puntos 1-10)} \\
+                        \hline
+                        SB01 & Preparar sesión de lluvia de ideas & Definir fecha, agenda y herramientas & 3 \\
+                        \hline
+                        SB02 & Ejecutar sesión de lluvia de ideas & Generar ideas con enfoque en necesidades del usuario final & 4 \\
+                        \hline
+                        SB03 & Documentar requisitos obtenidos & Registrar todas las ideas en formato organizado & 5 \\
+                        \hline
+                        SB04 & Validar requisitos con stakeholders & Asegurar alineación con necesidades reales & 7 \\
+                        \hline
+                    \end{tabularx}
+                \end{table}
+
+            \newpage
+
+            \subsubsection{Requisitos Identificados}
+
+                En la \autoref{tab:table8} se muestra la lista de requerimientos obtenidos al culminar el Sprint 01.
+
+                % Tabla con Requisitos Obtenidos para Sprint 01
+                \begin{longtable}{C{0.04\textwidth} | L{0.45\linewidth} | C{0.2\linewidth} | C{0.1\linewidth} | C{0.1\linewidth}} % Usa longtable para que tu tabla se extienda por varias paginas sin romperla manualmente
+                    \caption{Lista de Requerimientos. Sprint 01} \label{tab:table8} \\ % Etiquetas de la tabla
+
+                    % Encabezado de la primera página
+                    \hline
+                        \textbf{ID} & \textbf{Requisito} & \textbf{Fuente} & \textbf{Prioridad} & \textbf{Fecha} \\
+                    \hline
+                    \endfirsthead
+
+                    % Encabezado que se repite en las siguientes páginas
+                    \hline
+                        \textbf{ID} & \textbf{Requisito} & \textbf{Fuente} & \textbf{Prioridad} & \textbf{Fecha} \\
+                    \hline
+                    \endhead
+                    
+                        R01 & El sistema debe ser portable (versión de escritorio y web). & Integrantes del Equipo & \alta{ALTO} & 10-01-26 \\
+                    \hline
+                        R02 & Cálculo de Medidas de tendencia central: media, mediana, moda. & Integrantes del Equipo & \alta{ALTO} & 10-01-26 \\
+                    \hline
+                        R03 & Cálculo de Medidas de dispersión: varianza, desviación estándar. & Integrantes del Equipo & \alta{ALTO} & 10-01-26 \\
+                    \hline
+                        R04 & Cálculo de Medidas de posición: cuartiles, percentiles. & Integrantes del Equipo & \alta{ALTO} & 10-01-26 \\
+                    \hline
+                        R05 & Cálculo de Medidas de forma: asimetría, curtosis. & Integrantes del Equipo & \baja{BAJO} & 10-01-26 \\
+                    \hline
+                        R06 & Cálculo de tablas cruzadas (contingencia). & Integrantes del Equipo & \baja{BAJO} & 10-01-26 \\
+                    \hline
+                        R07 & Visualización de distribuciones. & Integrantes del Equipo & \alta{ALTO} & 10-01-26 \\
+                    \hline
+                        R08 & Cálculo de frecuencias absolutas y relativas. & Integrantes del Equipo & \alta{ALTO} & 10-01-26 \\
+                    \hline
+                        R09 & Para el cálculo de frecuencias se deben aceptar variables cuantitativas y cualitativas. & Integrantes del Equipo & \alta{ALTO} & 10-01-26 \\
+                    \hline
+                        R10 & Se debe poder ajustar el nivel de precisión de decimales para las frecuencias obtenidas. & Integrantes del Equipo & \media{MEDIO} & 10-01-26 \\
+                    \hline
+                        R11 & Se debe proporcionar al usuario una forma manual de ingresar los datos a analizar. & Integrantes del Equipo & \alta{ALTO} & 10-01-26 \\
+                    \hline
+                        R12 & Generación de gráficos para las frecuencias obtenidas según el tipo de variable (cualitativa o cuantitativa). & Integrantes del Equipo & \media{MEDIO} & 10-01-26 \\
+                    \hline
+                        R13 & Permitir modificar el formato, DPI, etc. de un gráfico. & Integrantes del Equipo & \baja{BAJO} & 10-01-26 \\ 
+                    \hline
+                        R14 & Permitir exportar los gráficos generados. & Integrantes del Equipo & \media{MEDIO} & 10-01-26 \\
+                    \hline
+                        R15 & Permitir modificar la forma en la que se calculan las Medidas de Resumen (para muestra o población). & Integrantes del Equipo & \baja{BAJO} & 10-01-26 \\
+                    \hline
+                        R16 & Añadir un Sistema de Logs para asegurar la integridad de las operaciones, donde se registren todas las acciones y errores del sistema. & Integrantes del Equipo & \baja{BAJO} & 10-01-26 \\
+                    \hline
+                        R17 & Detener la ejecución del programa si algún error grave ocurre. & Integrantes del Equipo & \alta{ALTO} & 10-01-26 \\
+                    \hline
+                        R18 & Mostrar excepciones de forma adecuada al usuario. & Integrantes del Equipo & \media{MEDIO} & 10-01-26 \\
+                    \hline
+                        R19 & Implementar ventanas de carga o progreso en las operaciones más pesadas. & Integrantes del Equipo & \alta{ALTO} & 10-01-26 \\
+                    \hline
+                        R20 & Procesamiento paralelo para las operaciones más complejas del sistema. & Integrantes del Equipo & \alta{ALTO} & 10-01-26 \\
+                    \hline
+                        R21 & Permitir agrupar en intervalos las frecuencias obtenidas para valores cuantitativos continuos y detectar cuando solo se pueda calcular en intervalos. & Integrantes del Equipo & \media{MEDIO} & 10-01-26 \\
+                    \hline
+                        R22 & Formatear las frecuencias obtenidas para variables cualitativas, Ej.: los valores cualitativos ordinales se ordenan según jerarquía. & Integrantes del Equipo & \baja{BAJO} & 10-01-26 \\
+                    \hline
+                        R23 & Permitir modificar aspectos estéticos de los gráficos generados, como color, estilo, etiquetas, precisión, etc. & Integrantes del Equipo & \baja{BAJO} & 10-01-26 \\
+                    \hline
+                        R24 & Permitir exportar un documento con los resultados obtenidos. & Integrantes del Equipo & \media{MEDIO} & 10-01-26 \\
+                    \hline
+                        R25 & Brindar al usuario algunos formatos estándar (siguiendo estructuras o convenciones) para el documento a exportar. & Integrantes del Equipo & \baja{BAJO} & 10-01-26 \\
+                    \hline
+                        R26 & Permitir modificar aspectos básicos del documento como color de las tablas, fuente, tamaño de fuente, etc. & Integrantes del Equipo & \baja{BAJO} & 10-01-26 \\
+                    \hline
+                        R27 & Permitir exportar el documento en formato .pdf, .docx o .xlsx. & Integrantes del Equipo & \alta{ALTO} & 10-01-26 \\
+                    \hline
+                        R28 & Brindar un editor donde puedas añadir texto, modificar los títulos y labels del documento a exportar. & Integrantes del Equipo & \media{MEDIO} & 10-01-26 \\
+                    \hline
+                        R29 & Brindar al usuario la posibilidad de añadir una portada al documento a exportar y permitirle modificar la información de dicha portada. & Integrantes del Equipo & \baja{BAJO} & 10-01-26 \\
+                    \hline
+                        R30 & Permitir al usuario añadir una tabla de contenido o índice al documento a exportar. & Integrantes del Equipo & \baja{BAJO} & 10-01-26 \\
+                    \hline
+                        R31 & Permitir al usuario elegir qué resultados se van a incluir en el documento exportado. & Integrantes del Equipo & \media{MEDIO} & 10-01-26 \\
+                    \hline
+                        R32 & Brindar al usuario una opción para incluir gráficos al documento a exportar (como máximo 2). & Integrantes del Equipo & \baja{BAJO} & 10-01-26 \\
+                    \hline
+                        R33 & Permitir al usuario modificar aspectos estéticos del programa, como aspecto, bordes, fuente, etc. & Integrantes del Equipo & \baja{BAJO} & 10-01-26 \\
+                    \hline
+                        R34 & El programa debe proporcionar una opción para el cálculo de población por medio del M.A.S. (Muestreo Aleatorio Simple). & Integrantes del Equipo & \media{MEDIO} & 10-01-26 \\
+                    \hline
+                        R35 & Ajustar el cálculo poblacional para muestras y poblaciones. & Integrantes del Equipo & \baja{BAJO} & 10-01-26 \\
+                    \hline
+                        R36 & Ajustar el cálculo de poblaciones para variables cualitativas y cuantitativas. & Integrantes del Equipo & \baja{BAJO} & 10-01-26 \\
+                    \hline
+                        R37 & Cálculo de pruebas de hipótesis t-test (una y dos muestras). & Integrantes del Equipo & \alta{ALTO} & 10-01-26 \\
+                    \hline
+                        R38 & Cálculo de pruebas de hipótesis ANOVA (uno y varios factores). & Integrantes del Equipo & \baja{BAJO} & 10-01-26 \\
+                    \hline
+                        R39 & Cálculo de pruebas de hipótesis Pruebas no paramétricas (Mann-Whitney, Kruskal-Wallis). & Integrantes del Equipo & \baja{BAJO} & 10-01-26 \\
+                    \hline
+                        R40 & Cálculo de pruebas de hipótesis Chi-cuadrado. & Integrantes del Equipo & \alta{ALTO} & 10-01-26 \\
+                    \hline
+                        R41 & Cálculo de intervalos de confianza automáticos. & Integrantes del Equipo & \alta{ALTO} & 10-01-26 \\
+                    \hline
+                        R42 & Validación de supuestos (normalidad, homoscedasticidad). & Integrantes del Equipo & \baja{BAJO} & 10-01-26 \\
+                    \hline
+                        R43 & Se debe mostrar al usuario un gráfico que muestre los intervalos de confianza. & Integrantes del Equipo & \media{MEDIO} & 10-01-26 \\
+                    \hline
+                        R44 & Permitir al usuario ingresar valores para una prueba de hipótesis y contrastarla con el gráfico generado. & Integrantes del Equipo & \media{MEDIO} & 10-01-26 \\
+                    \hline
+                        R45 & Se debe poder ajustar el nivel de precisión de decimales para las medidas de resumen obtenidas. & Integrantes del Equipo & \media{MEDIO} & 10-01-26 \\
+                    \hline
+                        R46 & Se debe poder ajustar el nivel de precisión de decimales para los resultados de las pruebas de hipótesis. & Integrantes del Equipo & \media{MEDIO} & 10-01-26 \\
+                    \hline
+                \end{longtable}
+
+            \subsubsection{Sprint Retrospective}
+                
+                Se generaron exitosamente 46 requisitos iniciales organizados en categorías funcionales y no funcionales.
+
+            \subsubsection{Sprint Review}
+
+                Se evaluó la efectividad de la sesión de lluvia de ideas y se concluyó que la dinámica fue adecuada para fomentar la participación de todos los miembros del equipo. Para futuras sesiones, se considerará la inclusión de herramientas colaborativas digitales para una mejor organización y documentación de las ideas.
+
+            \newpage
+
+        \subsection{Sprint 02: Análisis de Plataformas Similares (Benchmarking)}
+            
+            \subsubsection{Sprint Planning}
+
+                % Tabla de informacion sobre el Sprint 02
+                \begin{table}[H]
+                    \centering
+                    \caption{Sprint Planning. Sprint 02}
+                    \label{tab:table9}
+                    \begin{tabularx}{\textwidth}{L{0.45\textwidth} | L{0.45\textwidth}}
+                        \hline
+                        \textbf{Elemento} & \textbf{Descripción} \\
+                        \hline
+                        Objetivo & Investigar y comparar al menos 3 sistemas de cálculo estadístico desarrollado por otras personas o empresas. \\
+                        \hline
+                        Duración & 3 horas \\
+                        \hline
+                        Actividades & \begin{itemize}
+                            \item Selección de sistemas a analizar: 15 min
+                            \item Investigación y recopilación de información: 90 min
+                            \item Análisis comparativo: 60 min
+                            \item Reunión de conclusiones: 45 min
+                        \end{itemize} \\
+                        \hline
+                        Participantes & Equipo de desarrollo \\
+                        \hline
+                        Herramientas & Google, sitios web de empresas, GitHub, fichas comparativas \\
+                        \hline
+                    \end{tabularx}
+                \end{table}
+
+            \subsubsection{Sprint Backlog}
+            
+                % Tabla de Sprint Backlog
+                \begin{table}[H]
+                    \centering
+                    \caption{Spring Backlog. Sprint 02}
+                    \label{tab:table10}
+                    \begin{tabularx}{\textwidth}{C{0.05\textwidth} | L{0.2\textwidth} | X | C{0.15\textwidth}}
+                        \hline
+                        \textbf{ID} & \textbf{Tarea} & \textbf{Descripción} & \textbf{Esfuerzo (Puntos 1-10)} \\
+                        \hline
+                        SB05 & Seleccionar plataformas para benchmarking. & Identificar al menos 3 plataformas para cálculo estadístico. & 2 \\
+                        \hline
+                        SB06 & Recopilar información sobre los sistemas. & Investigar funcionalidades, diseño, procesos y puntos fuertes/débiles. & 5 \\
+                        \hline
+                        SB07 & Elaborar cuadro comparativo. & Crear una tabla que resuma y compare las características de cada sistema. & 7 \\
+                        \hline
+                        SB08 & Analizar resultados. & Identificar ideas aplicables y posibles mejoras para el sistema \textit{StatPhi}. & 5 \\ 
+                        \hline
+                        SB09 & Presentar hallazgos al equipo. & Compartir los resultados del benchmarking con el equipo de desarrollo. & 2 \\
+                        \hline
+                    \end{tabularx}
+                \end{table}
+
+            \subsubsection{Requisitos Identificados}
+
+                En la \autoref{tab:table11} se muestra la lista de requerimientos obtenidos al culminar el Sprint 02.
+
+                % Tabla con Requisitos Obtenidos para Sprint 02
+                \begin{longtable}{C{0.04\textwidth} | L{0.45\linewidth} | C{0.2\linewidth} | C{0.1\linewidth} | C{0.1\linewidth}}
+                    \caption{Lista de Requerimientos. Sprint 02} \label{tab:table11} \\
+
+                    \hline
+                        \textbf{ID} & \textbf{Requisito} & \textbf{Fuente} & \textbf{Prioridad} & \textbf{Fecha} \\
+                    \hline
+                    \endfirsthead
+                    
+                    \hline
+                        \textbf{ID} & \textbf{Requisito} & \textbf{Fuente} & \textbf{Prioridad} & \textbf{Fecha} \\
+                    \hline
+                    \endhead
+                    
+                    \hline
+                        R47 & Drag \& drop para variables. & Benchmarking & \baja{BAJO} & 17-01-26 \\
+                    \hline
+                        R48 & Modo oscuro / accesibilidad visual. & Benchmarking & \baja{BAJO} & 17-01-26 \\
+                    \hline
+                        R49 & Tooltips explicativos (educativos). & Benchmarking & \media{MEDIO} & 17-01-26 \\
+                    \hline
+                        R50 & Recomendación automática de pruebas estadísticas. & Benchmarking & \baja{BAJO} & 17-01-26 \\
+                    \hline
+                        R51 & Sistema de ayuda contextual. & Benchmarking & \baja{BAJO} & 17-01-26 \\
+                    \hline
+                        R52 & Accesibilidad para personas con discapacidad (WCAG). & Benchmarking & \media{MEDIO} & 17-01-26 \\
+                    \hline
+                        R53 & Soporte multilenguaje. & Benchmarking & \alta{ALTO} & 17-01-26 \\
+                    \hline
+
+                \end{longtable}
+
+            \subsubsection{Descripción de Plataformas Analizadas}
+                
+                En el ámbito del cálculo estadístico, existen 3 plataformas representativas y muy usadas, estas son:
+
+                \begin{itemize}
+                    \item \textbf{IBM SPSS Statistics}: Es un software líder de análisis estadístico avanzado, reconocido por su interfaz intuitiva de arrastrar y soltar, que permite gestionar, analizar y modelar grandes volúmenes de datos sin necesidad de programar. Ideal para empresas e investigadores, facilita la estadística descriptiva, regresiones y analítica predictiva. 
+                    \item \textbf{R (con RStudio)}: R es un lenguaje de programación y entorno de código abierto especializado en computación estadística y gráficos. RStudio es un Entorno de Desarrollo Integrado (IDE) creado por Posit que facilita el uso de R, ofreciendo una interfaz amigable con herramientas para gestionar datos, escribir código, visualizar gráficos y depurar, haciendo el trabajo más eficiente. 
+                    \item \textbf{Python (pandas, SciPy, matplotlib, etc.)}: Python es un lenguaje de programación de alto nivel, versátil y fácil de aprender, ampliamente utilizado para la ciencia de datos, automatización y desarrollo web. Es excelente para estadística, análisis de datos y machine learning gracias a bibliotecas potentes como Pandas, NumPy, Matplotlib y Scikit-learn, superando limitaciones de herramientas como Excel.
+                \end{itemize}
+
+                \begin{longtable}{C{0.3\textwidth} | C{0.2\textwidth} | C{0.2\textwidth} | C{0.2\textwidth}}
+                    \caption{Análisis de Plataformas} \label{tab:table12} \\
+
+                    \hline
+                    \textbf{Criterio} & \textbf{SPSS} & \textbf{R (RStudio/jamovi)} & \textbf{Python (pandas, SciPy)} \\
+                    \hline
+                    \endfirsthead
+
+                    \hline
+                    \textbf{Criterio} & \textbf{SPSS} & \textbf{R (RStudio/jamovi)} & \textbf{Python (pandas, SciPy)} \\
+                    \hline
+                    \endhead
+
+                        \textbf{Tipo de usuario} & No técnico & Académico / estadístico & Programador / data scientist \\ 
+                    \hline
+                        \textbf{Interfaz (UI)} & Gráfica (GUI) intuitiva & Mixta (código + GUI opcional) & Basada en código \\ 
+                    \hline
+                        \textbf{Facilidad de uso} & Alta & Media & Media - Baja \\ 
+                    \hline
+                        \textbf{Curva de aprendizaje} & Baja & Alta & Media \\ 
+                    \hline
+                        \textbf{Cálculo de frecuencias} & Automático & Con funciones & Con librerías \\ 
+                    \hline
+                        \textbf{Medidas de tendencia central} & Integradas & Amplias & Programables \\ 
+                    \hline
+                        \textbf{Medidas de dispersión} & Sí & Sí & Sí \\ 
+                    \hline
+                        \textbf{Medidas de posición} & Sí & Sí & Sí \\ 
+                    \hline
+                        \textbf{Medidas de forma} & Sí & Avanzadas & Sí \\ 
+                    \hline
+                        \textbf{Pruebas de hipótesis} & GUI guiada & Muy completas & Flexibles \\ 
+                    \hline
+                        \textbf{Pruebas no paramétricas} & Sí & Sí & Sí \\ 
+                    \hline
+                        \textbf{Visualización de datos} & Básica & Muy avanzada & Muy avanzada \\ 
+                    \hline
+                        \textbf{Reproducibilidad} & Limitada & Excelente & Excelente \\ 
+                    \hline
+                        \textbf{Integración con otros sistemas} & Media & Alta & Alta \\ 
+                    \hline
+                        \textbf{Costo} & Alto & Gratis & Gratis \\ 
+                    \hline
+                        \textbf{Uso en investigación} & Muy usado & Estándar académico & Creciente \\ 
+                    \hline
+                        \textbf{Uso en industria} & Sí & Medio & Muy alto \\ 
+                    \hline
+                \end{longtable}
+
+            \subsubsection{Sprint Retrospective}
+            
+                Evaluar la efectividad del análisis comparativo de plataformas de cálculo estadístico y ajustar los procesos de investigación para mejorar la selección de características clave. Documentar las lecciones aprendidas para integrar prácticas valiosas en futuros sprints y optimizar la personalización y motivación del usuario.
+
+            \subsubsection{Sprint Review}
+        
+                Se identificaron prácticas relevantes y posibles características a incorporar en el sistema. Se priorizó el desarrollo de elementos que contribuyan a la motivación y aprendizaje progresivo del usuario.
+
+            \newpage
+
+        \subsection{Sprint 03: Entrevista al Docente de Estadística}
+
+            \subsubsection{Sprint Planning}
+                
+                % Tabla de informacion sobre el Sprint 03
+                \begin{table}[H]
+                    \centering
+                    \caption{Sprint Planning. Sprint 03}
+                    \label{tab:table13}
+                    \begin{tabularx}{\textwidth}{L{0.45\textwidth} | L{0.45\textwidth}}
+                        \hline
+                        \textbf{Elemento} & \textbf{Descripción} \\
+                        \hline
+                        Objetivo & Se realizará la recolección de requisitos clave mediante una entrevista dirigida a un docente de Estadística, con el fin de comprender sus necesidades y percepciones respecto al sistema actual y proponer mejoras para el nuevo sistema de cálculo estadístico. \\
+                        \hline
+                        Duración & 1 hora con 30 minutos \\
+                        \hline
+                        Actividades & \begin{itemize}
+                            \item Preparación de las preguntas de la entrevista: 15 min
+                            \item Realización de entrevistas: 60 min
+                            \item Análisis preliminar de los datos: 15 min
+                        \end{itemize} \\
+                        \hline
+                        Participantes & Docente de Estadística y el equipo de desarrollo del sistema. \\
+                        \hline
+                        Herramientas & grabadora de voz (si se permite) \\
+                        \hline
+                    \end{tabularx}
+                \end{table}
+
+            \subsubsection{Sprint Backlog}
+                
+                % Backlog del Sprint 03
+                \begin{table}[H]
+                    \centering
+                    \caption{Spring Backlog. Sprint 03}
+                    \label{tab:table14}
+                    \begin{tabularx}{\textwidth}{C{0.05\textwidth} | L{0.2\textwidth} | X | C{0.15\textwidth}}
+                        \hline
+                        \textbf{ID} & \textbf{Tarea} & \textbf{Descripción} & \textbf{Esfuerzo (Puntos 1-10)} \\
+                        \hline
+                        SB10 & Preparar sesión de entrevista & Definir fecha, agenda y herramientas & 7 \\
+                        \hline
+                        SB11 & Ejecutar sesión de entrevista & Generar ideas con enfoque en necesidades del usuario final & 8 \\
+                        \hline
+                        SB12 & Documentar requisitos obtenidos & Registrar todas las ideas en formato organizado & 6 \\
+                        \hline
+                        SB13 & Validar requisitos con stakeholders & Asegurar alineación con necesidades reales & 9 \\
+                        \hline
+                    \end{tabularx}
+                \end{table}
+
+            \subsubsection{Requisitos Identificados}
+
+                En la \autoref{tab:table15} se muestra la lista de requerimientos obtenidos al culminar el Sprint 03.
+                
+                % Tabla con Requisitos Obtenidos para Sprint 03
+                \begin{longtable}{C{0.04\textwidth} | L{0.45\linewidth} | C{0.2\linewidth} | C{0.1\linewidth} | C{0.1\linewidth}}
+                    \caption{Lista de Requerimientos. Sprint 03} \label{tab:table15} \\
+                    
+                        \hline
+                            \textbf{ID} & \textbf{Requisito} & \textbf{Fuente} & \textbf{Prioridad} & \textbf{Fecha} \\
+                        \hline
+                        \endfirsthead
+                        
+                        \hline
+                            \textbf{ID} & \textbf{Requisito} & \textbf{Fuente} & \textbf{Prioridad} & \textbf{Fecha} \\
+                        \hline
+                        \endhead
+
+                            R54 & Permitir importar datos desde fuentes externas, como hojas de cálculo o conexiones a bases de datos. & Docente de Estadística & \alta{ALTO} & 24-01-26 \\
+                        \hline
+                            R55 & Proporcionar una interfaz similar a la proporcionada por el programa Excel para visualizar los datos importados. & Docente de Estadística & \alta{ALTO} & 24-01-26 \\
+                        \hline
+                            R56 & Brindarle al usuario una previsualización del dataset completo a importar. & Docente de Estadística & \alta{ALTO} & 24-01-26 \\
+                        \hline
+                            R57 & Permitir al usuario importar múltiples conjuntos de datos que correspondan a múltiples variables. & Docente de Estadística & \media{MEDIO} & 24-01-26 \\
+                        \hline
+                            R58 & Si hay múltiples variables diferentes, mostrar una vista individual con las frecuencias obtenidas para cada uno. & Docente de Estadística & \media{MEDIO} & 24-01-26 \\
+                        \hline
+                            R59 & Permitir al usuario configurar aspectos básicos para la importación de datos, como número de datos máximo en la previsualización o el motor de importación de datos. & Docente de Estadística & \baja{BAJO} & 24-01-26 \\
+                        \hline
+                            R60 & Brindarle al usuario una manera sencilla de seleccionar sus datos, como especificando los números de columnas a importar, o de forma similar a la selección de celdas en Excel (Ej.: C1:C100). & Docente de Estadística & \alta{ALTO} & 24-01-26 \\
+                        \hline
+                            R61 & La importación de datos de una fuente externa debe ser rápida. & Docente de Estadística & \alta{ALTO} & 24-01-26 \\
+                        \hline
+                            R62 & El cálculo de frecuencias, así como de otros resultados estadísticos, debe ser rápido. & Docente de Estadística & \alta{ALTO} & 24-01-26 \\
+                        \hline
+                            R63 & Evitar que el usuario importe solo datos vacíos o nulos. & Docente de Estadística & \alta{ALTO} & 24-01-26 \\
+                        \hline
+                            R64 & Al detectar datos faltantes se debe preguntar al usuario que desea hacer con ellos, si eliminarlos o reemplazarlos con algún valor por defecto. & Docente de Estadística & \media{MEDIO} & 24-01-26 \\
+                        \hline
+                            R65 & Validar que los datos estén en formato correcto antes de cualquier cálculo de frecuencias. & Docente de Estadística & \alta{ALTO} & 24-01-26 \\
+                        \hline
+                            R66 & El usuario debe poder ingresar datos de múltiples variables de manera manual. & Docente de Estadística & \baja{BAJO} & 24-01-26 \\
+                        \hline
+                            R67 & Añadir un apartado de soporte y de reconocimiento a las diferentes personas que aporten al sistema. & Docente de Estadística & \baja{BAJO} & 24-01-26 \\
+                        \hline
+                            R68 & Manejo de grandes volúmenes de datos & Docente de Estadística & \alta{ALTO} & 24-01-26 \\
+                        \hline
+                            R69 & Si hay múltiples variables diferentes, mostrar una vista individual con las medidas de resumen obtenidas para cada uno. & Docente de Estadística & \media{MEDIO} & 24-01-26 \\
+                        \hline
+                            R70 & Si hay múltiples variables diferentes, mostrar una vista individual con las pruebas de hipótesis obtenidas para cada uno. & Docente de Estadística & \media{MEDIO} & 24-01-26 \\
+                        \hline
+                            R71 & Validar que los datos estén en formato correcto antes de cualquier importación de una fuente externa, por ejemplo evitar importar datos numéricos como cadenas de texto, o fechas como números enteros. & Docente de Estadística & \alta{ALTO} & 24-01-26 \\
+                        \hline
+                            R72 & Validar que los datos estén en formato correcto antes de cualquier cálculo de medidas de resumen. & Docente de Estadística & \alta{ALTO} & 24-01-26 \\
+                        \hline
+                            R73 & Validar que los datos estén en formato correcto antes de cualquier cálculo de prueba de hipótesis. & Docente de Estadística & \alta{ALTO} & 24-01-26 \\
+                        \hline
+                \end{longtable}
+
+            \subsubsection{Sprint Retrospective}
+                
+                Se evaluó la efectividad de la entrevista con el especialista. Se identificaron mejoras necesarias en los módulos de cálculo estadístico y en la interfaz del sistema, como multilenguaje y un diseño intuitivo. Las lecciones aprendidas permitirán que el sistema se adapte a las necesidades reales del usuario, manteniendo claridad, usabilidad y pertinencia técnica en futuros sprints.
+
+            \subsubsection{Sprint Review}
+                
+                La entrevista ayudó a delimitar con mayor precisión las funcionalidades mínimas necesarias para lograr un impacto significativo.
+
+            \newpage
+
+    \section{Consolidación de Requisitos}
+    
+        Se identificaron un total de 73 requisitos distribuidos en los 5 sprints de elicitación realizados. A continuación, en \ref{tab:table16} se presenta la consolidación organizada por tipo y categoría.
+
+        \begin{table}[H]
+            \centering
+            \caption{Consolidación de Requisitos}
+            \label{tab:table16}
+            \begin{tabularx}{\textwidth}{C{0.2\textwidth} | C{0.3\textwidth} | C{0.4\textwidth}}
+                \hline
+                    \textbf{Sprint} & \textbf{Técnica aplicada} & \textbf{Requisitos identificados} \\
+                \hline
+                    \textbf{Sprint 1} & Lluvia de Ideas & 46 requisitos (R01 - R46) \\
+                \hline
+                    \textbf{Sprint 2} & Benchmarking & 7 requisitos (R47 - R53) \\
+                \hline
+                    \textbf{Sprint 3} & Entrevista a Docente de Estadística & 20 requisitos (R54 - R73) \\
+                \hline
+            \end{tabularx}
+        \end{table}
+
+    \newpage
+
+    \section{Matriz de Trazabilidad}
+
+        La matriz de trazabilidad permite rastrear cada requisito desde su fuente (sprint y técnica de elicitación) hasta su categorización, prioridad y justificación. A continuación se presenta una muestra representativa de 23 requisitos clave del proyecto \textit{StatPhi}.
+
+        % Matriz de Trazabilidad
+        \begin{longtable}{@{}C{0.05\textwidth} | L{0.25\textwidth} | C{0.10\textwidth} | C{0.1\textwidth} | L{0.19\textwidth} | L{0.19\textwidth}@{}}
+            \caption{Matriz de Trazabilidad} \label{tab:table17} \\
+
+            \hline
+                \textbf{ID} & \textbf{Requisito} & \textbf{Tipo} & \textbf{Fuente / Sprint} & \textbf{Justificación} & \textbf{Consecuencia} \\
+            \hline
+            \endfirsthead
+
+            \hline
+                \textbf{ID} & \textbf{Requisito} & \textbf{Tipo} & \textbf{Fuente / Sprint} & \textbf{Justificación} & \textbf{Consecuencia} \\
+            \hline
+            \endhead
+
+                R01 & El sistema debe ser portable (versión de escritorio y web). & No Funcional & Integrantes del Equipo - Sprint 01 & Necesario para llegar a más usuarios & El sistema se vuelve poco accesible para los usuarios. \\
+            \hline
+                R02 & Cálculo de Medidas de tendencia central: media, mediana, moda. & Funcional & Integrantes del Equipo - Sprint 01 & Son medidas estadísticas básicas que pueden brindar información importante sobre los datos. & El sistema se quedaría atrás en cuanto a funcionalidad al no ofrecer resultados tan básicos. \\
+            \hline
+                R03 & Cálculo de Medidas de dispersión: varianza, desviación estándar. & Funcional & Integrantes del Equipo - Sprint 01 & Al igual que las medidas de tendencia central, estas medidas son consideradas esenciales, ya que brindan información relevante sobre la dispersión de los datos respecto a la media. & El sistema se quedaría atrás en cuanto a funcionalidad al no ofrecer resultados tan importantes. \\
+            \hline
+                R04 & Cálculo de Medidas de posición: cuartiles, percentiles. & Funcional & Integrantes del Equipo - Sprint 01 & Estas medidas ayudan a describir la distribución de los datos señalando qué valores específicos separan diferentes porciones de la misma. & El sistema se quedaría atrás en cuanto a funcionalidad al no ofrecer resultados tan significativos. \\
+            \hline
+                R07 & Visualización de distribuciones. & Funcional & Integrantes del Equipo - Sprint 01 & Muestra los resultados de los calculos de frecuencias. & El usuario no podria ver las frecuencias obtenidas. \\
+            \hline
+                R08 & Cálculo de frecuencias absolutas y relativas. & Funcional & Integrantes del Equipo - Sprint 01 & Sirven para organizar, resumir y analizar conjuntos de datos estadísticos. & El usuario no podría analizar y resumir su conjunto de datos. \\
+            \hline
+                R09 & Para el cálculo de frecuencias se deben aceptar variables cuantitativas y cualitativas. & Funcional & Integrantes del Equipo - Sprint 01 & Al abarcar los 2 tipos de datos principales en estadística se brinda mayor funcionalidad al usuario. & El usuario no podría realizar sus análisis en el sistema porque sus datos no serían soportados. \\
+            \hline
+                R11 & Se debe proporcionar al usuario una forma manual de ingresar los datos a analizar. & Funcional & Integrantes del Equipo - Sprint 01 & Es útil para los cálculos rápidos que incluyan pocos datos los cuales pueden ser ingresados manualmente. & El usuario no podría ingresar sus datos de forma sencilla para un cálculo rápido y se vería frustrado. \\
+            \hline
+                R17 & Detener la ejecución del programa si algún error grave ocurre. & No Funcional & Integrantes del Equipo - Sprint 01 & El sistema se protege ante un error grave. & El sistema seguiría funcionando o se congelaría ante un error que no pudiera manejar. \\
+            \hline
+                R19 & Implementar ventanas de carga o progreso en las operaciones más pesadas. & No Funcional & Integrantes del Equipo - Sprint 01 & El usuario no se frustrará al ver una ventana de progreso o espera. & El usuario creerá que el sistema no responde al ver que el sistema no responde a su petición. \\
+            \hline
+                R20 & Procesamiento paralelo para las operaciones más complejas del sistema. & No Funcional & Integrantes del Equipo - Sprint 01 & El sistema podrá realizar las operaciones más pesadas con mayor velocidad & La velocidad de los cálculos con muchísimos datos sería muy lenta. \\
+            \hline
+                R37 & Cálculo de pruebas de hipótesis t-test (una y dos muestras). & Funcional & Integrantes del Equipo - Sprint 01 & Esta función es básica para permitirle al usuario hacer inferencias sobre sus datos. & El sistema se quedaría atrás en cuanto a funcionalidad al no ofrecer un método tan básico para la Estadística Inferencial.  \\
+            \hline
+                R40 & Cálculo de pruebas de hipótesis Chi-cuadrado. & Funcional & Integrantes del Equipo - Sprint 01 & Brinda al usuario una forma diferentes de aplicar Estadística Inferencial. & El usuario no tendría alternativas para aplicar la Estadística Inferencial \\
+            \hline
+                R41 & Cálculo de intervalos de confianza automáticos. & Funcional & Integrantes del Equipo - Sprint 01 & Permitir al usuario estimar un parámetro poblacional desconocido (como la media o proporción) proporcionando un rango de valores probables en lugar de un único valor puntual. & Al usuario se le dificultará ver el rango de valores probables de su parámetro poblacional desconocido. \\
+            \hline
+                R53 & Soporte multilenguaje & No Funcional & Benchmarking - Sprint 02 & Usuarios de diferentes regiones podrán usar el sistema. & El sistema se limitará únicamente a una región. \\
+            \hline
+                R54 & Permitir importar datos desde fuentes externas, como hojas de cálculo o conexiones a bases de datos & Funcional & Entrevista al Docente de Estadística - Sprint 03 & Brindar al usuario una forma rápida de ingresar una gran cantidad de datos de diversas fuentes para su análisis. & El usuario se verá limitado en cuanto a la cantidad de datos que podrá analizar. \\
+            \hline
+                R55 & Proporcionar una interfaz similar a la proporcionada por el programa Excel para visualizar los datos importados. & Funcional & Entrevista al Docente de Estadística - Sprint 03 & El usuario se sentirá más familiarizado con la forma de ver los datos. & El usuario podría frustrarse si se le muestra una interfaz que no conoce bien. \\
+            \hline
+                R56 & Brindarle al usuario una previsualización del dataset completo a importar. & Funcional & Entrevista al Docente de Estadística - Sprint 03 & Permitir que el usuario observe de forma rápida cuáles son los datos a importar. & El usuario tendría que abrir su dataset manualmente si no recuerda la ubicación de sus datos. \\
+            \hline
+                R60 & Brindarle al usuario una manera sencilla de seleccionar sus datos, como especificando los números de columnas a importar, o de forma similar a la selección de celdas en Excel (Ej.: C1:C100). & Funcional & Entrevista al Docente de Estadística - Sprint 03 & Proporcionar una forma más amena de interactuar con los datos a importar & El usuario podría confundirse al intentar importar los datos. \\
+            \hline
+                R61 & La importación de datos de una fuente externa debe ser rápida. & No Funcional & Entrevista al Docente de Estadística - Sprint 03 & Los usuarios más avanzados tienen miles de datos que analizar en diferentes fuentes. & Se limitaría el sistema a usuarios convencionales o con un número limitado de datos en una fuente externa. \\
+            \hline
+                R62 & El cálculo de frecuencias, así como de otros resultados estadísticos, debe ser rápido. & No Funcional & Entrevista al Docente de Estadística - Sprint 03 & El usuario final espera que los resultados se entreguen en tiempos cortos & El sistema se vería afectado a ojos de los usuarios por su lentitud. \\
+            \hline
+                R63 & Evitar que el usuario importe solo datos vacíos o nulos. & No Funcional & Entrevista al Docente de Estadística - Sprint 03 & Muchos usuarios podrían importar por error uno o más conjuntos de datos vacíos. & El sistema podría romperse al intentar analizar valores vacíos o nulos. \\
+            \hline
+                R65 & Validar que los datos estén en formato correcto antes de cualquier cálculo de frecuencias. & Funcional & Entrevista al Docente de Estadística - Sprint 03 & Los datos se tratarán de forma correcta por el sistema si están en el formato correcto. & El sistema podría realizar cálculos erróneos si el formato de los datos no es el adecuado. \\
+            \hline
+                R68 & Manejo de grandes volúmenes de datos. & No Funcional & Entrevista al Docente de Estadística - Sprint 03 & Los usuarios más avanzados trabajarán con cientos de miles de datos a la vez & El sistema podría colapsar al intentar procesar un gran volumen de datos. \\
+            \hline
+                R71 & Validar que los datos estén en formato correcto antes de cualquier importación de una fuente externa, por ejemplo evitar importar datos numéricos como cadenas de texto, o fechas como números enteros. & Funcional & Entrevista al Docente de Estadística - Sprint 03 & Los datos se tratarán de forma correcta por el sistema si están en el formato correcto. & El sistema podría realizar cálculos erróneos si el formato de los datos no es el adecuado. \\
+            \hline
+                R72 & Validar que los datos estén en formato correcto antes de cualquier cálculo de medidas de resumen. & Funcional & Entrevista al Docente de Estadística - Sprint 03 & Los datos se tratarán de forma correcta por el sistema si están en el formato correcto. & El sistema podría realizar cálculos erróneos si el formato de los datos no es el adecuado. \\
+            \hline
+                R73 & Validar que los datos estén en formato correcto antes de cualquier cálculo de prueba de hipótesis. & Funcional & Entrevista al Docente de Estadística - Sprint 03 & Los datos se tratarán de forma correcta por el sistema si están en el formato correcto. & El sistema podría realizar cálculos erróneos si el formato de los datos no es el adecuado. \\
+            \hline
+        \end{longtable}
+
+    \newpage
+
+    \section{Modularización}
+
+        Con base en los 66 requisitos identificados durante los 3 sprints de elicitación, se propone la siguiente modularización del sistema \textit{StatPhi}, organizada en módulos funcionales coherentes que facilitarán el diseño, desarrollo e implementación de la plataforma.
+
+        \subsection{Módulos Funcionales}
+
+            Los requisitos funcionales describen las funcionalidades específicas que el sistema \textit{StatPhi} debe proporcionar a sus usuarios:
+
+            \subsubsection{Módulo Funcional 1: Cálculo de Frecuencias}
+
+                \begin{longtable}{C{0.04\textwidth} | L{0.44\linewidth} | C{0.1\linewidth} | C{0.2\linewidth} | C{0.1\linewidth}}
+                    \caption{Requisitos Módulo Funcional 1: Cálculo de Frecuencias} \label{tab:table18} \\
+
+                    \hline
+                        \multicolumn{5}{c}{\textbf{Cálculo de Frecuencias}} \\
+                    \hline
+                    \endfirsthead
+
+                    \hline
+                        \textbf{ID} & \textbf{Requisito} & \textbf{Tipo} & \textbf{Fuente / Sprint} & \textbf{Prioridad} \\
+                    \hline
+                    \endhead
+
+                        \textbf{ID} & \textbf{Requisito} & \textbf{Tipo} & \textbf{Fuente / Sprint} & \textbf{Prioridad} \\
+                    \hline
+                        R06 & Cálculo de tablas cruzadas (contingencia). & Funcional & Integrantes del Equipo - Sprint 01 & \baja{BAJO} \\
+                    \hline
+                        R07 & Visualización de distribuciones. & Funcional & Integrantes del Equipo - Sprint 01 & \baja{BAJO} \\
+                    \hline
+                        R08 & Cálculo de frecuencias absolutas y relativas. & Funcional & Integrantes del Equipo - Sprint 01 & \alta{ALTO} \\
+                    \hline
+                        R09 & Para el cálculo de frecuencias se deben aceptar variables cuantitativas y cualitativas. & Funcional & Integrantes del Equipo - Sprint 01 & \alta{ALTO} \\  
+                    \hline
+                        R10 & Se debe poder ajustar el nivel de precisión de decimales para las frecuencias obtenidas & Funcional & Integrantes del Equipo - Sprint 01 & \media{MEDIO} \\
+                    \hline
+                        R21 & Permitir agrupar en intervalos las frecuencias obtenidas para valores cuantitativos continuos y detectar cuando solo se pueda calcular en intervalos. & Funcional & Integrantes del Equipo - Sprint 01 & \media{MEDIO} \\
+                    \hline
+                        R22 & Formatear las frecuencias obtenidas para variables cualitativas, Ej.: los valores cualitativos ordinales se ordenan según jerarquía. & Funcional & Integrantes del Equipo - Sprint 01 & \baja{BAJO} \\
+                    \hline
+                        R58 & Si hay múltiples variables diferentes, mostrar una vista individual con las frecuencias obtenidas para cada uno. & Funcional & Entrevista al Docente de Estadística - Sprint 03 & \media{MEDIO} \\
+                    \hline
+                        R65 & Validar que los datos estén en formato correcto antes de cualquier cálculo de frecuencias. & Funcional & Entrevista al Docente de Estadística - Sprint 03 & \alta{ALTO} \\
+                    \hline
+                \end{longtable}
+
+                
+            \newpage
+
+            \subsubsection{Módulo Funcional 2: Cálculo de Medidas de Resumen}
+
+                \begin{longtable}{C{0.04\textwidth} | L{0.44\linewidth} | C{0.1\linewidth} | C{0.2\linewidth} | C{0.1\linewidth}}
+                    \caption{Requisitos Módulo Funcional 2: Cálculo de Medidas de Resumen} \label{tab:table19} \\
+
+                    \hline
+                        \multicolumn{5}{c}{\textbf{Cálculo de Medidas de Resumen}} \\
+                    \hline
+                    \endfirsthead
+
+                    \hline
+                        \textbf{ID} & \textbf{Requisito} & \textbf{Tipo} & \textbf{Fuente / Sprint} & \textbf{Prioridad} \\
+                    \hline
+                    \endhead
+
+                        \textbf{ID} & \textbf{Requisito} & \textbf{Tipo} & \textbf{Fuente / Sprint} & \textbf{Prioridad} \\
+                    \hline
+                        R02 & Cálculo de Medidas de tendencia central: media, mediana, moda. & Funcional & Integrantes del Equipo - Sprint 01 & \alta{ALTO} \\
+                    \hline
+                        R03 & Cálculo de Medidas de dispersión: varianza, desviación estándar. & Funcional & Integrantes del Equipo - Sprint 01 & \alta{ALTO} \\
+                    \hline
+                        R04 & Cálculo de Medidas de posición: cuartiles, percentiles. & Funcional & Integrantes del Equipo - Sprint 01 & \alta{ALTO} \\
+                    \hline
+                        R05 & Cálculo de Medidas de forma: asimetría, curtosis. & Funcional & Integrantes del Equipo - Sprint 01 & \baja{BAJO} \\
+                    \hline
+                        R15 & Permitir modificar la forma en la que se calculan las Medidas de Resumen (para muestra o población). & Funcional & Integrantes del Equipo - Sprint 01 & \baja{BAJO} \\
+                    \hline
+                        R45 & Se debe poder ajustar el nivel de precisión de decimales para las medidas de resumen obtenidas. & Funcional & Integrantes del Equipo - Sprint 01 & \media{MEDIO} \\
+                    \hline
+                        R69 & Si hay múltiples variables diferentes, mostrar una vista individual con las medidas de resumen obtenidas para cada uno. & Funcional & Entrevista al Docente de Estadística - Sprint 03 & \media{MEDIO} \\
+                    \hline
+                        R72 & Validar que los datos estén en formato correcto antes de cualquier cálculo de medidas de resumen. & Funcional & Entrevista al Docente de Estadística - Sprint 03 & \alta{ALTO} \\
+                    \hline
+                \end{longtable}
+
+            \newpage
+
+            \subsubsection{Módulo Funcional 3: Pruebas de Hipótesis}
+
+                \begin{longtable}{C{0.04\textwidth} | L{0.44\linewidth} | C{0.1\linewidth} | C{0.2\linewidth} | C{0.1\linewidth}}
+                    \caption{Requisitos Módulo Funcional 3: Pruebas de Hipótesis} \label{tab:table20} \\
+
+                    \hline
+                        \multicolumn{5}{c}{\textbf{Pruebas de Hipótesis}} \\
+                    \hline
+                    \endfirsthead
+
+                    \hline
+                        \textbf{ID} & \textbf{Requisito} & \textbf{Tipo} & \textbf{Fuente / Sprint} & \textbf{Prioridad} \\
+                    \hline
+                    \endhead
+
+                        \textbf{ID} & \textbf{Requisito} & \textbf{Tipo} & \textbf{Fuente / Sprint} & \textbf{Prioridad} \\
+                    \hline
+                        R37 & Cálculo de pruebas de hipótesis t-test (una y dos muestras). & Funcional & Integrantes del Equipo - Sprint 01 & \alta{ALTO} \\
+                    \hline
+                        R38 & Cálculo de pruebas de hipótesis ANOVA (uno y varios factores). & Funcional & Integrantes del Equipo - Sprint 01 & \baja{BAJO} \\
+                    \hline
+                        R39 & Cálculo de pruebas de hipótesis Pruebas no paramétricas (Mann-Whitney, Kruskal-Wallis). & Funcional & Integrantes del Equipo - Sprint 01 & \baja{BAJO} \\
+                    \hline
+                        R40 & Cálculo de pruebas de hipótesis Chi-cuadrado. & Funcional & Integrantes del Equipo - Sprint 01 & \alta{ALTO} \\
+                    \hline
+                        R41 & Cálculo de intervalos de confianza automáticos. & Funcional & Integrantes del Equipo - Sprint 01 & \alta{ALTO} \\
+                    \hline
+                        R42 & Validación de supuestos (normalidad, homoscedasticidad). & Funcional & Integrantes del Equipo - Sprint 01 & \baja{BAJO} \\ 
+                    \hline
+                        R44 & Permitir al usuario ingresar valores para una prueba de hipótesis y contrastarla con el gráfico generado. & Funcional & Integrantes del Equipo - Sprint 01 & \media{MEDIO} \\ 
+                    \hline
+                        R46 & Se debe poder ajustar el nivel de precisión de decimales para los resultados de las pruebas de hipótesis. & Funcional & Integrantes del Equipo - Sprint 01 & \media{MEDIO} \\
+                    \hline
+                        R70 & Si hay múltiples variables diferentes, mostrar una vista individual con las pruebas de hipótesis obtenidas para cada uno. & Funcional & Entrevista al Docente de Estadística - Sprint 03 & \media{MEDIO} \\
+                    \hline
+                        R73 & Validar que los datos estén en formato correcto antes de cualquier cálculo de prueba de hipótesis. & Funcional & Entrevista al Docente de Estadística - Sprint 03 & \alta{ALTO} \\
+                    \hline
+                \end{longtable}
+
+            \newpage
+
+            \subsubsection{Módulo Funcional 4: Obtención de Datos}
+
+                \begin{longtable}{C{0.04\textwidth} | L{0.44\linewidth} | C{0.1\linewidth} | C{0.2\linewidth} | C{0.1\linewidth}}
+                    \caption{Requisitos Módulo Funcional 4: Obtención de Datos} \label{tab:table21} \\
+
+                    \hline
+                        \multicolumn{5}{c}{\textbf{Obtención de Datos}} \\
+                    \hline
+                    \endfirsthead
+
+                    \hline
+                        \textbf{ID} & \textbf{Requisito} & \textbf{Tipo} & \textbf{Fuente / Sprint} & \textbf{Prioridad} \\
+                    \hline
+                    \endhead
+
+                        \textbf{ID} & \textbf{Requisito} & \textbf{Tipo} & \textbf{Fuente / Sprint} & \textbf{Prioridad} \\
+                    \hline
+                        R11 & Se debe proporcionar al usuario una forma manual de ingresar los datos a analizar. & Funcional & Integrantes del Equipo - Sprint 01 & \alta{ALTO} \\
+                    \hline
+                        R54 & Permitir importar datos desde fuentes externas, como hojas de cálculo o conexiones a bases de datos. & Funcional & Entrevista al Docente de Estadística - Sprint 03 & \alta{ALTO} \\
+                    \hline
+                        R55 & Proporcionar una interfaz similar a la proporcionada por el programa Excel para visualizar los datos importados. & Funcional & Entrevista al Docente de Estadística - Sprint 03 & \alta{ALTO} \\
+                    \hline
+                        R56 & Brindarle al usuario una previsualización del dataset completo a importar. & Funcional & Entrevista al Docente de Estadística - Sprint 03 & \alta{ALTO} \\
+                    \hline
+                        R57 & Permitir al usuario importar múltiples conjuntos de datos que correspondan a múltiples variables. & Funcional & Entrevista al Docente de Estadística - Sprint 03 & \media{MEDIO} \\
+                    \hline
+                        R59 & Permitir al usuario configurar aspectos básicos para la importación de datos, como número de datos máximo en la previsualización o el motor de importación de datos. & Funcional & Entrevista al Docente de Estadística - Sprint 03 & \baja{BAJO} \\
+                    \hline
+                        R60 & Brindarle al usuario una manera sencilla de seleccionar sus datos, como especificando los números de columnas a importar, o de forma similar a la selección de celdas en Excel (Ej.: C1:C100). & Funcional & Entrevista al Docente de Estadística - Sprint 03 & \alta{ALTO} \\
+                    \hline
+                        R63 & Evitar que el usuario importe solo datos vacíos o nulos. & Funcional & Entrevista al Docente de Estadística - Sprint 03 & \alta{ALTO} \\
+                    \hline
+                        R64 & Al detectar datos faltantes se debe preguntar al usuario que desea hacer con ellos, si eliminarlos o reemplazarlos con algún valor por defecto. & Funcional & Entrevista al Docente de Estadística - Sprint 03 & \media{MEDIO} \\
+                    \hline
+                        R66 & El usuario debe poder ingresar datos de múltiples variables de manera manual. & Funcional & Entrevista al Docente de Estadística - Sprint 03 & \baja{BAJO} \\
+                    \hline
+                        R71 & Validar que los datos estén en formato correcto antes de cualquier importación de una fuente externa, por ejemplo evitar importar datos numéricos como cadenas de texto, o fechas como números enteros. & Funcional & Entrevista al Docente de Estadística - Sprint 03 & \alta{ALTO} \\
+                    \hline
+                \end{longtable}
+
+            \newpage
+            
+            \subsubsection{Módulo Funcional 5: Creación de Gráficos}
+                
+                \begin{longtable}{C{0.04\textwidth} | L{0.44\linewidth} | C{0.1\linewidth} | C{0.2\linewidth} | C{0.1\linewidth}}
+                    \caption{Requisitos Módulo Funcional 5: Creación de Gráficos} \label{tab:table22} \\
+
+                    \hline
+                        \multicolumn{5}{c}{\textbf{Creación de Gráficos}} \\
+                    \hline
+                    \endfirsthead
+
+                    \hline
+                        \textbf{ID} & \textbf{Requisito} & \textbf{Tipo} & \textbf{Fuente / Sprint} & \textbf{Prioridad} \\
+                    \hline
+                    \endhead
+
+                        \textbf{ID} & \textbf{Requisito} & \textbf{Tipo} & \textbf{Fuente / Sprint} & \textbf{Prioridad} \\
+                    \hline
+                        R12 & Generación de gráficos para las frecuencias obtenidas según el tipo de variable (cualitativa o cuantitativa). & Funcional & Integrantes del Equipo - Sprint 01 & \media{MEDIO} \\
+                    \hline
+                        R13 & Permitir modificar el formato, DPI, etc. de un gráfico. & Funcional & Integrantes del Equipo - Sprint 01 & \baja{BAJO} \\
+                    \hline
+                        R14 & Permitir exportar los gráficos generados. & Funcional & Integrantes del Equipo - Sprint 01 & \media{MEDIO} \\
+                    \hline
+                        R23 & Permitir modificar aspectos estéticos de los gráficos generados, como color, estilo, etiquetas, precisión, etc. & Funcional & Integrantes del Equipo - Sprint 01 & \baja{BAJO} \\
+                    \hline
+                        R43 & Se debe mostrar al usuario un gráfico que muestre los intervalos de confianza. & Funcional & Integrantes del Equipo - Sprint 01 & \media{MEDIO} \\
+                    \hline
+                \end{longtable}
+
+            \newpage
+
+            \subsubsection{Módulo Funcional 6: Exportación de Resultados}
+
+                \begin{longtable}{C{0.04\textwidth} | L{0.44\linewidth} | C{0.1\linewidth} | C{0.2\linewidth} | C{0.1\linewidth}}
+                    \caption{Requisitos Módulo Funcional 6: Exportación de Resultados} \label{tab:table23} \\
+
+                    \hline
+                        \multicolumn{5}{c}{\textbf{Exportación de Resultados}} \\
+                    \hline
+                    \endfirsthead
+
+                    \hline
+                        \textbf{ID} & \textbf{Requisito} & \textbf{Tipo} & \textbf{Fuente / Sprint} & \textbf{Prioridad} \\
+                    \hline
+                    \endhead
+
+                        \textbf{ID} & \textbf{Requisito} & \textbf{Tipo} & \textbf{Fuente / Sprint} & \textbf{Prioridad} \\
+                    \hline
+                        R24 & Permitir exportar un documento con los resultados obtenidos. & Funcional & Integrantes del Equipo - Sprint 01 & \media{MEDIO} \\
+                    \hline
+                        R25 & Brindar al usuario algunos formatos estándar (siguiendo estructuras o convenciones) para el documento a exportar. & Funcional & Integrantes del Equipo - Sprint 01 & \baja{BAJO} \\
+                    \hline
+                        R26 & Permitir modificar aspectos básicos del documento como color de las tablas, fuente, tamaño de fuente, etc. & Funcional & Integrantes del Equipo - Sprint 01 & \baja{BAJO} \\
+                    \hline
+                        R27 & Permitir exportar el documento en formato .pdf, .docx o .xlsx. & Funcional & Integrantes del Equipo - Sprint 01 & \alta{ALTO} \\
+                    \hline
+                        R28 & Brindar un editor donde puedas añadir texto, modificar los títulos y labels del documento a exportar. & Funcional & Integrantes del Equipo - Sprint 01 & \media{MEDIO} \\
+                    \hline
+                        R29 & Brindar al usuario la posibilidad de añadir una portada al documento a exportar y permitirle modificar la información de dicha portada. & Funcional & Integrantes del Equipo - Sprint 01 & \baja{BAJO} \\
+                    \hline
+                        R30 & Permitir al usuario añadir una tabla de contenido o índice al documento a exportar. & Funcional & Integrantes del Equipo - Sprint 01 & \baja{BAJO} \\
+                    \hline
+                        R31 & Permitir al usuario elegir qué resultados se van a incluir en el documento exportado. & Funcional & Integrantes del Equipo - Sprint 01 & \media{MEDIO} \\
+                    \hline
+                        R32 & Brindar al usuario una opción para incluir gráficos al documento a exportar (como máximo 2). & Funcional & Integrantes del Equipo - Sprint 01 & \baja{BAJO} \\
+                    \hline
+                \end{longtable}
+
+            \newpage
+
+            \subsubsection{Módulo Funcional 7: Cálculo de Poblaciones}
+
+                \begin{longtable}{C{0.04\textwidth} | L{0.44\linewidth} | C{0.1\linewidth} | C{0.2\linewidth} | C{0.1\linewidth}}
+                    \caption{Requisitos Módulo Funcional 7: Cálculo de Poblaciones} \label{tab:table24} \\
+
+                    \hline
+                        \multicolumn{5}{c}{\textbf{Cálculo de Poblaciones}} \\
+                    \hline
+                    \endfirsthead
+
+                    \hline
+                        \textbf{ID} & \textbf{Requisito} & \textbf{Tipo} & \textbf{Fuente / Sprint} & \textbf{Prioridad} \\
+                    \hline
+                    \endhead
+
+                        \textbf{ID} & \textbf{Requisito} & \textbf{Tipo} & \textbf{Fuente / Sprint} & \textbf{Prioridad} \\
+                    \hline
+                        R34 & El programa debe proporcionar una opción para el cálculo de población por medio del M.A.S. (Muestreo Aleatorio Simple) & Funcional & Integrantes del Equipo - Sprint 01 & \media{MEDIO} \\
+                    \hline
+                        R35 & Ajustar el cálculo poblacional para muestras y poblaciones. & Funcional & Integrantes del Equipo - Sprint 01 & \baja{BAJO} \\
+                    \hline
+                        R36 & Ajustar el cálculo de poblaciones para variables cualitativas y cuantitativas. & Funcional & Integrantes del Equipo - Sprint 01 & \baja{BAJO} \\
+                    \hline
+                \end{longtable}
+
+        \newpage
+
+        \subsection{Módulos No Funcionales}
+
+            \subsubsection{Módulo No Funcional 1: Flexibilidad}
+
+                \begin{longtable}{C{0.04\textwidth} | L{0.44\linewidth} | C{0.1\linewidth} | C{0.2\linewidth} | C{0.1\linewidth}}
+                    \caption{Requisitos Módulo No Funcional 1: Flexibilidad} \label{tab:table25} \\
+
+                    \hline
+                        \multicolumn{5}{c}{\textbf{Flexibilidad}} \\
+                    \hline
+                    \endfirsthead
+
+                    \hline
+                        \textbf{ID} & \textbf{Requisito} & \textbf{Tipo} & \textbf{Fuente / Sprint} & \textbf{Prioridad} \\
+                    \hline
+                    \endhead
+
+                        \textbf{ID} & \textbf{Requisito} & \textbf{Tipo} & \textbf{Fuente / Sprint} & \textbf{Prioridad} \\
+                    \hline
+                        R01 & El sistema debe ser portable (versión de escritorio y web). & No Funcional & Integrantes del Equipo - Sprint 01 & \alta{ALTO} \\
+                    \hline
+
+                \end{longtable}
+
+            \newpage
+
+            \subsubsection{Módulo No Funcional 2: Eficiencia de Desempeño}
+
+                \begin{longtable}{C{0.04\textwidth} | L{0.44\linewidth} | C{0.1\linewidth} | C{0.2\linewidth} | C{0.1\linewidth}}
+                    \caption{Requisitos Módulo No Funcional 2: Eficiencia de Desempeño} \label{tab:table26} \\
+
+                    \hline
+                        \multicolumn{5}{c}{\textbf{Eficiencia de Desempeño}} \\
+                    \hline
+                    \endfirsthead
+
+                    \hline
+                        \textbf{ID} & \textbf{Requisito} & \textbf{Tipo} & \textbf{Fuente / Sprint} & \textbf{Prioridad} \\
+                    \hline
+                    \endhead
+
+                        \textbf{ID} & \textbf{Requisito} & \textbf{Tipo} & \textbf{Fuente / Sprint} & \textbf{Prioridad} \\
+                    \hline
+                        R20 & Procesamiento paralelo para las operaciones más complejas del sistema. & No Funcional & Integrantes del Equipo - Sprint 01 & \alta{ALTO} \\
+                    \hline
+                        R61 & La importación de datos de una fuente externa debe ser rápida. & No Funcional & Entrevista al Docente de Estadística - Sprint 03 & \alta{ALTO} \\
+                    \hline
+                        R62 & El cálculo de frecuencias, así como de otros resultados estadísticos, debe ser rápido. & No Funcional & Entrevista al Docente de Estadística - Sprint 03 & \alta{ALTO} \\
+                    \hline
+                        R68 & Manejo de grandes volúmenes de datos. & No Funcional & Entrevista al Docente de Estadística - Sprint 03 & \alta{ALTO} \\
+                    \hline
+                \end{longtable}
+
+            \newpage
+
+            \subsubsection{Módulo No Funcional 3: Capacidad de Interacción}
+
+                \begin{longtable}{C{0.04\textwidth} | L{0.44\linewidth} | C{0.1\linewidth} | C{0.2\linewidth} | C{0.1\linewidth}}
+                    \caption{Requisitos Módulo No Funcional 3: Capacidad de Interacción} \label{tab:table27} \\
+
+                    \hline
+                        \multicolumn{5}{c}{\textbf{Capacidad de Interacción}} \\
+                    \hline
+                    \endfirsthead
+
+                    \hline
+                        \textbf{ID} & \textbf{Requisito} & \textbf{Tipo} & \textbf{Fuente / Sprint} & \textbf{Prioridad} \\
+                    \hline
+                    \endhead
+
+                        \textbf{ID} & \textbf{Requisito} & \textbf{Tipo} & \textbf{Fuente / Sprint} & \textbf{Prioridad} \\
+                    \hline
+                        R19 & Implementar ventanas de carga o progreso en las operaciones más pesadas. & No Funcional & Integrantes del Equipo - Sprint 01 & \alta{ALTO} \\
+                    \hline
+                        R33 & Permitir al usuario modificar aspectos estéticos del programa, como aspecto, bordes, fuente, etc. & No Funcional & Integrantes del Equipo - Sprint 01 & \baja{BAJO} \\ 
+                    \hline
+                        R47 & Drag \& drop para variables. & No Funcional & Benchmarking - Sprint 02 & \baja{BAJO} \\ 
+                    \hline
+                        R48 & Modo oscuro / accesibilidad visual. & No Funcional & Benchmarking - Sprint 02 & \baja{BAJO} \\
+                    \hline
+                        R49 & Tooltips explicativos (educativos). & No Funcional & Benchmarking - Sprint 02 & \media{MEDIO} \\
+                    \hline
+                        R50 & Recomendación automática de pruebas estadísticas. & No Funcional & Benchmarking - Sprint 02 & \baja{BAJO} \\
+                    \hline
+                        R51 & Sistema de ayuda contextual. & No Funcional & Benchmarking - Sprint 02 & \baja{BAJO} \\ 
+                    \hline
+                        R52 & Accesibilidad para personas con discapacidad (WCAG). & No Funcional & Benchmarking - Sprint 02 & \media{MEDIO} \\ 
+                    \hline
+                        R53 & Soporte multilenguaje. & No Funcional & Benchmarking - Sprint 02 & \alta{ALTO} \\ 
+                    \hline
+                        R67 & Añadir un apartado de soporte y de reconocimiento a las diferentes personas que aporten al sistema. & No Funcional & Entrevista al Docente de Estadística - Sprint 03 & \baja{BAJO} \\ 
+                    \hline
+                \end{longtable}
+
+            \newpage
+
+            \subsubsection{Módulo No Funcional 4: Seguridad}
+
+                \begin{longtable}{C{0.04\textwidth} | L{0.44\linewidth} | C{0.1\linewidth} | C{0.2\linewidth} | C{0.1\linewidth}}
+                    \caption{Requisitos Módulo No Funcional 4: Seguridad} \label{tab:table28} \\
+
+                    \hline
+                        \multicolumn{5}{c}{\textbf{Seguridad}} \\
+                    \hline
+                    \endfirsthead
+
+                    \hline
+                        \textbf{ID} & \textbf{Requisito} & \textbf{Tipo} & \textbf{Fuente / Sprint} & \textbf{Prioridad} \\
+                    \hline
+                    \endhead
+
+                        \textbf{ID} & \textbf{Requisito} & \textbf{Tipo} & \textbf{Fuente / Sprint} & \textbf{Prioridad} \\
+                    \hline
+                        R16 & Añadir un Sistema de Logs para asegurar la integridad de las operaciones, donde se registren todas las acciones y errores del sistema. & No Funcional & Integrantes del Equipo - Sprint 01 & \baja{BAJO} \\
+                    \hline
+                \end{longtable}
+
+            \newpage
+
+            \subsubsection{Módulo No Funcional 5: Protección}
+
+                \begin{longtable}{C{0.04\textwidth} | L{0.44\linewidth} | C{0.1\linewidth} | C{0.2\linewidth} | C{0.1\linewidth}}
+                    \caption{Requisitos Módulo No Funcional 5: Protección} \label{tab:table29} \\
+
+                    \hline
+                        \multicolumn{5}{c}{\textbf{Protección}} \\
+                    \hline
+                    \endfirsthead
+
+                    \hline
+                        \textbf{ID} & \textbf{Requisito} & \textbf{Tipo} & \textbf{Fuente / Sprint} & \textbf{Prioridad} \\
+                    \hline
+                    \endhead
+
+                        \textbf{ID} & \textbf{Requisito} & \textbf{Tipo} & \textbf{Fuente / Sprint} & \textbf{Prioridad} \\
+                    \hline
+                        R17 & Detener la ejecución del programa si algún error grave ocurre. & No Funcional & Integrantes del Equipo - Sprint 01 & \alta{ALTO} \\
+                    \hline
+                        R18 & Mostrar excepciones de forma adecuada al usuario. & No Funcional & Integrantes del Equipo - Sprint 01 & \media{MEDIO} \\ 
+                    \hline
+                \end{longtable}
+
+\end{document}
