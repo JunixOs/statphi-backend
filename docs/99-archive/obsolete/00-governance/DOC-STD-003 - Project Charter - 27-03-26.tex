@@ -1,0 +1,599 @@
+\documentclass[10pt,a4paper]{article}
+
+% ================================ Paquetes escenciales y basicos ================================
+\usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{amssymb}
+\usepackage{graphicx}
+\usepackage[left=1.275cm , right=1.275cm , top=2.50cm , bottom=2.00cm]{geometry}
+% ================================ Paquetes escenciales y basicos ================================
+
+\usepackage{float}
+
+\usepackage{fontspec} % Para usar fuentes del sistema
+\setmainfont{Times New Roman} % Configura Times New Roman como fuente principal
+\setsansfont{Times New Roman} % Configura Times New Roman como fuente serif \textsf{}
+
+\usepackage{fancyhdr} % Para texto en encabezados de pagina
+\renewcommand{\headrulewidth}{0pt} % Modificamos el head
+\renewcommand{\footrulewidth}{0pt} % Modificamos el foot
+\renewcommand{\headrulewidth}{0.6mm}
+
+\usepackage{tocloft} % Para modificar la tabla de contenido
+\usepackage{etoolbox}
+\usepackage[hidelinks]{hyperref} % Para enlaces y referencias, y para evitar que se muestre un cuadro rojo en los enlaces
+\usepackage{cleveref} % Para referencias
+
+\usepackage{xcolor}
+\definecolor{azul}{rgb}{0.17 , 0.49 , 0.69} % Color para enlaces del TOC
+\definecolor{gris-box}{gray}{0.9} % Color basado en el gray, 0 mas negro, 1 mas blanco, color para la linea de encabezado
+
+% ================================ Modificar TOC ================================
+% Cambia el título
+\addto\captionsspanish{\renewcommand{\contentsname}{\small{Contenido}}}
+
+% Cambiar el color de las entradas de sección y subsección
+\renewcommand{\cftsecfont}{\color{azul}\small}       % sección
+\renewcommand{\cftsubsecfont}{\color{azul}\small}    % subsección
+\renewcommand{\cftsubsubsecfont}{\color{azul}\small}    % página subsubsección
+% Cambiar el color de los números de página
+\renewcommand{\cftsecpagefont}{\color{azul}\small}       % página sección
+\renewcommand{\cftsubsecpagefont}{\color{azul}\small}    % página subsección
+\renewcommand{\cftsubsubsecpagefont}{\color{azul}\small}    % página subsubsección
+
+% Ajusta el espaciado entre entradas
+\setlength{\cftbeforesecskip}{1pt}
+\setlength{\cftbeforesubsecskip}{1pt}
+\setlength{\cftbeforesubsubsecskip}{1pt}
+
+% Sangrías personalizadas
+\setlength{\cftsecindent}{0pt}        % Secciones sin sangría
+\setlength{\cftsubsecindent}{20pt}    % Subseciones con 20pt de sangría
+\setlength{\cftsubsubsecindent}{40pt} % Subsubsecciones con 40pt de sangría
+
+% Ajusta los puntos de relleno
+\renewcommand{\cftsecleader}{\cftdotfill{\cftdotsep}}
+\renewcommand{\cftsubsecleader}{\cftdotfill{\cftdotsep}}
+% Ajusta la separación de los puntos en la tabla de contenidos
+\renewcommand{\cftdotsep}{1}
+
+% Ajusta la sangría
+\setlength{\cftsecindent}{0pt}
+\setlength{\cftsubsecindent}{20pt}
+% ================================ Modificar TOC ================================
+
+\usepackage{multirow} % Para poder unir celdas en una tabla
+
+\renewcommand{\arraystretch}{1.4} % Ajustar el padding vertical en las celdas de las tablas
+
+\usepackage{caption} % Para configurar titulo y descripcion de tablas y figuras
+\captionsetup[table]{
+    labelfont=bf,        % "Tabla X" en negrita
+    textfont=normalfont, % Texto normal
+    justification=raggedright, % Alineado a la izquierda
+    singlelinecheck=false,      % Para que también las captions cortas se alineen a la izquierda
+    position=top,        % Coloca la caption arriba de la tabla
+    labelsep=newline % Añadir nueva lines entre Tavla X y caption
+}
+\addto\captionsspanish{\renewcommand{\tablename}{\textbf{Tabla}}} % cambia Cuadro -> Tabla cuanto uso "label" en una tabla
+
+\usepackage{tabularx} % Permite tablas mas estrticas y personalizables
+\usepackage{array} % Para alineacion de texto en celdas de una tabla
+% ================================ Columnas Personalizadas ================================
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}m{#1}} % Alineacion Izquierda (al usar m{} en lugar de p{} le digo que centre tambien verticalmente)
+\newcolumntype{C}[1]{>{\centering\arraybackslash}m{#1}} % Alineacion Centro
+\newcolumntype{R}[1]{>{\raggedleft\arraybackslash}m{#1}} % Alineacion Derecha
+
+\newcolumntype{Y}{>{\centering\arraybackslash}X} % Alineacion Centrada Flexible
+\newcolumntype{V}[1]{>{\centering\arraybackslash}m{#1}} % Alineacion vertical
+% ================================ Columnas Personalizadas ================================
+
+\usepackage{setspace} % Para controlar el interlineado del texto
+
+\usepackage{titlesec} % Para modificar los titulos
+\titleformat*{\subsection}{\bfseries} % Texto de seccion unicamente en negrita
+\titleformat*{\subsubsection}{\bfseries\itshape} % Texto de subseccion en negrita e italic
+
+\setlength{\tabcolsep}{6pt} % (opcional) reduce padding horizontal
+
+\usepackage{longtable} % Para tablas que se extienden por mas de una pagina
+
+\usepackage{tikz}
+
+% Colores para prioridades de requisitos
+\definecolor{prioridadAlta}{RGB}{192,0,0}     % rojo fuerte
+\definecolor{prioridadMedia}{RGB}{230,120,0}  % naranja
+\definecolor{prioridadBaja}{RGB}{0,128,0}     % verde
+
+% Comandos personalizados para prioridades de requisitos
+\newcommand{\alta}[1]{\textcolor{prioridadAlta}{\textbf{#1}}}
+\newcommand{\media}[1]{\textcolor{prioridadMedia}{\textbf{#1}}}
+\newcommand{\baja}[1]{\textcolor{prioridadBaja}{#1}}
+
+\begin{document}
+
+    \onehalfspacing % Interlineado 1.5 a todo el texto del documento
+    \pagenumbering{gobble} % Desactivar numeracion de portada e indice
+
+    \fancyhead{}
+    \fancyfoot{}
+
+    % Portada del documento
+    \begin{figure}[H]
+        \raggedright
+        \begin{tikzpicture}
+            % Barras verticales a la izquierda
+            \draw[black, line width=2pt] (0.55 , 3.3) -- (0.55 , -19);
+            \draw[black, line width=2pt] (1.05 , 3) -- (1.05 , -18.7);
+
+            % Logo
+            \node at (0.8 , 4.5) {\includegraphics[height=2cm , width=2cm , keepaspectratio]{../../global-resources/icon.png}};
+
+            % Barras horizontales en la perte superior
+            \draw[black, line width=2pt] (2.1 , 4.75) -- (18 , 4.75);
+            \draw[black, line width=2pt] (2.4 , 4.25) -- (17.7 , 4.25);
+
+            %\draw[gris-box , fill=gris-box] (2.6 , 2) rectangle (17.5 , 3); % Cuadrado para testear posicion del titulo
+
+            % Titulo del documento
+            \node at (10 , 2.45) {\textrm{\textbf{\Large Project Charter}}};
+            
+            % Linea que separa el titulo de la informacion del documento
+            \draw[black, line width=1pt] (2.6 , 2) -- (17.5 , 2);
+            
+            %\draw[gris-box , fill=red] (2.6 , -0.5) rectangle (17.5 , 2); % Cuadrado para testear la posicion de la informacion del documento
+            
+            % Para poder insertar texto dentro de un "node"
+            % align=left --> que el texto se justifique a la derecha
+            % text width=14.7cm --> Ancho que ocupara el texto, evita que el texto se desborde o quede siempre centrado 
+            \node at (10 , 0.75) [align=left, text width=14.7cm] {% 
+                \small \textbf{Nombre del Proyecto:} StatPhi \\[0.1cm]
+                \small \textbf{Autor:} Ordoñez Silva, Yonel Jr. \\[0.1cm]
+                \small \textbf{Versión:} 1.0
+            };
+            
+            % Linea que separa la informacion del documento del TOC
+            \draw[black, line width=0.8pt] (2.6 , -0.5) -- (17.5 , -0.5);
+            
+            %\draw[gris-box , fill=gris-box] (2.6 , -10) rectangle (17.5 , -1); % Cuadrado para testear la posicion del TOC
+            
+            \node at (10 , -5) [align=left, text width=14.7cm] {%
+                \tableofcontents
+            };
+
+            % Linea que separa el TOC de la seccion de Aprobacion
+            \draw[black, line width=0.8pt] (2.6 , -10) -- (17.5 , -10);
+
+            %\draw[gris-box , fill=gris-box] (2.6 , -11.5) rectangle (17.5 , -10.5); % Cuadrado para testear la posicion del texto "Aprobación"
+            \node at (10 , -11) [align=center, text width=14.7cm] {\textsf{\textbf{Aprobación}}};
+
+            %\draw[gris-box , fill=gris-box] (2.6 , -16.2) rectangle (7.566 , -15.5); % Cuadrado para testear la posicion de la firma de Persona1
+            % Firma de Aprobacion Persona1
+            \draw[black , line width=1pt, dashed] (2.8 , -15.3) -- (7.366 , -15.3);
+            \node at (5.083 , -15.85) [align=center, text width=4.7cm] {%Asegurate de que el ancho no sea tan grande
+                \footnotesize \textrm{\textsf{\textbf{Ordoñez Silva, Yonel Jr.}}} \\
+                \footnotesize \textrm{\textsf{\textit{Jefe del Proyecto}}}
+            };
+
+            %\draw[gris-box , fill=red] (7.566 , -16.2) rectangle (12.532 , -15.5); % Cuadrado para testear la posicion de la firma de Persona2
+            % Firma de Aprobacion Persona2
+            \draw[black , line width=1pt, dashed] (7.766 , -15.3) -- (12.332 , -15.3);
+            \node at (10.049 , -15.85) [align=center, text width=4.7cm] {%Asegurate de que el ancho no sea tan grande
+                \footnotesize \textrm{\textsf{\textbf{Bremudez Pino, Wilmer Julio}}} \\
+                \footnotesize \textrm{\textsf{\textit{Cliente / Asesor}}}
+            };
+
+            %\draw[gris-box , fill=blue] (12.532 , -16.2) rectangle (17.5 , -15.5); % Cuadrado para testear la posicion de la firma de Persona3
+            % Firma de Aprobacion Persona3
+            \draw[black , line width=1pt, dashed] (12.732 , -15.3) -- (17.3 , -15.3);
+            \node at (15.016 , -15.85) [align=center, text width=4.7cm] {%Asegurate de que el ancho no sea tan grande
+                \footnotesize \textrm{\textsf{\textbf{Tarazona Benancio, Paul Marco}}} \\
+                \footnotesize \textrm{\textsf{\textit{Cliente / Asesor}}}
+            };
+
+            %\draw[gris-box , fill=orange] (2.6 , -18.7) rectangle (17.5 , -16.7); % Cuadrado para testear la posicion de la fecha y ubicacion
+
+            % Ubicacion y fecha
+            \node at (10 , -17.7) [align=center, text width=14.7cm] {
+                \textsf{\textbf{\footnotesize Tingo María - Perú \\
+                \footnotesize marzo - 2026}}
+            };
+
+        \end{tikzpicture}
+    \end{figure}
+
+    \newpage
+    \listoftables
+    \newpage
+
+    \noindent
+    {\Large \textrm{\textbf{Información General}}}
+
+        \begin{table}[H]
+            \raggedright
+            \caption{Información General}
+            \label{tab:table-general-info}
+            \begin{tabular}{c|l}
+                \hline
+                    \begin{minipage}{0.3\linewidth}
+                        \textbf{Jefe de Proyecto}
+                    \end{minipage} & \begin{minipage}{0.7\linewidth}
+                        Ordoñez Silva, Yonel Jr.
+                    \end{minipage} \\
+                \hline
+                    \begin{minipage}{0.3\linewidth}
+                        \textbf{Proyecto}
+                    \end{minipage} & \begin{minipage}{0.7\linewidth}
+                        StatPhi
+                    \end{minipage} \\
+                \hline
+                    \begin{minipage}{0.3\linewidth}
+                        \textbf{Especialidad}
+                    \end{minipage} & \begin{minipage}{0.7\linewidth}
+                        Especialidad de Ciencias Exactas
+                    \end{minipage} \\
+                \hline
+            \end{tabular}
+            
+        \end{table}
+
+    \noindent
+    {\Large \textrm{\textbf{Historial de Revisiones}}}
+
+        \begin{table}[H]
+            \raggedright
+            \caption{Historial de Revisiones}
+            \label{tab:table-revision-history}
+            \begin{tabular}{c|c|c|l}
+                \hline
+                    \begin{minipage}{0.1\linewidth}
+                        \textbf{Versión}
+                    \end{minipage} & \begin{minipage}{0.1\linewidth}
+                        \textbf{Fecha}
+                    \end{minipage} & \begin{minipage}{0.2\linewidth}
+                        \textbf{Autor}
+                    \end{minipage} & \begin{minipage}{0.551\linewidth}
+                        \textbf{Descripción}
+                    \end{minipage} \\
+                \hline
+                    \begin{minipage}{0.1\linewidth}
+                        1.0
+                    \end{minipage} & \begin{minipage}{0.1\linewidth}
+                        28/03/2026
+                    \end{minipage} & \begin{minipage}{0.2\linewidth}
+                        Integrantes del Proyecto
+                    \end{minipage} & \begin{minipage}{0.551\linewidth}
+                        Redacción de la primera versión del Project Charter
+                    \end{minipage} \\
+                \hline
+                    \begin{minipage}{0.1\linewidth}
+                        
+                    \end{minipage} & \begin{minipage}{0.1\linewidth}
+                        
+                    \end{minipage} & \begin{minipage}{0.2\linewidth}
+                        
+                    \end{minipage} & \begin{minipage}{0.551\linewidth}
+
+                    \end{minipage} \\
+                \hline
+                    \begin{minipage}{0.1\linewidth}
+                        
+                    \end{minipage} & \begin{minipage}{0.1\linewidth}
+                        
+                    \end{minipage} & \begin{minipage}{0.2\linewidth}
+                        
+                    \end{minipage} & \begin{minipage}{0.551\linewidth}
+
+                    \end{minipage} \\
+                \hline
+            \end{tabular}
+        \end{table}
+
+    \newpage
+
+    \pagestyle{fancy}
+    \pagenumbering{arabic} % Activar numeracion de nuevo
+    \setcounter{page}{1} % Activar para que comienze en 1
+    \fancyfoot[R]{ }
+
+    % Numero de Página en Pie de Pagina, en el centro
+    \fancyfoot[C]{\thepage}
+    % Texto en Encabezado de Página, izquierda y derecha
+    \lhead[]{\textsf{\textit{Junior Ordoñez}}}
+    \rhead[]{\textsf{\textit{Project Charter v1.0}}}
+
+    \section{Resumen Ejecutivo}
+        
+        Este proyecto tiene como objetivo diseñar y desarrollar un sistema de cálculo estadístico, orientado a mejorar los tiempos de cálculo de medidas estadísticas para docentes e investigadores, y a servir como ayuda para estudiantes que estén aprendiendo sobre estadística. Se implementará con un enfoque ágil (\textit{Scrum}), priorizando entregas iterativas, adaptabilidad a cambios y alineación a los Objetivos de Desarrollo Sostenible (ODS 4). La solución incluirá funcionalidades clave como cálculo de frecuencias, de medidas de resumen, de pruebas de hipótesis, cálculo de poblaciones, importación de datos y exportación de resultados. Estará disponible como aplicación web y de escritorio, promoviendo la inclusión digital.
+
+    \newpage
+    
+    \section{Marco Teórico}
+    
+        El sistema de cálculo estadístico (\textit{StatPhi}) se fundamenta en cuatro pilares conceptuales: la educación, la simplicidad, las metodologías ágiles de desarrollo de software y la promoción del desarrollo sostenible.
+
+        \begin{itemize}
+            \item \textbf{Educación:} 
+            \item \textbf{Simplicidad:} Este proyecto busca ofrecer una forma muy sencilla de calcular medidas estadísticas, sin tener que lidiar con interfaces o instrucciones complicadas.
+            \item \textbf{Scrum y Metodologías Ágiles:} El proyecto se desarrolla bajo el marco de trabajo \textit{Scrum}, que permite iterar, ajustar y validar funcionalidades con base en retroalimentación frecuente. Esto facilita la construcción de un producto centrado en el usuario, eficiente y alineado con necesidades reales, lo cual es crucial en iniciativas con enfoque social.
+            \item \textbf{Objetivos de Desarrollo Sostenible (ODS):} Este proyecto contribuye principalmente al ODS 4 (Educación), mediante la promoción de herramientas que facilitan el entendimiento de la estadística y el análisis estadístico de datos.
+        \end{itemize}
+
+    \newpage
+    
+    \section{Planteamiento del Problema}
+
+        A continuación, se detallará el problema o necesidad que se busca abordar mediante el presente proyecto: Muchos estudiantes, docentes e investigadores enfrentan dificultades a la hora de aprender estadística o de aplicar un cálculo estadístico a sus datos, la falta de herramientas accesibles y sencillas contribuye a esta problemática.
+
+        \begin{table}[H]
+            \raggedright
+            \caption{Identificación de Problemas y sus Causas}
+            \label{tab:table-idtf-problemas-causas}
+            \begin{tabularx}{\textwidth}{C{0.5\textwidth} | C{0.45\textwidth}}
+                \hline
+                    \textbf{Problema} & \textbf{Causa} \\
+                \hline
+                    Dificultad para aprender sobre estadística. & Falta de herramientas unificadas que sirvan para aprender estadística. \\
+                \hline
+                    Dificultad para evaluar datos al estudiar o investigar. & Falta de herramientas adecuadas. \\
+                \hline
+                    Cálculo estadístico a mano o con herramientas no aptas que toma mucho tiempo. & Desconocimiento de herramientas adecuadas que aceleren el proceso. \\
+                \hline
+                    Desinterés o dificultad para utilizar herramientas digitales existentes. & Herramientas poco adaptadas al contexto sociocultural del usuario. \\
+                \hline
+            \end{tabularx}
+        \end{table}
+
+        \subsection{Objetivos}
+            \noindent
+            {\textit{\textsf{\textbf{Objetivo General:}}}} Desarrollar un sistema multiplataforma que facilite el aprendizaje y el cálculo estadístico, con enfoque en accesibilidad y usabilidad.
+            
+            \noindent
+            {\textit{\textsf{\textbf{Objetivos Específicos}}}}
+    
+                \begin{itemize}
+                    \item \textbf{OE1:} Desarrollar un sistema multiplataforma aprobado por el cliente mediante Acta de Conformidad.
+                    \item \textbf{OE2:} Diseñar e implementar un sistema intuitivo con funcionalidades clave para el aprendizaje y cálculo estadístico.
+                    \item \textbf{OE3:} Desplegar el sistema en un entorno accesible que permita su uso desde dispositivo móviles y PC's, priorizando la usabilidad.
+                \end{itemize}
+    
+    \newpage
+    
+    \section{Indicadores de Éxito}
+    
+        \begin{table}[H]
+            \raggedright
+            \caption{Indicadores de Éxito}
+            \label{tab:table-success-indicators}
+            \begin{tabularx}{\textwidth}{C{0.2\textwidth} | L{0.8\textwidth}}
+                \hline
+                    \textbf{OE1} & Documento de requisitos validado por usuarios y stakeholders. \\
+                \hline
+                    \textbf{OE2} & Prototipo funcional del sistema aprobado por cliente y usuarios mediante acta de conformidad. \\
+                \hline
+                    \textbf{OE3} & Sistema desplegado en hosting accesible, validado mediante pruebas piloto con usuarios reales. \\
+                \hline
+            \end{tabularx}
+        \end{table}
+
+    \newpage
+    
+    \section{Alcance del Proyecto}
+    
+        Este proyecto tiene como objetivo desarrollar un sistema cálculo estadístico orientado a estudiantes, docentes e investigadores, con el fin de mejorar la educación y los tiempos de cálculo de estadísticas. Para ello, se implementará una aplicación web y de escritorio que permitirá a los usuarios ingresar sus datos y obtener los resultados estadísticos de forma rápida y sencilla, además de que podrás ver los conceptos detrás de cada cálculo realizado.
+        
+        El sistema permitirá a los usuarios ingresar sus datos, calcular sus medidas estadísticas, exportar sus resultados y generar gráficos que representen visualmente los resultados obtenidos. Adicionalmente, se incluirá un módulo de educación, la cual servirá para ayudar a los usuarios a entender que se está calculando y como interpretar los resultados obtenidos, brindando así orientación educativa para mejorar su conocimiento sobre la estadística.
+        
+        La aplicación web estará diseñada con una interfaz adaptable (responsive), lo que garantiza su correcta visualización y funcionamiento tanto en computadoras como en dispositivos móviles. Por otro lado, la aplicación de escritorio estará diseñada de manera similar a la aplicación web, con la diferencia de que estará orientada a usuarios más avanzados que requieran mayor potencia de cálculo y rapidez.
+
+        El desarrollo abarcará tanto el diseño de la interfaz como la implementación del backend. También se contempla una capacitación básica a los usuarios para facilitar el uso inicial del sistema.
+
+    \newpage
+    
+    \section{Suposiciones y Restricciones}
+
+        \subsection{Suposiciones}
+
+            \begin{table}[H]
+                \raggedright
+                \caption{Suposiciones}
+                \label{tab:table-suposiciones}
+                \begin{tabularx}{\textwidth}{L{0.3\textwidth} | L{0.65\textwidth}}
+                    \hline
+                        \textbf{Suposición} & \textbf{Descripción} \\
+                    \hline
+                        Se cuenta con el hardware y software requerido para el proyecto & Se contará con acceso a PC's, conexión estable a internet y dispositivos móviles para pruebas. \\
+                    \hline
+                        Apoyo institucional & Se contará con el respaldo de una organización aliada para el acceso a usuarios reales. \\
+                    \hline
+                        La conexión wifi es estable y no restringe la funcionalidad del software & Debido a la naturaleza del software en su versión web, es necesario que la conectividad a Internet sea rápida y estable, de modo que no interfiera con el flujo normal del aplicativo a desarrollar. \\
+                    \hline
+                \end{tabularx}
+            \end{table}
+
+        \subsection{Restricciones}
+            
+            \begin{table}[H]
+                \raggedright
+                \caption{Restricciones}
+                \label{tab:table-restricciones}
+                \begin{tabularx}{\textwidth}{L{0.3\textwidth} | L{0.65\textwidth}}
+                    \hline
+                        \textbf{Restricción} & \textbf{Descripción} \\
+                    \hline
+                        Tiempo de Desarrollo & El sistema deberá desarrollarse dentro de un tiempo de 4 meses. \\
+                    \hline
+                        Presupuesto Limitado & No se dispone de financiamiento para software comercial adicional; se usará software libre. \\
+                    \hline
+                        Alcance Técnico & El sistema solo estará disponible en español e inglés, además de que estará enfocado a usuarios que se ubiquen en regiones donde hablen estas lenguas. \\
+                    \hline
+                \end{tabularx}
+            \end{table}
+
+    \newpage
+    
+    \section{Impacto en la Organización}
+    
+        El sistema beneficiará a los usuarios al ofrecerles una herramienta práctica y gratuita para analizar estadisticamente sus datos. Asimismo, fortalece el compromiso de la universidad con el ODS 4 (Educación de Calidad), además de posicionar a la institución como promotora de la innovación con impacto.
+
+    \newpage
+    
+    \section{Organización del Proyecto}
+        
+        \subsection{Equipo del Proyecto}
+
+            \begin{table}[H]
+                \raggedright
+                \caption{Equipo del Proyecto}
+                \label{tab:table-equipo-del-proyecto}
+                \begin{tabularx}{\textwidth}{C{0.2\textwidth} | C{0.3\textwidth} | L{0.45\textwidth}}
+                    \hline
+                        \textbf{Rol} & \textbf{Miembro} & \textbf{Responsabilidades} \\
+                    \hline
+                        \textbf{Profesor Gerente} & Bremudez Pino, Wilmer Julio & Asesorar y dar seguimiento al avance del proyecto. \\
+                    \hline
+                        \textbf{Jefe del Proyecto} & Ordoñez Silva, Yonel Jr. & Gestión del alcance, cronograma y relación con stakeholders. \\
+                    \hline
+                        \textbf{Desarrollador} & Integrantes del Equipo & Codificación y pruebas del sistema. \\
+                    \hline
+                        \textbf{Analista de Requisitos} & Integrantes del Equipo & Entrevistas, encuestas, análisis y validación de requerimientos. \\
+                    \hline
+                        \textbf{Diseñador UI/UX} & Integrantes del Equipo & Prototipos de interfaz y pruebas de usabilidad. \\
+                    \hline
+                        \textbf{QA Tester} & Integrantes del Equipo & Verificación funcional y validación con usuarios. \\
+                    \hline
+                \end{tabularx}
+            \end{table}
+
+        \subsection{Stakeholders y Usuarios}
+
+            \begin{table}[H]
+                \raggedright
+                \caption{Stakeholders y Usuarios}
+                \label{tab:table-stakeholders-usuarios}
+                \begin{tabularx}{\textwidth}{C{0.4\textwidth} | C{0.2\textwidth} | C{0.35\textwidth}}
+                    \hline
+                        \textbf{Stakeholder / Usuario} & \textbf{Necesidades} & \textbf{Entregables} \\
+                    \hline
+                        Población estudiantil de la UNAS & Aprendizaje de estadística y cálculo sencillo y rapido. & Aplicación web y de escritorio \\
+                    \hline
+                        Poblacion docente del Departamento de Ciencias Exactas de la UNAS & Cálculo estadistico rapido y a gran escala. & Aplicación web \\
+                    \hline
+                        Estudiantes y/o docentes investigadores & Cálculo estadistico rapido y a gran escala. & Aplicación web \\
+                    \hline
+                \end{tabularx}
+            \end{table}
+
+        \subsection{Recursos Requeridos}
+
+            \begin{table}[H]
+                \raggedright
+                \caption{Recursos Requeridos}
+                \label{tab:table-recursos-requeridos}
+                \begin{tabularx}{\textwidth}{C{0.2\textwidth} | C{0.18\textwidth} | L{0.55\textwidth}}
+                    \hline
+                        \textbf{Tipo de Recurso} & \textbf{Recurso} & \textbf{Descripción} \\
+                    \hline
+                        \multirow{2}{*}{\vspace*{-0.08cm}\textbf{Hardware}} & \textbf{Laptops} & Se usará la laptop y computadora de escritorio del desarrollador. \\
+                    \cline{2-3}
+                         & \textbf{Teléfonos Móviles} & Para pruebas de la aplicación en dispositivos móviles (iOS y/0 Android). \\
+                    \hline
+                        \multirow{6}{*}{\vspace*{-1.7cm}\textbf{Software}} & \textbf{Sistema Operativo} & Windows 10/11 para mayor compatibilidad. \\
+                    \cline{2-3}
+                         & \textbf{Entorno de Desarrollo Integrado (IDE)} & Visual Studio Code \\
+                    \cline{2-3}
+                         & \textbf{Lenguaje de Programación} & Python y Typescript \\
+                    \cline{2-3}
+                         & \textbf{Framework} & Flet y Node.js \\
+                    \cline{2-3}
+                         & \textbf{Librerias de Python} & Librerias específicas según las funcionalidades del proyecto. \\
+                    \cline{2-3}
+                         & \textbf{Herramientas de Control de Versiones} & GitHub \\
+                    \hline
+                        \multirow{5}{*}{\vspace*{-1.2cm}\textbf{Otros}} & \textbf{Acceso a Internet} & Conexión a internet estable para la descarga de software, acceso a documentación y comunicación entre los miembros del equipo. \\
+                    \cline{2-3}
+                         & \textbf{Licencias} & Licencias de software propietario (si es necesario, aunque se priorizará el uso de software gratuito, libre y/o de código abierto). \\
+                    \cline{2-3}
+                         & \textbf{Herramientas de Comunicación} & WhatsApp, Outlook, Teams, Discord o similar para la comunicación y coordinación del equipo. \\
+                    \cline{2-3}
+                         & \textbf{Energía Eléctrica} & Suministro eléctrico confiable para el uso de las laptops y dispositivos. \\
+                    \cline{2-3}
+                         & \textbf{Hosting} & Servidor para alojar el proyecto (Puede ser de carácter gratuito, otorgado por la universidad o de paga, según las necesidades). \\
+                    \hline
+                \end{tabularx}
+            \end{table}
+
+        \subsection{Fases e Hitos del Proyecto}
+
+            \begin{table}[H]
+                \raggedright
+                \caption{Fases e Hitos del Proyecto}
+                \label{tab:table-fases-hitos}
+                \begin{tabularx}{\textwidth}{C{0.2\textwidth} | C{0.1\textwidth} | L{0.5\textwidth} | C{0.1\textwidth}}
+                    \hline
+                        \textbf{Fase} & \textbf{Fecha Estimada} & \textbf{Entregables} & \textbf{Prioridad} \\
+                    \hline
+                        \textbf{Levantamiento de requerimientos} &  & Documento de requisitos & \alta{ALTA} \\
+                    \hline
+                        \textbf{Diseño del sistema} &  & Prototipos en Figma, arquitectura y diseño de sistema & \alta{ALTA} \\
+                    \hline
+                        \textbf{Desarrollo MVP} &  & Versión funcional con cálculo de frecuencias, medidas de resumen y funcion educativa. & \alta{ALTA} \\
+                    \hline
+                        \textbf{Pruebas Piloto} &  & Feedback de usuarios reales & \alta{ALTA} \\
+                    \hline
+                        \textbf{Entrega Final y Despliegue} &  & Sistema operativo con guía de uso y capacitación & \alta{ALTA} \\
+                    \hline
+                \end{tabularx}
+            \end{table}
+
+            \newpage
+
+        \subsection{Enfoques del Trabajo}
+
+            \begin{itemize}
+                \item \textbf{Tecnologías}: Python, Typescript
+                \item \textbf{Metodología}: Scrum, con sprints de 1 semana.
+                \item \textbf{Control de Versiones}: GitHub.
+                \item \textbf{Herramientas de Diseño}: Figma, Canva.
+                \item \textbf{Comunicación}: Discord, Teams o WhatsApp según conveniencia.
+            \end{itemize}
+
+            Por otro lado, se hará uso de la metodología \textit{Scrum}. \textit{Scrum} se caracteriza por las entregas parciales y regulares del proyecto final que se priorizan por el beneficio que le aporta al receptor del proyecto. Se hace uso de esta metodología debido a que se trabajará sobre un entorno complejo con requisitos cambiantes y en donde se necesita obtener resultados prontos. Además, se establecerán periodos de entregas (\textit{Sprint's}) que finalizarán en hitos establecidos en el presente documento.
+
+        \subsection{Riesgos y Mitigación}
+
+        \begin{table}[H]
+            \raggedright
+            \caption{Riesgos y Mitigación}
+            \label{tab:table-riesgos-mitigacion}
+            \begin{tabularx}{\textwidth}{C{0.05\textwidth} | C{0.2\textwidth} | C{0.15\textwidth} | C{0.1\textwidth} | L{0.38\textwidth}}
+                \hline
+                    \textbf{N.º} & \textbf{Riesgo} & \textbf{Probabilidad} & \textbf{Impacto} & \textbf{Mitigación} \\
+                \hline
+                    1 & Baja participación de usuarios & \media{MEDIA} & \alta{ALTA} & Incentivar a la participación con beneficios simbólicos y alianzas estratégicas con actores clave para motivar el uso. (p. ej., con docentes o instituciones). \\
+                \hline
+                    2 & Retrasos en entregas técnicas & \media{MEDIA} & \alta{ALTA} & Monitorear el backlog regularmente, mantener reuniones de avance (Daily Sprint) y ajustar la planificación de ser necesario. \\
+                \hline
+                    3 & Falta de conocimiento en tecnologías específicas & \alta{ALTA} & \alta{ALTA} & Programar capacitaciones internas, asignar tareas según especialidad y utilizar un stack tecnológico ya conocido. \\
+                \hline
+                    4 & Problemas de incompatibilidad de hardware o software & \media{MEDIA} & \media{MEDIA} & Desarrollo y despliegue en Docker para minimizar incompatibilidades con paquetes, dependencias, librerias o entornos de ejecución. \\
+                \hline
+            \end{tabularx}
+        \end{table}
+
+    \newpage
+    
+    \section{Glosario}
+
+        \begin{itemize}
+            \item \textbf{Iteración:} Bloques temporales cortos y fijas que proporcione un resultado completo y un incremento del proyecto final.
+            \item \textbf{Backlog:} Lista priorizada de tareas y requerimientos en Scrum.
+            \item \textbf{MVP:} Producto mínimo viable.
+            \item \textbf{Scrum:} Metodología ágil empleada para el desarrollo de un software que se caracteriza por la entrega parcial del proyecto final en cada iteración.
+            \item \textbf{Sprint:} Iteración de duración específica que forma parte del desarrollo en la metodología \textit{Scrum}.
+            \item \textbf{Stakeholder:} Grupo o individuo que se ve afectado de manera positiva o negativa por el desarrollado del proyecto.
+        \end{itemize}
+
+\end{document}
