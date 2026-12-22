@@ -1,0 +1,717 @@
+\documentclass[10pt,a4paper]{article}
+
+% ================================ Paquetes escenciales y basicos ================================
+\usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{amssymb}
+\usepackage{graphicx}
+\usepackage[left=1.275cm , right=1.275cm , top=2.50cm , bottom=2.00cm]{geometry}
+% ================================ Paquetes escenciales y basicos ================================
+
+\usepackage{float}
+
+\usepackage{fontspec} % Para usar fuentes del sistema
+\setmainfont{Times New Roman} % Configura Times New Roman como fuente principal
+\setsansfont{Times New Roman} % Configura Times New Roman como fuente serif \textsf{}
+
+\usepackage{fancyhdr} % Para texto en encabezados de pagina
+\renewcommand{\headrulewidth}{0pt} % Modificamos el head
+\renewcommand{\footrulewidth}{0pt} % Modificamos el foot
+\renewcommand{\headrulewidth}{0.6mm}
+
+\usepackage{tocloft} % Para modificar la tabla de contenido
+\usepackage{etoolbox}
+\usepackage[hidelinks]{hyperref} % Para enlaces y referencias, y para evitar que se muestre un cuadro rojo en los enlaces
+\usepackage{cleveref} % Para referencias
+
+% ================================ Modificar TOC ================================
+% Cambia el título
+\addto\captionsspanish{\renewcommand{\contentsname}{\small{Contenido}}}
+
+% Cambiar el color de las entradas de sección y subsección
+\renewcommand{\cftsecfont}{\color{textColor01}\small}       % sección
+\renewcommand{\cftsubsecfont}{\color{textColor02}\small}    % subsección
+\renewcommand{\cftsubsubsecfont}{\color{textColor02}\small}    % página subsubsección
+% Cambiar el color de los números de página
+\renewcommand{\cftsecpagefont}{\color{textColor01}\small}       % página sección
+\renewcommand{\cftsubsecpagefont}{\color{textColor02}\small}    % página subsección
+\renewcommand{\cftsubsubsecpagefont}{\color{textColor02}\small}    % página subsubsección
+
+% Ajusta el espaciado entre entradas
+\setlength{\cftbeforesecskip}{1pt}
+\setlength{\cftbeforesubsecskip}{1pt}
+\setlength{\cftbeforesubsubsecskip}{1pt}
+
+% Sangrías personalizadas
+\setlength{\cftsecindent}{0pt}        % Secciones sin sangría
+\setlength{\cftsubsecindent}{20pt}    % Subseciones con 20pt de sangría
+\setlength{\cftsubsubsecindent}{40pt} % Subsubsecciones con 40pt de sangría
+
+% Ajusta los puntos de relleno
+\renewcommand{\cftsecleader}{\cftdotfill{\cftdotsep}}
+\renewcommand{\cftsubsecleader}{\cftdotfill{\cftdotsep}}
+% Ajusta la separación de los puntos en la tabla de contenidos
+\renewcommand{\cftdotsep}{1}
+
+% Ajusta la sangría
+\setlength{\cftsecindent}{0pt}
+\setlength{\cftsubsecindent}{20pt}
+% ================================ Modificar TOC ================================
+
+\usepackage{multirow} % Para poder unir celdas en una tabla
+
+\renewcommand{\arraystretch}{1.4} % Ajustar el padding vertical en las celdas de las tablas
+
+\usepackage{caption} % Para configurar titulo y descripcion de tablas y figuras
+\captionsetup[table]{
+    labelfont=bf,        % "Tabla X" en negrita
+    textfont=normalfont, % Texto normal
+    justification=raggedright, % Alineado a la izquierda
+    singlelinecheck=false,      % Para que también las captions cortas se alineen a la izquierda
+    position=top,        % Coloca la caption arriba de la tabla
+    labelsep=newline % Añadir nueva lines entre Tavla X y caption
+}
+\addto\captionsspanish{\renewcommand{\tablename}{\textbf{Tabla}}} % cambia Cuadro -> Tabla cuanto uso "label" en una tabla
+
+\usepackage{tabularx} % Permite tablas mas estrticas y personalizables
+\usepackage{array} % Para alineacion de texto en celdas de una tabla
+% ================================ Columnas Personalizadas ================================
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}m{#1}} % Alineacion Izquierda (al usar m{} en lugar de p{} le digo que centre tambien verticalmente)
+\newcolumntype{C}[1]{>{\centering\arraybackslash}m{#1}} % Alineacion Centro
+\newcolumntype{R}[1]{>{\raggedleft\arraybackslash}m{#1}} % Alineacion Derecha
+
+\renewcommand\tabularxcolumn[1]{m{#1}} % redefinir X usando m{} internamente para centrado vertical
+\newcolumntype{Y}{>{\centering\arraybackslash}X} % Alineacion Centrada Flexible
+\newcolumntype{V}[1]{>{\centering\arraybackslash}m{#1}} % Alineacion vertical
+% ================================ Columnas Personalizadas ================================
+
+\usepackage{setspace} % Para controlar el interlineado del texto
+
+\usepackage{xcolor}
+\definecolor{azul}{rgb}{0.17 , 0.49 , 0.69}
+\definecolor{gris-box}{gray}{0.9} % Color basado en el gray, 0 mas negro, 1 mas blanco, color para la linea de encabezado
+\definecolor{tblHeaderMain01}{HTML}{CA26D9} % encabezado de tabla
+\definecolor{tblHeaderMain02}{HTML}{D34DE0} % encabezado de tabla 2
+\definecolor{tblRowMain01}{HTML}{E79BED} % filas de tabla
+\definecolor{tblRowMain02}{HTML}{F0C2F4} % filas de tabla 2
+
+\definecolor{textColor01}{HTML}{CA26D9} % color de texto principal
+\definecolor{textColor02}{HTML}{D34DE0} % color de texto secundario
+\definecolor{textColor03}{HTML}{E79BED} % color de texto terciario
+
+\definecolor{governanceBaseColor}{HTML}{86198F}
+\definecolor{governanceBaseColor}{HTML}{86198F}
+
+\usepackage{titlesec} % Para modificar los titulos
+\titleformat*{\subsection}{\bfseries} % Texto de seccion unicamente en negrita
+\titleformat*{\subsubsection}{\bfseries\itshape} % Texto de subseccion en negrita e italic
+
+\setlength{\tabcolsep}{6pt} % (opcional) reduce padding horizontal
+
+\usepackage{longtable} % Para tablas que se extienden por mas de una pagina
+
+% Colores para prioridades de requisitos
+\definecolor{prioridadAlta}{RGB}{192,0,0}     % rojo fuerte
+\definecolor{prioridadMedia}{RGB}{230,120,0}  % naranja
+\definecolor{prioridadBaja}{RGB}{0,128,0}     % verde
+
+% Comandos personalizados para prioridades de requisitos
+\newcommand{\alta}[1]{\textcolor{prioridadAlta}{\textbf{#1}}}
+\newcommand{\media}[1]{\textcolor{prioridadMedia}{\textbf{#1}}}
+\newcommand{\baja}[1]{\textcolor{prioridadBaja}{#1}}
+
+\usepackage{tikz}
+% Comando para insertar una imagen
+\newcommand{\insertImage}[5]{
+    \begin{figure}[H]
+        \centering
+            \includegraphics[width=#1\linewidth, height=#2\textheight, keepaspectratio]{#3}  
+            \caption{#4}
+            \label{#5}
+    \end{figure}
+}
+
+\usepackage{colortbl}
+\usepackage{dirtree} % Sirve para representar carpetas en forma de arbol
+
+\newcommand{\docVersion}{v1.0.0}
+
+\begin{document}
+
+    \onehalfspacing % Interlineado 1.5 a todo el texto del documento
+    \pagenumbering{gobble} % Desactivar numeracion de portada e indice
+
+    \fancyhead{}
+    \fancyfoot{}
+
+    \usetikzlibrary{backgrounds}
+
+    \pgfdeclarelayer{background}
+    \pgfdeclarelayer{foreground}
+
+    \pgfsetlayers{background,main,foreground}
+
+    \raggedright
+    % usar shift={(current page.center)} para mover el origen
+    % de coordenadas al centro de la hoja
+    % ========================= PORTADA =========================
+    \begin{tikzpicture}[remember picture, overlay, shift={(current page.center)}]
+        \begin{pgfonlayer}{foreground}
+            % Logo de StatPhi
+            \node at (-8.3 , 12) {\includegraphics[width=2.5cm , height=2.5cm , keepaspectratio]{../../100-global-resources/statphi-logo.png}};
+
+            % \draw[gris-box , fill=gris-box] (-6.8 , 13) rectangle (0.2 , 11); % Cuadro para testear la posicion del texto
+            \node at (-3.3 , 12) [align=justify, text width=7cm] {%
+                \textbf{\textrm{\LARGE StatPhi}} \\[0.5mm]
+                \textbf{\textrm{\LARGE Statistical Calculation App}}
+            };
+
+            % Bloque verde en el fondo de la pagina
+            \draw[governanceBaseColor , fill=governanceBaseColor] (-11 , -13.8) rectangle (11 , -15);
+        \end{pgfonlayer}
+
+        \begin{pgfonlayer}{main}
+            % \draw[gris-box , fill=gris-box] (-4.5 , 7) rectangle (4.5 , 6.3);
+            \node at (0 , 6.65) [align=center, text width=18cm] {%
+                \Large \textcolor{governanceBaseColor}{
+                \textsc{\textbf{DOC-STD-002}}} \\[0.5mm]
+                \Large \textcolor{governanceBaseColor}{
+                \textsc{\textbf{Element Identification Contract}}}
+            };
+
+            % \draw[gris-box , fill=gris-box] (-4.5 , 5.6) rectangle (4.5 , 4.9);
+            \node at (0 , 5.25) {\textsf{ORDO\~{N}EZ JUNIOR}};
+            
+            % \draw[gris-box , fill=gris-box] (-4.5 , 0.3) rectangle (4.5 , -0.4);
+            \node at (0 , -2.05) {\Large Contract Documentation};
+            
+            % \draw[gris-box , fill=gris-box] (-5 , -0.9) rectangle (5 , -1.6);
+            
+            % \draw[gris-box , fill=gris-box] (-4.5 , -2.5) rectangle (4.5 , -5);
+            \node at (0 , -3.75) [align=center, text width=9cm] {%
+                \Large \textbf{\textsf{Estado:}} \\[0.5mm]
+                \Large APPROVED
+            };
+            
+            % \draw[gris-box , fill=gris-box] (-6 , -5.7) rectangle (6 , -7.1);
+            \node at (0 , -5.85) [align=center, text width=16cm] {%
+                \Large \textbf{\textsf{Versión:}} \\[0.5mm]
+                \Large \docVersion
+            };
+
+            % \draw[gris-box , fill=gris-box] (-4.5 , -7.6) rectangle (4.5 , -8.3);
+            \node at (0 , -7.95) [align=center, text width=12cm] {%
+                \large \textit{\textbf{Tingo María \- Perú}} \\[0.5mm]
+                \large \textit{\textbf{20 de diciembre de 2026}}
+            };
+        \end{pgfonlayer}
+
+        \begin{pgfonlayer}{background}
+            % Icono pero en el fondo de todos los elementos, con opacidad
+            \node[opacity=0.1] at (4 , -7) {\includegraphics[width=25cm , height=25cm , keepaspectratio]{../../100-global-resources/icons-sdlc/L_Governance/58_element_identification_contract-positive.png}};
+        \end{pgfonlayer}
+
+    \end{tikzpicture}
+    % ========================= PORTADA =========================
+    
+    \newpage
+    \tableofcontents
+    \newpage
+
+    \newpage
+    \listoftables
+    \newpage
+
+    \pagestyle{fancy}
+    \pagenumbering{arabic} % Activar numeracion de nuevo
+    \setcounter{page}{1} % Activar para que comienze en 1
+    \fancyfoot[R]{ }
+    
+    \fancyfoot[C]{\thepage}
+    \lhead[]{\textsf{\textit{Junior Ordoñez}}}
+    \rhead[]{\textsf{\textit{DOC-STD-002 - \docVersion}}}
+
+    \section{Cuadro de Versiones}
+
+    % Cuadro de Versiones del Documento de Elicitacion
+    \begin{table}[H]
+        \centering
+        \caption{Cuadro de Versiones}
+        \label{tab:tabla1}
+        % El primer parametro indica que la tabla ocupe todo el ancho de pagina
+        % Los p{} indican un porcentaje del ancho para que la columna la ocupe
+        % Aqui uso C{}, el nuevo comando para centrar la columna y ajustar su ancho a un porcentaje
+        \begin{tabularx}{\textwidth}{C{0.1\textwidth} | C{0.1\textwidth} | L{0.3\textwidth} | X} % La X indica que la columna se ajusta al espacio restante
+            % NOTA: Siempre procura que todos los numeros sumen entre 0.90 a 0.95 ya que LaTeX añade espacios internos lo que hace que la tabla se pase del ancho y termine deformándose si sobrepasas el 0.95
+            \hline
+                \rowcolor{tblHeaderMain01}
+                \textbf{Versión} & \textbf{Fecha} & \textbf{Autor(es)} & \textbf{Descripción} \\
+            \hline
+                \cellcolor{tblRowMain01}1.0.0 & 20/12/2026 & Junior Ordoñez & Redacción de la primera versión aprobada de DOC-STD-002. \\
+            \hline
+                \cellcolor{tblRowMain01} & & & \\
+            \hline
+                \cellcolor{tblRowMain01} & & & \\
+            \hline
+                \cellcolor{tblRowMain01} & & & \\
+            \hline
+                \cellcolor{tblRowMain01} & & & \\
+            \hline
+                \cellcolor{tblRowMain01} & & & \\
+            \hline
+                \cellcolor{tblRowMain01} & & & \\
+            \hline
+                \cellcolor{tblRowMain01} & & & \\
+            \hline
+                \cellcolor{tblRowMain01} & & & \\
+            \hline
+                \cellcolor{tblRowMain01} & & & \\
+            \hline
+                \cellcolor{tblRowMain01} & & & \\
+            \hline
+        \end{tabularx}
+    \end{table}
+
+    \newpage
+
+    \section{Propósito}
+
+        Establecer convenciones para identificar de manera única y consistente los elementos generados, utilizados o gestionados durante el ciclo de vida del desarrollo de software (SDLC).
+
+        Este contrato define los prefijos, ámbitos y formatos de identificación para requisitos, casos de uso, historias de usuario, componentes, interfaces, pruebas, entidades y otros elementos del proyecto.
+
+    \newpage
+
+    \section{Formato General}
+
+        Se establece el siguiente formato:
+
+        \texttt{[TYPE]-[SCOPE]-XXX}
+
+        Donde:
+
+        \begin{itemize}
+            \item \textbf{TYPE:} Tipo de elemento que se identifica. Ej.: \textit{RF}, \textit{RNF}, \textit{UC}, \textit{CMP}.
+            \item \textbf{SCOPE:} Módulo, dominio o ámbito al que pertenece. Ej.: \textit{DESSTAT}, \textit{PLUGINS}, \textit{GRAPHS}.
+            \item \textbf{XXX:} Número correlativo de tres dígitos. Ej.: \textit{001}, \textit{002}.
+        \end{itemize}
+
+        Algunos ejemplos de un correcto uso son:
+
+        \begin{itemize}
+            \item \texttt{RF-DESSTAT-001}
+            \item \texttt{UC-DESSTAT-001}
+            \item \texttt{CMP-GRAPHS-001}
+            \item \texttt{TEST-PLUGINS-001}
+        \end{itemize}
+
+        \subsection{Reglas Generales}
+
+            \begin{itemize}
+                \item Cada identificador debe ser único dentro de su ámbito.
+                \item Los identificadores deben ser estables durante todo el ciclo de vida del elemento.
+                \item No se deben reutilizar identificadores eliminados o dados de baja.
+                \item La numeración debe ser correlativa y no depender del orden de aparición en los documentos.
+                \item Los identificadores deben utilizar letras mayúsculas y números.
+                \item Los elementos relacionados deben conservar sus identificadores al cambiar de documento.
+                \item Cuando un elemento cambia de módulo o ámbito, debe evaluarse la necesidad de actualizar su identificador y sus referencias.
+                \item No se deben utilizar identificadores de documentos o archivos (\textit{DOC-\*} o \textit{ASSET-\*}) para identificar elementos internos.
+            \end{itemize}
+
+        \newpage
+
+    \section{Catálogo de Identificadores - TYPE}
+
+        \subsection{Gobernanza y Gestión del Proyecto}
+
+            \begin{table}[H]
+                \centering
+                \caption{Prefijos de Gobernanza y Gestión del Proyecto}
+                \label{tab:table-prefijos-gobernanza}
+                \begin{tabularx}{\textwidth}{C{0.2\textwidth} | C{0.3\textwidth} | X}
+                    \hline
+                        \rowcolor{tblHeaderMain01}
+                        \textbf{Prefijo} & \textbf{Significado} & \textbf{Aplicación} \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{PRJ} & Project & Proyecto o producto de software. \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{OBJ} & Objective & Objetivos del proyecto o del producto. \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{SCP} & Scope & Elementos del alcance del proyecto. \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{STK} & Stakeholder & Interesados y participantes. \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{ROL} & Role & Roles y responsabilidades. \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{RSK} & Risk & Riesgos identificados. \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{ISS} & Issue & Problemas o asuntos pendientes. \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{ACT} & Action Item & Acciones derivadas de reuniones o revisiones. \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{DEC} & Decision & Decisiones de gestión o del proyecto. \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{MILE} & Milestone & Hitos del proyecto. \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{DEL} & Deliverable & Entregables del proyecto. \\
+                    \hline
+                \end{tabularx}
+            \end{table}
+
+        \subsection{Requisitos y Análisis}
+
+            \begin{table}[H]
+                \centering
+                \caption{Prefijos de Requisitos y Análisis}
+                \label{tab:table-prefijos-requisitos}
+                \begin{tabularx}{\textwidth}{C{0.2\textwidth} | C{0.3\textwidth} | X}
+                    \hline
+                        \rowcolor{tblHeaderMain01}
+                        \textbf{Prefijo} & \textbf{Significado} & \textbf{Aplicación} \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{RF} & Functional Requirement & Requisitos funcionales. \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{RNF} & Non-Functional Requirement & Requisitos no funcionales. \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{CON} & Constraint & Restricciones técnicas, operativas o de negocio. \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{UC} & Use Case & Casos de uso. \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{ACTR} & Actor & Actores humanos o sistemas externos. \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{US} & User Story & Historias de usuario. \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{AC} & Acceptance Criteria & Criterios de aceptación. \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{EPIC} & Epic & Épicas de desarrollo. \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{FEAT} & Feature & Funcionalidades o capacidades del producto. \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{SCN} & Scenario & Escenarios de comportamiento. \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{GLO} & Glossary Term & Términos del dominio y glosario. \\
+                    \hline
+                \end{tabularx}
+            \end{table}
+
+        \subsection{Arquitectura y Diseño}
+
+            \begin{table}[H]
+                \centering
+                \caption{Prefijos de Arquitectura y Diseño}
+                \label{tab:table-prefijos-arquitectura}
+                \begin{tabularx}{\textwidth}{C{0.2\textwidth} | C{0.3\textwidth} | X}
+                    \hline
+                        \rowcolor{tblHeaderMain01}
+                        \textbf{Prefijo} & \textbf{Significado} & \textbf{Aplicación} \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{ADR} & Architecture Decision & Decisiones arquitectónicas. \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{ARC} & Architecture Element & Elementos arquitectónicos. \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{SYS} & System & Sistemas o subsistemas. \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{SUB} & Subsystem & Subsistemas. \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{CMP} & Component & Componentes de software. \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{MOD} & Module & Módulos funcionales o técnicos. \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{SVC} & Service & Servicios de aplicación o infraestructura. \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{INT} & Interface & Interfaces de software. \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{CLS} & Class & Clases de implementación o diseño. \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{IFC} & Interface Contract & Contratos de interfaces. \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{SEQ} & Sequence & Interacciones o secuencias. \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{FLOW} & Flow & Flujos de procesos o funcionalidades. \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{DSN} & Design Element & Elementos generales de diseño. \\
+                    \hline
+                \end{tabularx}
+            \end{table}
+
+        \subsection{Integraciones}
+
+            \begin{table}[H]
+                \centering
+                \caption{Prefijos de Integraciones}
+                \label{tab:table-prefijos-integraciones}
+                \begin{tabularx}{\textwidth}{C{0.2\textwidth} | C{0.3\textwidth} | X}
+                    \hline
+                        \rowcolor{tblHeaderMain01}
+                        \textbf{Prefijo} & \textbf{Significado} & \textbf{Aplicación} \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{DTO} & Data Transfer Object & Objetos de transferencia de datos. \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{REQ} & Request & Modelos de entrada de solicitudes. \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{RES} & Response & Modelos de respuesta. \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{CMD} & Command & Comandos de aplicación. \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{Q} & Query & Consultas de aplicación. \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{MSG} & Message & Mensajes intercambiados entre componentes. \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{EVT} & Event & Eventos de integración. \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{CONN} & Connector & Conectores con sistemas externos. \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{WEBH} & Webhook & Integraciones mediante webhooks. \\
+                    \hline
+                \end{tabularx}
+            \end{table}
+
+        \subsection{Interfaz de Usuario y Experiencia de Usuario}
+
+            \begin{table}[H]
+                \centering
+                \caption{Prefijos de Interfaz de Usuario y Experiencia de Usuario}
+                \label{tab:table-prefijos-ui-ux}
+                \begin{tabularx}{\textwidth}{C{0.2\textwidth} | C{0.3\textwidth} | X}
+                    \hline
+                        \rowcolor{tblHeaderMain01}
+                        \textbf{Prefijo} & \textbf{Significado} & \textbf{Aplicación} \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{SCR} & Screen & Pantallas de la aplicación. \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{PG} & Page & Páginas o vistas. \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{UI} & User Interface & Elementos de interfaz. \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{CMP} & Component & Componentes visuales. \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{NAV} & Navigation & Elementos de navegación. \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{FORM} & Form & Formularios. \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{FLD} & Field & Campos de formularios. \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{ACTN} & Action & Acciones disponibles en la interfaz. \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{DLOG} & Dialog & Diálogos y ventanas modales. \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{UX} & User Experience & Elementos y decisiones de experiencia de usuario. \\
+                    \hline
+                \end{tabularx}
+            \end{table}
+
+        \subsection{Seguridad}
+
+            \begin{table}[H]
+                \centering
+                \caption{Prefijos de Seguridad}
+                \label{tab:table-prefijos-seguridad}
+                \begin{tabularx}{\textwidth}{C{0.2\textwidth} | C{0.3\textwidth} | X}
+                    \hline
+                        \rowcolor{tblHeaderMain01}
+                        \textbf{Prefijo} & \textbf{Significado} & \textbf{Aplicación} \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{THR} & Threat & Amenazas identificadas. \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{VUL} & Vulnerability & Vulnerabilidades. \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{CTRL} & Security Control & Controles de seguridad. \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{POL} & Policy & Políticas de seguridad. \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{PERM} & Permission & Permisos. \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{ROLE} & Security Role & Roles de autorización. \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{CLM} & Claim & Claims de identidad. \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{AUTH} & Authentication & Mecanismos de autenticación. \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{AUD} & Audit & Elementos de auditoría. \\
+                    \hline
+                \end{tabularx}
+            \end{table}
+
+        \subsection{Pruebas y Calidad}
+
+            \begin{table}[H]
+                \centering
+                \caption{Prefijos de Pruebas y Calidad}
+                \label{tab:table-prefijos-pruebas}
+                \begin{tabularx}{\textwidth}{C{0.2\textwidth} | C{0.3\textwidth} | X}
+                    \hline
+                        \rowcolor{tblHeaderMain01}
+                        \textbf{Prefijo} & \textbf{Significado} & \textbf{Aplicación} \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{TC} & Test Case & Casos de prueba individuales. \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{TS} & Test Suite & Conjuntos de pruebas. \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{TP} & Test Plan & Planes de pruebas. \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{TR} & Test Run & Ejecuciones de pruebas. \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{BUG} & Bug & Defectos identificados. \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{DEF} & Defect & Defectos de software. \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{QA} & Quality Attribute & Atributos de calidad. \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{MET} & Metric & Métricas de calidad. \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{CRIT} & Quality Criterion & Criterios de calidad. \\
+                    \hline
+                \end{tabularx}
+            \end{table}
+
+        \subsection{Infraestructura y Despliegue}
+
+            \begin{table}[H]
+                \centering
+                \caption{Prefijos de Infraestructura y Despliegue}
+                \label{tab:table-prefijos-infraestructura}
+                \begin{tabularx}{\textwidth}{C{0.2\textwidth} | C{0.3\textwidth} | X}
+                    \hline
+                        \rowcolor{tblHeaderMain01}
+                        \textbf{Prefijo} & \textbf{Significado} & \textbf{Aplicación} \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{ENV} & Environment & Ambientes de desarrollo, pruebas y producción. \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{SRV} & Server & Servidores. \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{HOST} & Host & Equipos o nodos de infraestructura. \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{NET} & Network & Elementos de red. \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{CTR} & Container & Contenedores. \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{IMG} & Image & Imágenes de contenedores. \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{PIPE} & Pipeline & Pipelines de CI/CD. \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{JOB} & Job & Trabajos automatizados. \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{CFG} & Configuration & Configuraciones identificadas. \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{DEP} & Deployment & Despliegues. \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{PKG} & Package & Paquetes, artefactos o mods de Minecraft distribuibles. \\
+                    \hline
+                \end{tabularx}
+            \end{table}
+
+        \subsection{Operaciones y Mantenimiento}
+
+            \begin{table}[H]
+                \centering
+                \caption{Prefijos de Operaciones y Mantenimiento}
+                \label{tab:table-prefijos-operaciones}
+                \begin{tabularx}{\textwidth}{C{0.2\textwidth} | C{0.3\textwidth} | X}
+                    \hline
+                        \rowcolor{tblHeaderMain01}
+                        \textbf{Prefijo} & \textbf{Significado} & \textbf{Aplicación} \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{ALRT} & Alert & Alertas del sistema. \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{MON} & Monitoring & Elementos de monitoreo. \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{LOG} & Log & Fuentes o categorías de registros. \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{BK} & Backup & Respaldos. \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{REC} & Recovery & Procedimientos de recuperación. \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{INC} & Incident & Incidentes operativos. \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{PRB} & Problem & Problemas recurrentes. \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{CHG} & Change & Solicitudes de cambio. \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{RFC} & Request for Change & Solicitudes formales de modificación. \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{TASK} & Task & Tareas de mantenimiento. \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{TD} & Technical Debt & Deuda técnica. \\
+                    \hline
+                \end{tabularx}
+            \end{table}
+
+        \subsection{Versiones y Entregas}
+
+            \begin{table}[H]
+                \centering
+                \caption{Prefijos de Versiones y Entregas}
+                \label{tab:table-prefijos-versiones-entregas}
+                \begin{tabularx}{\textwidth}{C{0.2\textwidth} | C{0.3\textwidth} | X}
+                    \hline
+                        \rowcolor{tblHeaderMain01}
+                        \textbf{Prefijo} & \textbf{Significado} & \textbf{Aplicación} \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{REL} & Release & Entregas del producto. \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{VER} & Version & Versiones identificadas de componentes o artefactos. \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{BLD} & Build & Compilaciones. \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{TAG} & Tag & Etiquetas de control de versiones. \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{PATCH} & Patch & Correcciones distribuidas. \\
+                    \hline
+                \end{tabularx}
+            \end{table}
+
+    \newpage
+
+    \section{Catálogo de Ámbitos - SCOPE}
+
+        El ámbito permite identificar el módulo, dominio o componente al que pertenece el elemento.
+
+        Los códigos deben registrarse en un catálogo centralizado y no deben crearse variantes para representar el mismo ámbito.
+
+        \begin{table}[H]
+            \centering
+            \caption{Catálogo de Ámbitos - SCOPE}
+            \label{tab:table-catalogo-ambitos}
+            \begin{tabularx}{\textwidth}{C{0.2\textwidth} | X}
+                \hline
+                    \rowcolor{tblHeaderMain01}
+                    \textbf{Código} & \textbf{Significado} \\
+                \hline 
+                    \cellcolor{tblRowMain01}\textbf{SYS} & Sistema completo. \\
+                \hline 
+                    \cellcolor{tblRowMain01}\textbf{AUTH} & Autenticación y autorización. \\
+                \hline 
+                    \cellcolor{tblRowMain01}\textbf{DESSTAT} & Estadística descriptiva. \\
+                \hline 
+                    \cellcolor{tblRowMain01}\textbf{USR} & Gestión de usuarios. \\
+                \hline 
+                    \cellcolor{tblRowMain01}\textbf{INFSTAT} & Estadística inferencial. \\
+                \hline 
+                    \cellcolor{tblRowMain01}\textbf{GRAPH} & Gráficos. \\
+                \hline 
+                    \cellcolor{tblRowMain01}\textbf{INFRA} & Infraestructura. \\
+                \hline 
+                    \cellcolor{tblRowMain01}\textbf{UI} & Interfaz de usuario. \\
+                \hline 
+                    \cellcolor{tblRowMain01}\textbf{SEC} & Seguridad transversal. \\
+                \hline
+            \end{tabularx}
+        \end{table}
+
+    \newpage
+
+    \section{Gestión de Identificadores}
+
+        \begin{itemize}
+            \item Los identificadores deben asignarse al crear formalmente un elemento.
+            \item Los elementos eliminados deben conservar su registro histórico.
+            \item Los cambios de nombre no deben implicar cambios de identificador.
+            \item Las relaciones entre elementos deben actualizarse cuando se modifiquen sus dependencias.
+            \item Los nuevos prefijos y ámbitos deben incorporarse al presente contrato antes de utilizarlos de manera generalizada.
+            \item Se deben evitar prefijos ambiguos o duplicados.
+            \item Los identificadores deben ser independientes de la ubicación física del archivo o del repositorio.
+        \end{itemize}
+
+\end{document}
