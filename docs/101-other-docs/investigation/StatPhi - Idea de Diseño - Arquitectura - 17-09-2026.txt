@@ -1,0 +1,10 @@
+Componentes Principales
+Capa de Interfaz (Frontend): Muestra los resultados, gráficos y permite al usuario escribir código o fórmulas (por ejemplo, los cuadernos tipo Jupyter o la interfaz gráfica).
+Capa del Motor (Kernel o Backend): Es el núcleo que procesa las operaciones algebraicas, numéricas y lógicas de forma independiente a la pantalla que ves.
+Capa de Bibliotecas de Bajo Nivel: Traduce las peticiones matemáticas a lenguajes rápidos como C, C++ o Fortran, utilizando herramientas ultra optimizadas (como BLAS o LAPACK).
+Capa de Aceleración de Hardware: Conecta el software directamente con los procesadores (CPU) y tarjetas gráficas (GPU) para hacer cálculos masivos en paralelo.
+
+Patrones de Diseño Comunes
+Modelo Cliente-Servidor (Desacoplado): La interfaz y el motor de cálculo se comunican mediante mensajes internos (como el protocolo ZeroMQ), lo que permite que el motor corra en la nube o en segundo plano sin congelar la pantalla.
+Arquitectura Modular (Plugins): Las funciones básicas viven en el núcleo, mientras que las herramientas avanzadas (estadística, procesamiento de señales o simbolismo) se cargan solo cuando el usuario las necesita.
+Computación Distribuida: En sistemas avanzados, el motor puede fragmentar una operación gigante y enviarla a múltiples computadoras o servidores conectados en red.
