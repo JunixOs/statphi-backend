@@ -136,7 +136,7 @@
 \usepackage{colortbl}
 \usepackage{dirtree} % Sirve para representar carpetas en forma de arbol
 
-\newcommand{\docVersion}{v1.0.0}
+\newcommand{\docVersion}{1.1.0}
 
 \begin{document}
 
@@ -204,7 +204,7 @@
             % \draw[gris-box , fill=gris-box] (-4.5 , -7.6) rectangle (4.5 , -8.3);
             \node at (0 , -7.95) [align=center, text width=12cm] {%
                 \large \textit{\textbf{Tingo María \- Perú}} \\[0.5mm]
-                \large \textit{\textbf{20 de diciembre de 2026}}
+                \large \textit{\textbf{23 de diciembre de 2026}}
             };
         \end{pgfonlayer}
 
@@ -231,7 +231,7 @@
     
     \fancyfoot[C]{\thepage}
     \lhead[]{\textsf{\textit{Junior Ordoñez}}}
-    \rhead[]{\textsf{\textit{DOC-STD-002 - \docVersion}}}
+    \rhead[]{\textsf{\textit{DOC-STD-002 - v\docVersion}}}
 
     \section{Cuadro de Versiones}
 
@@ -251,7 +251,7 @@
             \hline
                 \cellcolor{tblRowMain01}1.0.0 & 20/12/2026 & Junior Ordoñez & Redacción de la primera versión aprobada de DOC-STD-002. \\
             \hline
-                \cellcolor{tblRowMain01} & & & \\
+                \cellcolor{tblRowMain01}1.1.0 & 23/12/2026 & Junior Ordoñez & Añade prefijos para Prototipo (\textit{PTYP}), Sketch (\textit{SK}), Wireframe (\textit{WF}) y Mockup (\textit{MK}), además de redefinir la obligatoriedad del campo \textit{SCOPE}. \\
             \hline
                 \cellcolor{tblRowMain01} & & & \\
             \hline
@@ -294,7 +294,7 @@
 
         \begin{itemize}
             \item \textbf{TYPE:} Tipo de elemento que se identifica. Ej.: \textit{RF}, \textit{RNF}, \textit{UC}, \textit{CMP}.
-            \item \textbf{SCOPE:} Módulo, dominio o ámbito al que pertenece. Ej.: \textit{DESSTAT}, \textit{PLUGINS}, \textit{GRAPHS}.
+            \item \textbf{SCOPE:} Módulo, dominio o ámbito al que pertenece. No es obligatorio. Ej.: \textit{DESSTAT}, \textit{PLUGINS}, \textit{GRAPHS}.
             \item \textbf{XXX:} Número correlativo de tres dígitos. Ej.: \textit{001}, \textit{002}.
         \end{itemize}
 
@@ -407,6 +407,8 @@
                         \rowcolor{tblHeaderMain01}
                         \textbf{Prefijo} & \textbf{Significado} & \textbf{Aplicación} \\
                     \hline
+                        \cellcolor{tblRowMain01}\textbf{PTYP} & Prototype & Versión preliminar o interactiva del sistema. \\
+                    \hline
                         \cellcolor{tblRowMain01}\textbf{ADR} & Architecture Decision & Decisiones arquitectónicas. \\
                     \hline
                         \cellcolor{tblRowMain01}\textbf{ARC} & Architecture Element & Elementos arquitectónicos. \\
@@ -478,6 +480,12 @@
                     \hline
                         \rowcolor{tblHeaderMain01}
                         \textbf{Prefijo} & \textbf{Significado} & \textbf{Aplicación} \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{SK} & Sketch & Trazo libre y rápido, normalmente a mano alzada en papel, pizarra o servilleta. \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{WF} & Wireframe & Plano o esqueleto de una pantalla, casi siempre en blanco y negro o escala de grises, con bloques, cajas y notas de contenido. \\
+                    \hline
+                        \cellcolor{tblRowMain01}\textbf{MK} & Mockup & Una vista previa estática y realista de cómo se verá el producto final: colores, tipografía, espaciados, íconos e imágenes. \\
                     \hline
                         \cellcolor{tblRowMain01}\textbf{SCR} & Screen & Pantallas de la aplicación. \\
                     \hline
