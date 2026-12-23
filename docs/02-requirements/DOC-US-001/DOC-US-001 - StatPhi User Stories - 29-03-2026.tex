@@ -78,7 +78,7 @@
 \usepackage{tabularx} % Permite tablas mas estrticas y personalizables
 \usepackage{array} % Para alineacion de texto en celdas de una tabla
 % ================================ Columnas Personalizadas ================================
-\newcolumntype{L}[1]{>{\raggedright\arraybackslash}m{#1}} % Alineacion Izquierda (al usar m{} en lugar de p{} le digo que centre tambien verticalmente)
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}m{#1}} % Alineacion Izquierda (al usar m{} en lugar de p{} le digo que centre tambien verticalmente)    
 \newcolumntype{C}[1]{>{\centering\arraybackslash}m{#1}} % Alineacion Centro
 \newcolumntype{R}[1]{>{\raggedleft\arraybackslash}m{#1}} % Alineacion Derecha
 
@@ -123,13 +123,13 @@
 
     % Titulo en la parte superior del documento
     \begin{center}
-        \textbf{\Large Documento de Historias de Usuario} \\[0.1cm]    
+        \textbf{\Large Documento de Historias de Usuario} \\[0.1cm]
     \end{center}
-    
+
     \vspace*{-0.4cm}
     \noindent
     \rule{\linewidth}{0.1mm}
-    
+
     % Portada del Documento
     \begin{table}[H]
         \raggedright
@@ -137,9 +137,9 @@
             \begin{tabular}{ll}
                 \begin{minipage}{0.6\linewidth}
                     \begin{flushleft} % Alineacion del texto a la izquierda
-                        {\small \textbf{Autor: } Ordoñez Silva, Junior \\[0.1cm]
+                        {\small \textbf{Autor: } Ordoñez Silva, Yonel Junior \\[0.1cm]
                         \textbf{Nombre del Proyecto: } StatPhi \\[0.1cm]
-                        \textbf{Version: } 1.0 \\[0.1cm]}
+                        \textbf{Version: } 2.0 \\[0.1cm]}
                     \end{flushleft}
                 \end{minipage} & \begin{minipage}{0.4\linewidth}
                     \begin{flushright} % Alineacion del logo a la derecha
@@ -156,13 +156,13 @@
 
     \vspace*{-0.3cm}
     \tableofcontents
-    
+
     \vfill
     \begin{center}
         \textsf{\textbf{\footnotesize Tingo Maria - Perú \\
-        marzo - 2026}}
+        abril - 2026}}
     \end{center}
-    
+
     \newpage
     \listoftables
     \newpage
@@ -171,48 +171,38 @@
     \pagenumbering{arabic} % Activar numeracion de nuevo
     \setcounter{page}{1} % Activar para que comienze en 1
     \fancyfoot[R]{ }
-    
+
     \fancyfoot[C]{\thepage}
-    \lhead[]{\textsf{\textit{Junior Ordoñez}}}
-    \rhead[]{\textsf{\textit{Documento de Historias de Usuario v1.0}}}
+    \lhead[]{\textsf{\textit{Yonel Junior Ordoñez}}}
+    \rhead[]{\textsf{\textit{Documento de Historias de Usuario v2.0}}}
 
     \section{Módulo Cálculo de Frecuencias}
 
-        % Se tuvo que obligar a que cada celda se aujustara a un ancho correcto aparentemente incorrecto
-        % esto para que el color y el texto no se desborden o queden chicas a comparacion de la tabla
         \begin{table}[H]
-            \caption{HU01}
+            \caption{HU01 - Cálculo de Frecuencias Básicas}
             \label{tab:table-hu01}
-            \begin{tabularx}{\linewidth}{C{0.2\linewidth} | C{0.1\linewidth} | C{0.15\linewidth} | C{0.15\linewidth} | C{0.15\linewidth} | C{0.15\linewidth}}
+            \begin{tabularx}{\linewidth}{C{0.2\linewidth} | C{0.1\linewidth} | X }
                 \hline
-                    % Aqui ajusto el ancho "manualmente" para que "\multicolumn" abarque las 4 columnas con el ancho correcto
-                    \cellcolor{tblHeader}\textbf{Historia de Usuario} & \cellcolor{tblHeader}\textbf{ID: HU01} & \multicolumn{4}{>{\raggedright\arraybackslash}X}{\cellcolor{tblHeader}\textbf{Título:} Tablas Cruzadas o de Contingencia} \\
+                    \cellcolor{tblHeader}\textbf{Historia de Usuario} & \cellcolor{tblHeader}\textbf{ID: HU01} & \cellcolor{tblHeader}\textbf{Título:} Cálculo de Frecuencias Absolutas y Relativas \\
                 \hline
-                    \multicolumn{6}{l}{\textbf{Rol/Usuario:} Usuario Final} \\
+                    \multicolumn{3}{l}{\textbf{Rol/Usuario:} Estudiante / Investigador} \\
                 \hline
-                    \multicolumn{6}{>{\raggedright\arraybackslash}p{0.978\linewidth}}{\cellcolor{tblHeader}\textbf{Descripción:}} \\
+                    \multicolumn{3}{>{\raggedright\arraybackslash}p{0.978\linewidth}}{\cellcolor{tblHeader}\textbf{Descripción:}} \\
                 \hline
-                    \multicolumn{6}{l}{\textit{Como} usuario} \\
-                    \multicolumn{6}{l}{\textit{Quiero / Deseo / Necesito} calcular tablas cruzadas o tablas de contingencia} \\
-                    \multicolumn{6}{l}{\textit{Para} resumir la frecuencia y relación entre 2 o más variables cualitativas.} \\
+                    \multicolumn{3}{l}{\textit{Como} usuario} \\
+                    \multicolumn{3}{l}{\textit{Quiero} calcular frecuencias absolutas y relativas de mis datos} \\
+                    \multicolumn{3}{l}{\textit{Para} organizar y resumir mi conjunto de datos estadísticos.} \\
                 \hline
-                    % Aqui ajusto "manualmente" el ancho igual que en la primera fila, ya que aqui se veia que solo ocupaba 0.1 y no los 0.45\textwidth
-                    % Puedes colocar los comandos de alineacion personalizados para manipular el ancho que abarcara "\multicolumn"
-                    \multicolumn{3}{C{0.48\linewidth}|}{\cellcolor{tblHeader}\textbf{Estimación:} 8} & \multicolumn{3}{>{\raggedright\arraybackslash}p{0.473\linewidth}}{\centering \cellcolor{tblHeader}\textbf{Prioridad:} \baja{BAJO}} \\
+                    \multicolumn{1}{C{0.32\linewidth}|}{\cellcolor{tblHeader}\textbf{Estimación:} 5} & \multicolumn{2}{>{\raggedright\arraybackslash}p{0.65\linewidth}}{\centering \cellcolor{tblHeader}\textbf{Prioridad:} \alta{ALTO}} \\
                 \hline
-                    \multicolumn{6}{>{\raggedright\arraybackslash}p{0.977\linewidth}}{\centering \cellcolor{tblHeader}\textbf{Criterios o Pruebas de Aceptación}} \\
+                    \multicolumn{3}{>{\raggedright\arraybackslash}p{0.977\linewidth}}{\centering \cellcolor{tblHeader}\textbf{Criterios o Pruebas de Aceptación}} \\
                 \hline
-                    % Usa "\par" cuando no funcionen los saltos "\\"
-                    \multicolumn{6}{L{\linewidth}}{
+                    \multicolumn{3}{L{\linewidth}}{
                         \begin{itemize}
-                            \item \textit{Dado} que ingreso los datos de mis variables \par
-                            \textit{Entonces} obtengo una tabla de contingencia.
-                            \item \textit{Dado} que estoy calculando tablas de contingencia \par
-                            \textit{Cuando} ingreso datos cuantitativos \par
-                            \textit{Entonces} el sistema muestra un mensaje de error
-                            \item \textit{Dado} que estoy calculando tablas de contingencia \par
-                            \textit{Cuando} ingreso datos de una única variable \par
-                            \textit{Entonces} el sistema muestra un mensaje de error.
+                            \item \textit{Dado} un conjunto de datos válido.
+                            \item \textit{Cuando} solicito el cálculo de frecuencias.
+                            \item \textit{Entonces} el sistema genera una tabla con frecuencias absolutas, relativas y acumuladas.
+                            \item \textit{Entonces} el sistema permite ajustar la precisión decimal de los resultados (R10).
                         \end{itemize}
                     } \\
                 \hline
@@ -220,279 +210,29 @@
         \end{table}
 
         \begin{table}[H]
-            \caption{HU02}
+            \caption{HU02 - Frecuencias por Intervalos}
             \label{tab:table-hu02}
-            \begin{tabularx}{\linewidth}{C{0.2\linewidth} | C{0.1\linewidth} | C{0.15\linewidth} | C{0.15\linewidth} | C{0.15\linewidth} | C{0.15\linewidth}}
+            \begin{tabularx}{\linewidth}{C{0.2\linewidth} | C{0.1\linewidth} | X }
                 \hline
-                    % Aqui ajusto el ancho "manualmente" para que "\multicolumn" abarque las 4 columnas con el ancho correcto
-                    \cellcolor{tblHeader}\textbf{Historia de Usuario} & \cellcolor{tblHeader}\textbf{ID: HU02} & \multicolumn{4}{>{\raggedright\arraybackslash}X}{\cellcolor{tblHeader}\textbf{Título:} Visualizar Tabla de Contingencia} \\
+                    \cellcolor{tblHeader}\textbf{Historia de Usuario} & \cellcolor{tblHeader}\textbf{ID: HU02} & \cellcolor{tblHeader}\textbf{Título:} Agrupación en Intervalos para Datos Cuantitativos \\
                 \hline
-                    \multicolumn{6}{l}{\textbf{Rol/Usuario:} Usuario Final} \\
+                    \multicolumn{3}{l}{\textbf{Rol/Usuario:} Estudiante / Investigador} \\
                 \hline
-                    \multicolumn{6}{>{\raggedright\arraybackslash}p{0.978\linewidth}}{\cellcolor{tblHeader}\textbf{Descripción:}} \\
+                    \multicolumn{3}{>{\raggedright\arraybackslash}p{0.978\linewidth}}{\cellcolor{tblHeader}\textbf{Descripción:}} \\
                 \hline
-                    \multicolumn{6}{l}{\textit{Como} usuario} \\
-                    \multicolumn{6}{l}{\textit{Quiero / Deseo / Necesito} ver las tablas de contingencia generadas} \\
-                    \multicolumn{6}{l}{\textit{Para} constatar los resultados.} \\
+                    \multicolumn{3}{l}{\textit{Como} usuario con un gran volumen de datos numéricos continuos} \\
+                    \multicolumn{3}{l}{\textit{Quiero} agrupar mis datos en intervalos automáticos o manuales} \\
+                    \multicolumn{3}{l}{\textit{Para} facilitar el análisis de distribuciones complejas.} \\
                 \hline
-                    % Aqui ajusto "manualmente" el ancho igual que en la primera fila, ya que aqui se veia que solo ocupaba 0.1 y no los 0.45\textwidth
-                    % Puedes colocar los comandos de alineacion personalizados para manipular el ancho que abarcara "\multicolumn"
-                    \multicolumn{3}{C{0.48\linewidth}|}{\cellcolor{tblHeader}\textbf{Estimación:} 7} & \multicolumn{3}{>{\raggedright\arraybackslash}p{0.473\linewidth}}{\centering \cellcolor{tblHeader}\textbf{Prioridad:} \baja{BAJO}} \\
+                    \multicolumn{1}{C{0.32\linewidth}|}{\cellcolor{tblHeader}\textbf{Estimación:} 8} & \multicolumn{2}{>{\raggedright\arraybackslash}p{0.65\linewidth}}{\centering \cellcolor{tblHeader}\textbf{Prioridad:} \media{MEDIO}} \\
                 \hline
-                    \multicolumn{6}{>{\raggedright\arraybackslash}p{0.977\linewidth}}{\centering \cellcolor{tblHeader}\textbf{Criterios o Pruebas de Aceptación}} \\
+                    \multicolumn{3}{>{\raggedright\arraybackslash}p{0.977\linewidth}}{\centering \cellcolor{tblHeader}\textbf{Criterios o Pruebas de Aceptación}} \\
                 \hline
-                    \multicolumn{6}{L{\linewidth}}{
+                    \multicolumn{3}{L{\linewidth}}{
                         \begin{itemize}
-                            \item \textit{Dado} que estoy calculando las frecuencias de mi conjunto de datos \par
-                            \textit{Cuando} le doy a calcular frecuencias \par
-                            \textit{Entonces} se muestra una tabla con las frecuencias obtenidas.
-                        \end{itemize}
-                    } \\
-                \hline
-            \end{tabularx}
-        \end{table}
-
-        \begin{table}[H]
-            \caption{HU03}
-            \label{tab:table-hu03}
-            \begin{tabularx}{\linewidth}{C{0.2\linewidth} | C{0.1\linewidth} | C{0.15\linewidth} | C{0.15\linewidth} | C{0.15\linewidth} | C{0.15\linewidth}}
-                \hline
-                    % Aqui ajusto el ancho "manualmente" para que "\multicolumn" abarque las 4 columnas con el ancho correcto
-                    \cellcolor{tblHeader}\textbf{Historia de Usuario} & \cellcolor{tblHeader}\textbf{ID: HU03} & \multicolumn{4}{>{\raggedright\arraybackslash}X}{\cellcolor{tblHeader}\textbf{Título:} Cálculo de Frecuencias Absolutas y Relativas} \\
-                \hline
-                    \multicolumn{6}{l}{\textbf{Rol/Usuario:} Usuario Final} \\
-                \hline
-                    \multicolumn{6}{>{\raggedright\arraybackslash}p{0.978\linewidth}}{\cellcolor{tblHeader}\textbf{Descripción:}} \\
-                \hline
-                    \multicolumn{6}{l}{\textit{Como} usuario} \\
-                    \multicolumn{6}{l}{\textit{Quiero / Deseo / Necesito} calcular las frecuencias absolutas y relativas de mis datos} \\
-                    \multicolumn{6}{l}{\textit{Para} organizar, resumir y analizar conjuntos de datos estadísticos.} \\
-                \hline
-                    % Aqui ajusto "manualmente" el ancho igual que en la primera fila, ya que aqui se veia que solo ocupaba 0.1 y no los 0.45\textwidth
-                    % Puedes colocar los comandos de alineacion personalizados para manipular el ancho que abarcara "\multicolumn"
-                    \multicolumn{3}{C{0.48\linewidth}|}{\cellcolor{tblHeader}\textbf{Estimación:} 8} & \multicolumn{3}{>{\raggedright\arraybackslash}p{0.473\linewidth}}{\centering \cellcolor{tblHeader}\textbf{Prioridad:} \alta{ALTO}} \\
-                \hline
-                    \multicolumn{6}{>{\raggedright\arraybackslash}p{0.977\linewidth}}{\centering \cellcolor{tblHeader}\textbf{Criterios o Pruebas de Aceptación}} \\
-                \hline
-                    \multicolumn{6}{L{\linewidth}}{
-                        \begin{itemize}
-                            \item 
-                        \end{itemize}
-                    } \\
-                \hline
-            \end{tabularx}
-        \end{table}
-
-        \begin{table}[H]
-            \caption{HU04}
-            \label{tab:table-hu04}
-            \begin{tabularx}{\linewidth}{C{0.2\linewidth} | C{0.1\linewidth} | C{0.15\linewidth} | C{0.15\linewidth} | C{0.15\linewidth} | C{0.15\linewidth}}
-                \hline
-                    % Aqui ajusto el ancho "manualmente" para que "\multicolumn" abarque las 4 columnas con el ancho correcto
-                    \cellcolor{tblHeader}\textbf{Historia de Usuario} & \cellcolor{tblHeader}\textbf{ID: HU04} & \multicolumn{4}{>{\raggedright\arraybackslash}X}{\cellcolor{tblHeader}\textbf{Título:} Aceptar Variables Numéricas o No Numéricas} \\
-                \hline
-                    \multicolumn{6}{l}{\textbf{Rol/Usuario:} Usuario Final} \\
-                \hline
-                    \multicolumn{6}{>{\raggedright\arraybackslash}p{0.978\linewidth}}{\cellcolor{tblHeader}\textbf{Descripción:}} \\
-                \hline
-                    \multicolumn{6}{l}{\textit{Como} usuario} \\
-                    \multicolumn{6}{l}{\textit{Quiero / Deseo / Necesito} ingresar datos numericos o no numericos} \\
-                    \multicolumn{6}{l}{\textit{Para} cubrir todos los tipos de datos que pueda analizar.} \\
-                \hline
-                    % Aqui ajusto "manualmente" el ancho igual que en la primera fila, ya que aqui se veia que solo ocupaba 0.1 y no los 0.45\textwidth
-                    % Puedes colocar los comandos de alineacion personalizados para manipular el ancho que abarcara "\multicolumn"
-                    \multicolumn{3}{C{0.48\linewidth}|}{\cellcolor{tblHeader}\textbf{Estimación:} 6} & \multicolumn{3}{>{\raggedright\arraybackslash}p{0.473\linewidth}}{\centering \cellcolor{tblHeader}\textbf{Prioridad:} \alta{ALTO}} \\
-                \hline
-                    \multicolumn{6}{>{\raggedright\arraybackslash}p{0.977\linewidth}}{\centering \cellcolor{tblHeader}\textbf{Criterios o Pruebas de Aceptación}} \\
-                \hline
-                    \multicolumn{6}{L{\linewidth}}{
-                        \begin{itemize}
-                            \item \textit{Dado} que estoy calculando frecuencias \par
-                            \textit{Cuando} ingreso datos numéricos \par
-                            \textit{Entonces} el sistema muestra los resultados.
-                            \item \textit{Dado} que estoy calculando frecuencias \par
-                            \textit{Cuando} ingreso datos no numéricos \par
-                            \textit{Entonces} el sistema muestra los resultados.
-                            \item \textit{Dado} que estoy calculando frecuencias \par
-                            \textit{Cuando} Ingreso datos numéricos y no numericos \par
-                            \textit{Entonces} el sistema muestra un mensaje de error.
-                        \end{itemize}
-                    } \\
-                \hline
-            \end{tabularx}
-        \end{table}
-
-        \begin{table}[H]
-            \caption{HU05}
-            \label{tab:table-hu05}
-            \begin{tabularx}{\linewidth}{C{0.2\linewidth} | C{0.1\linewidth} | C{0.15\linewidth} | C{0.15\linewidth} | C{0.15\linewidth} | C{0.15\linewidth}}
-                \hline
-                    % Aqui ajusto el ancho "manualmente" para que "\multicolumn" abarque las 4 columnas con el ancho correcto
-                    \cellcolor{tblHeader}\textbf{Historia de Usuario} & \cellcolor{tblHeader}\textbf{ID: HU05} & \multicolumn{4}{>{\raggedright\arraybackslash}X}{\cellcolor{tblHeader}\textbf{Título:} Ajustar los Decimales para las Frecuencias Obtenidas} \\
-                \hline
-                    \multicolumn{6}{l}{\textbf{Rol/Usuario:} Usuario Final} \\
-                \hline
-                    \multicolumn{6}{>{\raggedright\arraybackslash}p{0.978\linewidth}}{\cellcolor{tblHeader}\textbf{Descripción:}} \\
-                \hline
-                    \multicolumn{6}{l}{\textit{Como} usuario} \\
-                    \multicolumn{6}{l}{\textit{Quiero / Deseo / Necesito} ajustar el número de decimales de las frecuencias obtenidas} \\
-                    \multicolumn{6}{l}{\textit{Para} ver cualquier pequeña variación en los resultados.} \\
-                \hline
-                    % Aqui ajusto "manualmente" el ancho igual que en la primera fila, ya que aqui se veia que solo ocupaba 0.1 y no los 0.45\textwidth
-                    % Puedes colocar los comandos de alineacion personalizados para manipular el ancho que abarcara "\multicolumn"
-                    \multicolumn{3}{C{0.48\linewidth}|}{\cellcolor{tblHeader}\textbf{Estimación:} 7} & \multicolumn{3}{>{\raggedright\arraybackslash}p{0.473\linewidth}}{\centering \cellcolor{tblHeader}\textbf{Prioridad:} \media{MEDIO}} \\
-                \hline
-                    \multicolumn{6}{>{\raggedright\arraybackslash}p{0.977\linewidth}}{\centering \cellcolor{tblHeader}\textbf{Criterios o Pruebas de Aceptación}} \\
-                \hline
-                    \multicolumn{6}{L{\linewidth}}{
-                        \begin{itemize}
-                            \item \textit{Dado} que obtengo los resultados del análisis de frecuencias \par
-                            \textit{Entonces} el sistema me muestra una pequeña ventana para ajustar el número de decimales de las frecuencias obtenidas.
-                            \item \textit{Dado} que obtengo los resultados del análisis de frecuencias \par
-                            \textit{Cuando} selecciono un número de decimales positivos entre 2 y 25 \par
-                            \textit{Entonces} el sistema me muestra los resultados con la cantidad de decimales especificada.
-                            \item \textit{Dado} que obtengo los resultados del análisis de frecuencias \par
-                            \textit{Cuando} especifico un número de decimales negativo o fuera del rango permitido \par
-                            \textit{Entonces} el sistema muestra un mensaje de error.
-                        \end{itemize}
-                    } \\
-                \hline
-            \end{tabularx}
-        \end{table}
-
-        \begin{table}[H]
-            \caption{HU06}
-            \label{tab:table-hu06}
-            \begin{tabularx}{\linewidth}{C{0.2\linewidth} | C{0.1\linewidth} | C{0.15\linewidth} | C{0.15\linewidth} | C{0.15\linewidth} | C{0.15\linewidth}}
-                \hline
-                    % Aqui ajusto el ancho "manualmente" para que "\multicolumn" abarque las 4 columnas con el ancho correcto
-                    \cellcolor{tblHeader}\textbf{Historia de Usuario} & \cellcolor{tblHeader}\textbf{ID: HU06} & \multicolumn{4}{>{\raggedright\arraybackslash}X}{\cellcolor{tblHeader}\textbf{Título:} Agrupar Frecuencias en Intervalos} \\
-                \hline
-                    \multicolumn{6}{l}{\textbf{Rol/Usuario:} Usuario Final} \\
-                \hline
-                    \multicolumn{6}{>{\raggedright\arraybackslash}p{0.978\linewidth}}{\cellcolor{tblHeader}\textbf{Descripción:}} \\
-                \hline
-                    \multicolumn{6}{l}{\textit{Como} usuario} \\
-                    \multicolumn{6}{l}{\textit{Quiero / Deseo / Necesito} agrupar las frecuencias obtenidas de valores numéricos decimales por intervalos} \\
-                    \multicolumn{6}{l}{\textit{Para} mejorar los resultados obtenidos.} \\
-                \hline
-                    % Aqui ajusto "manualmente" el ancho igual que en la primera fila, ya que aqui se veia que solo ocupaba 0.1 y no los 0.45\textwidth
-                    % Puedes colocar los comandos de alineacion personalizados para manipular el ancho que abarcara "\multicolumn"
-                    \multicolumn{3}{C{0.48\linewidth}|}{\cellcolor{tblHeader}\textbf{Estimación:} 6} & \multicolumn{3}{>{\raggedright\arraybackslash}p{0.473\linewidth}}{\centering \cellcolor{tblHeader}\textbf{Prioridad:} \media{MEDIO}} \\
-                \hline
-                    \multicolumn{6}{>{\raggedright\arraybackslash}p{0.977\linewidth}}{\centering \cellcolor{tblHeader}\textbf{Criterios o Pruebas de Aceptación}} \\
-                \hline
-                    \multicolumn{6}{L{\linewidth}}{
-                        \begin{itemize}
-                            \item \textit{Dado} que estoy calculando frecuencias \par
-                            \textit{Cuando} ingreso muchísimos datos numéricos decimales o con demasiada variabilidad \par
-                            \textit{Entonces} el sistema me mostrará una tabla con las frecuencias agrupadas por intervalos.
-                        \end{itemize}
-                    } \\
-                \hline
-            \end{tabularx}
-        \end{table}
-
-        \begin{table}[H]
-            \caption{HU07}
-            \label{tab:table-hu07}
-            \begin{tabularx}{\linewidth}{C{0.2\linewidth} | C{0.1\linewidth} | C{0.15\linewidth} | C{0.15\linewidth} | C{0.15\linewidth} | C{0.15\linewidth}}
-                \hline
-                    % Aqui ajusto el ancho "manualmente" para que "\multicolumn" abarque las 4 columnas con el ancho correcto
-                    \cellcolor{tblHeader}\textbf{Historia de Usuario} & \cellcolor{tblHeader}\textbf{ID: HU07} & \multicolumn{4}{>{\raggedright\arraybackslash}X}{\cellcolor{tblHeader}\textbf{Título:} Ordenar Frecuencias para Variables No Numéricas} \\
-                \hline
-                    \multicolumn{6}{l}{\textbf{Rol/Usuario:} Usuario Final} \\
-                \hline
-                    \multicolumn{6}{>{\raggedright\arraybackslash}p{0.978\linewidth}}{\cellcolor{tblHeader}\textbf{Descripción:}} \\
-                \hline
-                    \multicolumn{6}{l}{\textit{Como} usuario} \\
-                    \multicolumn{6}{l}{\textit{Quiero / Deseo / Necesito} que las frecuencias obtenidas de datos no numericos se ordenen segun su naturaleza} \\
-                    \multicolumn{6}{l}{(ordinal o nominal)} \\
-                    \multicolumn{6}{l}{\textit{Para} seguir convenciones y buenas prácticas al mostrar resultados.} \\
-                \hline
-                    % Aqui ajusto "manualmente" el ancho igual que en la primera fila, ya que aqui se veia que solo ocupaba 0.1 y no los 0.45\textwidth
-                    % Puedes colocar los comandos de alineacion personalizados para manipular el ancho que abarcara "\multicolumn"
-                    \multicolumn{3}{C{0.48\linewidth}|}{\cellcolor{tblHeader}\textbf{Estimación:} 7} & \multicolumn{3}{>{\raggedright\arraybackslash}p{0.473\linewidth}}{\centering \cellcolor{tblHeader}\textbf{Prioridad:} \baja{BAJO}} \\
-                \hline
-                    \multicolumn{6}{>{\raggedright\arraybackslash}p{0.977\linewidth}}{\centering \cellcolor{tblHeader}\textbf{Criterios o Pruebas de Aceptación}} \\
-                \hline
-                    \multicolumn{6}{L{\linewidth}}{
-                        \begin{itemize}
-                            \item \textit{Dado} que estoy calculando frecuencias \par
-                            \textit{Cuando} ingreso datos no numéricos ordinales o nominales \par
-                            \textit{Entonces} el sistema ordena los resultados segun jerarquia o valor.
-                        \end{itemize}
-                    } \\
-                \hline
-            \end{tabularx}
-        \end{table}
-        
-        \begin{table}[H]
-            \caption{HU08}
-            \label{tab:table-hu08}
-            \begin{tabularx}{\linewidth}{C{0.2\linewidth} | C{0.1\linewidth} | C{0.15\linewidth} | C{0.15\linewidth} | C{0.15\linewidth} | C{0.15\linewidth}}
-                \hline
-                    % Aqui ajusto el ancho "manualmente" para que "\multicolumn" abarque las 4 columnas con el ancho correcto
-                    \cellcolor{tblHeader}\textbf{Historia de Usuario} & \cellcolor{tblHeader}\textbf{ID: HU08} & \multicolumn{4}{>{\raggedright\arraybackslash}X}{\cellcolor{tblHeader}\textbf{Título:} Vista Independiente de Frecuencias Obtenidas para cada Variable Analizada} \\
-                \hline
-                    \multicolumn{6}{l}{\textbf{Rol/Usuario:} Usuario Final} \\
-                \hline
-                    \multicolumn{6}{>{\raggedright\arraybackslash}p{0.978\linewidth}}{\cellcolor{tblHeader}\textbf{Descripción:}} \\
-                \hline
-                    \multicolumn{6}{l}{\textit{Como} usuario} \\
-                    \multicolumn{6}{l}{\textit{Quiero / Deseo / Necesito} que cada variable analizada de mi conjunto de datos tenga una vista independiente de las frecuencias} \\
-                    \multicolumn{6}{l}{obtenidas} \\
-                    \multicolumn{6}{l}{\textit{Para} mejorar la visualización de resultados multivariable.} \\
-                \hline
-                    % Aqui ajusto "manualmente" el ancho igual que en la primera fila, ya que aqui se veia que solo ocupaba 0.1 y no los 0.45\textwidth
-                    % Puedes colocar los comandos de alineacion personalizados para manipular el ancho que abarcara "\multicolumn"
-                    \multicolumn{3}{C{0.48\linewidth}|}{\cellcolor{tblHeader}\textbf{Estimación:} 8} & \multicolumn{3}{>{\raggedright\arraybackslash}p{0.473\linewidth}}{\centering \cellcolor{tblHeader}\textbf{Prioridad:} \media{MEDIO}} \\
-                \hline
-                    \multicolumn{6}{>{\raggedright\arraybackslash}p{0.977\linewidth}}{\centering \cellcolor{tblHeader}\textbf{Criterios o Pruebas de Aceptación}} \\
-                \hline
-                    \multicolumn{6}{L{\linewidth}}{
-                        \begin{itemize}
-                            \item \textit{Dado} que ingreso datos de múltiples variables numéricas y/o no numéricas \par
-                            \textit{Entonces} el sistema me muestra las frecuencias obtenidas en una vista independiente para cada variable analizada.
-                            \item \textit{Dado} que estoy analizando múltiples variables \par
-                            \textit{Cuando} el cálculo para una variable falla \par
-                            \textit{Entonces} el sistema muestra un mensaje de error y muestra los resultados para las variables que no dieron error.
-                        \end{itemize}
-                    } \\
-                \hline
-            \end{tabularx}
-        \end{table}
-
-        \begin{table}[H]
-            \caption{HU09}
-            \label{tab:table-hu09}
-            \begin{tabularx}{\linewidth}{C{0.2\linewidth} | C{0.1\linewidth} | C{0.15\linewidth} | C{0.15\linewidth} | C{0.15\linewidth} | C{0.15\linewidth}}
-                \hline
-                    % Aqui ajusto el ancho "manualmente" para que "\multicolumn" abarque las 4 columnas con el ancho correcto
-                    \cellcolor{tblHeader}\textbf{Historia de Usuario} & \cellcolor{tblHeader}\textbf{ID: HU09} & \multicolumn{4}{>{\raggedright\arraybackslash}X}{\cellcolor{tblHeader}\textbf{Título:} Validar Datos Antes del Cálculo de Frecuencias} \\
-                \hline
-                    \multicolumn{6}{l}{\textbf{Rol/Usuario:} Usuario Final} \\
-                \hline
-                    \multicolumn{6}{>{\raggedright\arraybackslash}p{0.978\linewidth}}{\cellcolor{tblHeader}\textbf{Descripción:}} \\
-                \hline
-                    \multicolumn{6}{l}{\textit{Como} usuario} \\
-                    \multicolumn{6}{l}{\textit{Quiero / Deseo / Necesito} que los datos se validen antes de un cálculo de frecuencias} \\
-                    \multicolumn{6}{l}{\textit{Para} evitar resultados erroneos.} \\
-                \hline
-                    % Aqui ajusto "manualmente" el ancho igual que en la primera fila, ya que aqui se veia que solo ocupaba 0.1 y no los 0.45\textwidth
-                    % Puedes colocar los comandos de alineacion personalizados para manipular el ancho que abarcara "\multicolumn"
-                    \multicolumn{3}{C{0.48\linewidth}|}{\cellcolor{tblHeader}\textbf{Estimación:} 7} & \multicolumn{3}{>{\raggedright\arraybackslash}p{0.473\linewidth}}{\centering \cellcolor{tblHeader}\textbf{Prioridad:} \alta{ALTO}} \\
-                \hline
-                    \multicolumn{6}{>{\raggedright\arraybackslash}p{0.977\linewidth}}{\centering \cellcolor{tblHeader}\textbf{Criterios o Pruebas de Aceptación}} \\
-                \hline
-                    \multicolumn{6}{L{\linewidth}}{
-                        \begin{itemize}
-                            \item \textit{Dado} que ingreso mis datos para analizarlos \par
-                            \textit{Entonces} el sistema valida que los datos sean numéricos o no numéricos.
-                            \item \textit{Dado} que ingreso mis datos para analizarlos \par
-                            \textit{Entonces} el sistema valida que los datos numéricos estén bien escritos.
-                            \item \textit{Dado} que ingreso datos no válidos \par
-                            \textit{Entonces} el sistema muestra un mensaje de error.
+                            \item \textit{Dado} un conjunto de datos cuantitativos continuos.
+                            \item \textit{Cuando} el sistema detecta alta variabilidad.
+                            \item \textit{Entonces} sugiere la creación de intervalos y permite definir el número de clases o amplitud.
                         \end{itemize}
                     } \\
                 \hline
@@ -504,277 +244,30 @@
     \section{Módulo Cálculo de Medidas de Resumen}
 
         \begin{table}[H]
-            \caption{HU10}
-            \label{tab:table-hu10}
-            \begin{tabularx}{\linewidth}{C{0.2\linewidth} | C{0.1\linewidth} | C{0.15\linewidth} | C{0.15\linewidth} | C{0.15\linewidth} | C{0.15\linewidth}}
+            \caption{HU03 - Medidas de Tendencia Central y Dispersión}
+            \label{tab:table-hu03}
+            \begin{tabularx}{\linewidth}{C{0.2\linewidth} | C{0.1\linewidth} | X }
                 \hline
-                    % Aqui ajusto el ancho "manualmente" para que "\multicolumn" abarque las 4 columnas con el ancho correcto
-                    \cellcolor{tblHeader}\textbf{Historia de Usuario} & \cellcolor{tblHeader}\textbf{ID: HU10} & \multicolumn{4}{>{\raggedright\arraybackslash}X}{\cellcolor{tblHeader}\textbf{Título:} Cálculo de Medidas de Tendencia Central} \\
+                    \cellcolor{tblHeader}\textbf{Historia de Usuario} & \cellcolor{tblHeader}\textbf{ID: HU03} & \cellcolor{tblHeader}\textbf{Título:} Cálculo de Estadísticos Descriptivos \\
                 \hline
-                    \multicolumn{6}{l}{\textbf{Rol/Usuario:} Usuario Final} \\
+                    \multicolumn{3}{l}{\textbf{Rol/Usuario:} Usuario Final} \\
                 \hline
-                    \multicolumn{6}{>{\raggedright\arraybackslash}p{0.978\linewidth}}{\cellcolor{tblHeader}\textbf{Descripción:}} \\
+                    \multicolumn{3}{>{\raggedright\arraybackslash}p{0.978\linewidth}}{\cellcolor{tblHeader}\textbf{Descripción:}} \\
                 \hline
-                    \multicolumn{6}{l}{\textit{Como} usuario} \\
-                    \multicolumn{6}{l}{\textit{Quiero / Deseo / Necesito} calcular medidas de tendencia central, lo cual incluye media, mediana y moda} \\
-                    \multicolumn{6}{l}{\textit{Para} resumir mis datos en un solo valor representativo.} \\
+                    \multicolumn{3}{l}{\textit{Como} usuario} \\
+                    \multicolumn{3}{l}{\textit{Quiero} obtener la media, mediana, moda, varianza y desviación estándar} \\
+                    \multicolumn{3}{l}{\textit{Para} describir el comportamiento central y la variabilidad de mis datos.} \\
                 \hline
-                    % Aqui ajusto "manualmente" el ancho igual que en la primera fila, ya que aqui se veia que solo ocupaba 0.1 y no los 0.45\textwidth
-                    % Puedes colocar los comandos de alineacion personalizados para manipular el ancho que abarcara "\multicolumn"
-                    \multicolumn{3}{C{0.48\linewidth}|}{\cellcolor{tblHeader}\textbf{Estimación:} 5} & \multicolumn{3}{>{\raggedright\arraybackslash}p{0.473\linewidth}}{\centering \cellcolor{tblHeader}\textbf{Prioridad:} \alta{ALTO}}\\
+                    \multicolumn{1}{C{0.32\linewidth}|}{\cellcolor{tblHeader}\textbf{Estimación:} 6} & \multicolumn{2}{>{\raggedright\arraybackslash}p{0.65\linewidth}}{\centering \cellcolor{tblHeader}\textbf{Prioridad:} \alta{ALTO}} \\
                 \hline
-                    \multicolumn{6}{>{\raggedright\arraybackslash}p{0.977\linewidth}}{\centering \cellcolor{tblHeader}\textbf{Criterios o Pruebas de Aceptación}} \\
+                    \multicolumn{3}{>{\raggedright\arraybackslash}p{0.977\linewidth}}{\centering \cellcolor{tblHeader}\textbf{Criterios o Pruebas de Aceptación}} \\
                 \hline
-                    \multicolumn{6}{L{\linewidth}}{
+                    \multicolumn{3}{L{\linewidth}}{
                         \begin{itemize}
-                            \item \textit{Dado} que calculo las frecuencias para mis datos \par
-                            \textit{Entonces} se muestra las medidas de tendencia central.
-                        \end{itemize}
-                    } \\
-                \hline
-            \end{tabularx}
-        \end{table}
-
-        \begin{table}[H]
-            \caption{HU11}
-            \label{tab:table-hu11}
-            \begin{tabularx}{\linewidth}{C{0.2\linewidth} | C{0.1\linewidth} | C{0.15\linewidth} | C{0.15\linewidth} | C{0.15\linewidth} | C{0.15\linewidth}}
-                \hline
-                    % Aqui ajusto el ancho "manualmente" para que "\multicolumn" abarque las 4 columnas con el ancho correcto
-                    \cellcolor{tblHeader}\textbf{Historia de Usuario} & \cellcolor{tblHeader}\textbf{ID: HU11} & \multicolumn{4}{>{\raggedright\arraybackslash}X}{\cellcolor{tblHeader}\textbf{Título:} Cálculo de Medidas de Dispersión} \\
-                \hline
-                    \multicolumn{6}{l}{\textbf{Rol/Usuario:} Usuario Final} \\
-                \hline
-                    \multicolumn{6}{>{\raggedright\arraybackslash}p{0.978\linewidth}}{\cellcolor{tblHeader}\textbf{Descripción:}} \\
-                \hline
-                    \multicolumn{6}{l}{\textit{Como} usuario} \\
-                    \multicolumn{6}{l}{\textit{Quiero / Deseo / Necesito} calcular medidas de dispersión, lo cual incluye varianza, desviación estándar y coeficiente de} \\
-                    \multicolumn{6}{l}{variación porcentual} \\
-                    \multicolumn{6}{l}{\textit{Para} determinar qué tan alejados están los datos respecto a un valor central (media o mediana), indicando la variabilidad,} \\
-                    \multicolumn{6}{l}{consistencia o diversidad de un conjunto de datos.} \\
-                \hline
-                    % Aqui ajusto "manualmente" el ancho igual que en la primera fila, ya que aqui se veia que solo ocupaba 0.1 y no los 0.45\textwidth
-                    % Puedes colocar los comandos de alineacion personalizados para manipular el ancho que abarcara "\multicolumn"
-                    \multicolumn{3}{C{0.48\linewidth}|}{\cellcolor{tblHeader}\textbf{Estimación:} 5} & \multicolumn{3}{>{\raggedright\arraybackslash}p{0.473\linewidth}}{\centering \cellcolor{tblHeader}\textbf{Prioridad:} \alta{ALTO}} \\
-                \hline
-                    \multicolumn{6}{>{\raggedright\arraybackslash}p{0.977\linewidth}}{\centering \cellcolor{tblHeader}\textbf{Criterios o Pruebas de Aceptación}} \\
-                \hline
-                    \multicolumn{6}{L{\linewidth}}{
-                        \begin{itemize}
-                            \item \textit{Dado} que calculo las frecuencias para mis datos \par
-                            \textit{Entonces} se muestra las medidas de dispersión.
-                        \end{itemize}
-                    } \\
-                \hline
-            \end{tabularx}
-        \end{table}
-
-        \begin{table}[H]
-            \caption{HU12}
-            \label{tab:table-hu12}
-            \begin{tabularx}{\linewidth}{C{0.2\linewidth} | C{0.1\linewidth} | C{0.15\linewidth} | C{0.15\linewidth} | C{0.15\linewidth} | C{0.15\linewidth}}
-                \hline
-                    % Aqui ajusto el ancho "manualmente" para que "\multicolumn" abarque las 4 columnas con el ancho correcto
-                    \cellcolor{tblHeader}\textbf{Historia de Usuario} & \cellcolor{tblHeader}\textbf{ID: HU12} & \multicolumn{4}{>{\raggedright\arraybackslash}X}{\cellcolor{tblHeader}\textbf{Título:} Cálculo de Medidas de Posición} \\
-                \hline
-                    \multicolumn{6}{l}{\textbf{Rol/Usuario:} Usuario Final} \\
-                \hline
-                    \multicolumn{6}{>{\raggedright\arraybackslash}p{0.978\linewidth}}{\cellcolor{tblHeader}\textbf{Descripción:}} \\
-                \hline
-                    \multicolumn{6}{l}{\textit{Como} usuario} \\
-                    \multicolumn{6}{l}{\textit{Quiero / Deseo / Necesito} calcular las medidas de posición, lo cual incluye los cuartiles, deciles y percentiles.} \\
-                    \multicolumn{6}{l}{\textit{Para} para resumir, analizar y dividir mis datos en partes porcentuales iguales.} \\
-                \hline
-                    % Aqui ajusto "manualmente" el ancho igual que en la primera fila, ya que aqui se veia que solo ocupaba 0.1 y no los 0.45\textwidth
-                    % Puedes colocar los comandos de alineacion personalizados para manipular el ancho que abarcara "\multicolumn"
-                    \multicolumn{3}{C{0.48\linewidth}|}{\cellcolor{tblHeader}\textbf{Estimación:} 6} & \multicolumn{3}{>{\raggedright\arraybackslash}p{0.473\linewidth}}{\centering \cellcolor{tblHeader}\textbf{Prioridad:} \alta{ALTO}} \\
-                \hline
-                    \multicolumn{6}{>{\raggedright\arraybackslash}p{0.977\linewidth}}{\centering \cellcolor{tblHeader}\textbf{Criterios o Pruebas de Aceptación}} \\
-                \hline
-                    \multicolumn{6}{L{\linewidth}}{
-                        \begin{itemize}
-                            \item \textit{Dado} que calculo las frecuencias para mis datos \par
-                            \textit{Entonces} se muestra las medidas de posición.
-                        \end{itemize}
-                    } \\
-                \hline
-            \end{tabularx}
-        \end{table}
-
-        \begin{table}[H]
-            \caption{HU13}
-            \label{tab:table-hu13}
-            \begin{tabularx}{\linewidth}{C{0.2\linewidth} | C{0.1\linewidth} | C{0.15\linewidth} | C{0.15\linewidth} | C{0.15\linewidth} | C{0.15\linewidth}}
-                \hline
-                    % Aqui ajusto el ancho "manualmente" para que "\multicolumn" abarque las 4 columnas con el ancho correcto
-                    \cellcolor{tblHeader}\textbf{Historia de Usuario} & \cellcolor{tblHeader}\textbf{ID: HU13} & \multicolumn{4}{>{\raggedright\arraybackslash}X}{\cellcolor{tblHeader}\textbf{Título:} Cálculo de Medidas de Forma} \\
-                \hline
-                    \multicolumn{6}{l}{\textbf{Rol/Usuario:} Usuario Final} \\
-                \hline
-                    \multicolumn{6}{>{\raggedright\arraybackslash}p{0.978\linewidth}}{\cellcolor{tblHeader}\textbf{Descripción:}} \\
-                \hline
-                    \multicolumn{6}{l}{\textit{Como} usuario} \\
-                    \multicolumn{6}{l}{\textit{Quiero / Deseo / Necesito} calcular medidas de forma, lo cual incluye asimetría, coef. de asimetría de Kurtosis, de Fisher,} \\
-                    \multicolumn{6}{l}{de Pearson y de Bowley.} \\
-                    \multicolumn{6}{l}{\textit{Para} determinar el grado y la dirección en que mis datos se desvían de la simetría (forma de campana) sin necesidad de} \\
-                    \multicolumn{6}{l}{graficarlos.} \\
-                \hline
-                    % Aqui ajusto "manualmente" el ancho igual que en la primera fila, ya que aqui se veia que solo ocupaba 0.1 y no los 0.45\textwidth
-                    % Puedes colocar los comandos de alineacion personalizados para manipular el ancho que abarcara "\multicolumn"
-                    \multicolumn{3}{C{0.48\linewidth}|}{\cellcolor{tblHeader}\textbf{Estimación:} 8} & \multicolumn{3}{>{\raggedright\arraybackslash}p{0.473\linewidth}}{\centering \cellcolor{tblHeader}\textbf{Prioridad:} \baja{BAJO}} \\
-                \hline
-                    \multicolumn{6}{>{\raggedright\arraybackslash}p{0.977\linewidth}}{\centering \cellcolor{tblHeader}\textbf{Criterios o Pruebas de Aceptación}} \\
-                \hline
-                    \multicolumn{6}{L{\linewidth}}{
-                        \begin{itemize}
-                            \item \textit{Dado} que calculo las frecuencias para mis datos \par
-                            \textit{Entonces} se muestra las medidas de forma junto con su respectiva conclusión (si es asimétrica positiva, negativa o nula).
-                        \end{itemize}
-                    } \\
-                \hline
-            \end{tabularx}
-        \end{table}
-
-        \begin{table}[H]
-            \caption{HU14}
-            \label{tab:table-hu14}
-            \begin{tabularx}{\linewidth}{C{0.2\linewidth} | C{0.1\linewidth} | C{0.15\linewidth} | C{0.15\linewidth} | C{0.15\linewidth} | C{0.15\linewidth}}
-                \hline
-                    % Aqui ajusto el ancho "manualmente" para que "\multicolumn" abarque las 4 columnas con el ancho correcto
-                    \cellcolor{tblHeader}\textbf{Historia de Usuario} & \cellcolor{tblHeader}\textbf{ID: HU14} & \multicolumn{4}{>{\raggedright\arraybackslash}X}{\cellcolor{tblHeader}\textbf{Título:} Cálculo de Medidas de Resumen para Muestra y Población} \\
-                \hline
-                    \multicolumn{6}{l}{\textbf{Rol/Usuario:} Usuario Final} \\
-                \hline
-                    \multicolumn{6}{>{\raggedright\arraybackslash}p{0.978\linewidth}}{\cellcolor{tblHeader}\textbf{Descripción:}} \\
-                \hline
-                    \multicolumn{6}{l}{\textit{Como} usuario} \\
-                    \multicolumn{6}{l}{\textit{Quiero / Deseo / Necesito} poder calcular medidas de resumen de datos provenientes de una población o muestra} \\
-                    \multicolumn{6}{l}{\textit{Para} diferenciar entre describir un conjunto completo de datos o estimar características de una población mayor a partir de} \\
-                    \multicolumn{6}{l}{un subconjunto.} \\
-                \hline
-                    % Aqui ajusto "manualmente" el ancho igual que en la primera fila, ya que aqui se veia que solo ocupaba 0.1 y no los 0.45\textwidth
-                    % Puedes colocar los comandos de alineacion personalizados para manipular el ancho que abarcara "\multicolumn"
-                    \multicolumn{3}{C{0.48\linewidth}|}{\cellcolor{tblHeader}\textbf{Estimación:} 7} & \multicolumn{3}{>{\raggedright\arraybackslash}p{0.473\linewidth}}{\centering \cellcolor{tblHeader}\textbf{Prioridad:} \baja{BAJO}} \\
-                \hline
-                    \multicolumn{6}{>{\raggedright\arraybackslash}p{0.977\linewidth}}{\centering \cellcolor{tblHeader}\textbf{Criterios o Pruebas de Aceptación}} \\
-                \hline
-                    \multicolumn{6}{L{\linewidth}}{
-                        \begin{itemize}
-                            \item \textit{Dado} que ingreso mis datos \par
-                            \textit{Entonces} el sistema me permite seleccionar si mis datos son de una población o una muestra antes del cálculo.
-                            \item \textit{Dado} que ingreso mis datos \par
-                            \textit{Cuando} no especifico si mis datos son de una población o muestra \par
-                            \textit{Entonces} el sistema me muestra una advertencia y no me permite continuar con el cálculo hasta especificar esto.
-                        \end{itemize}
-                    } \\
-                \hline
-            \end{tabularx}
-        \end{table}
-
-        \begin{table}[H]
-            \caption{HU15}
-            \label{tab:table-hu15}
-            \begin{tabularx}{\linewidth}{C{0.2\linewidth} | C{0.1\linewidth} | C{0.15\linewidth} | C{0.15\linewidth} | C{0.15\linewidth} | C{0.15\linewidth}}
-                \hline
-                    % Aqui ajusto el ancho "manualmente" para que "\multicolumn" abarque las 4 columnas con el ancho correcto
-                    \cellcolor{tblHeader}\textbf{Historia de Usuario} & \cellcolor{tblHeader}\textbf{ID: HU15} & \multicolumn{4}{>{\raggedright\arraybackslash}X}{\cellcolor{tblHeader}\textbf{Título:} Ajustar los Decimales de las Medidas de Resumen Obtenidas} \\
-                \hline
-                    \multicolumn{6}{l}{\textbf{Rol/Usuario:} Usuario Final} \\
-                \hline
-                    \multicolumn{6}{>{\raggedright\arraybackslash}p{0.978\linewidth}}{\cellcolor{tblHeader}\textbf{Descripción:}} \\
-                \hline
-                    \multicolumn{6}{l}{\textit{Como} usuario} \\
-                    \multicolumn{6}{l}{\textit{Quiero / Deseo / Necesito} ajustar el número de decimales de las medidas de resumen obtenidas} \\
-                    \multicolumn{6}{l}{\textit{Para} visualizar cualquier variación en los resultados.} \\
-                \hline
-                    % Aqui ajusto "manualmente" el ancho igual que en la primera fila, ya que aqui se veia que solo ocupaba 0.1 y no los 0.45\textwidth
-                    % Puedes colocar los comandos de alineacion personalizados para manipular el ancho que abarcara "\multicolumn"
-                    \multicolumn{3}{C{0.48\linewidth}|}{\cellcolor{tblHeader}\textbf{Estimación:} 7} & \multicolumn{3}{>{\raggedright\arraybackslash}p{0.473\linewidth}}{\centering \cellcolor{tblHeader}\textbf{Prioridad:} \media{MEDIO}} \\
-                \hline
-                    \multicolumn{6}{>{\raggedright\arraybackslash}p{0.977\linewidth}}{\centering \cellcolor{tblHeader}\textbf{Criterios o Pruebas de Aceptación}} \\
-                \hline
-                    \multicolumn{6}{L{\linewidth}}{
-                        \begin{itemize}
-                            \item \textit{Dado} que obtengo las medidas de resumen \par
-                            \textit{Entonces} el sistema me muestra una pequeña ventana para ajustar el número de decimales de las medidas de resumen obtenidas.
-                            \item \textit{Dado} que obtengo las medidas de resumen \par
-                            \textit{Cuando} selecciono un número de decimales positivos entre 2 y 25 \par
-                            \textit{Entonces} el sistema me muestra los resultados con la cantidad de decimales especificada.
-                            \item \textit{Dado} que obtengo las medidas de resumen \par
-                            \textit{Cuando} especifico un número de decimales negativo o fuera del rango permitido \par
-                            \textit{Entonces} el sistema muestra un mensaje de error.
-                        \end{itemize}
-                    } \\
-                \hline
-            \end{tabularx}
-        \end{table}
-
-        \begin{table}[H]
-            \caption{HU16}
-            \label{tab:table-hu16}
-            \begin{tabularx}{\linewidth}{C{0.2\linewidth} | C{0.1\linewidth} | C{0.15\linewidth} | C{0.15\linewidth} | C{0.15\linewidth} | C{0.15\linewidth}}
-                \hline
-                    % Aqui ajusto el ancho "manualmente" para que "\multicolumn" abarque las 4 columnas con el ancho correcto
-                    \cellcolor{tblHeader}\textbf{Historia de Usuario} & \cellcolor{tblHeader}\textbf{ID: HU16} & \multicolumn{4}{>{\raggedright\arraybackslash}X}{\cellcolor{tblHeader}\textbf{Título:} Vista Independiente de Medidas de Resumen Obtenidas para cada Variable Analizada} \\
-                \hline
-                    \multicolumn{6}{l}{\textbf{Rol/Usuario:} Usuario Final} \\
-                \hline
-                    \multicolumn{6}{>{\raggedright\arraybackslash}p{0.978\linewidth}}{\cellcolor{tblHeader}\textbf{Descripción:}} \\
-                \hline
-                    \multicolumn{6}{l}{\textit{Como} usuario} \\
-                    \multicolumn{6}{l}{\textit{Quiero / Deseo / Necesito} que cada variable analizada de mi conjunto de datos tenga una vista independiente de las Medidas} \\
-                    \multicolumn{6}{l}{de Resumen Obtenidas} \\
-                    \multicolumn{6}{l}{\textit{Para} mejorar la visualización de resultados multivariable.} \\
-                \hline
-                    % Aqui ajusto "manualmente" el ancho igual que en la primera fila, ya que aqui se veia que solo ocupaba 0.1 y no los 0.45\textwidth
-                    % Puedes colocar los comandos de alineacion personalizados para manipular el ancho que abarcara "\multicolumn"
-                    \multicolumn{3}{C{0.48\linewidth}|}{\cellcolor{tblHeader}\textbf{Estimación:} 8} & \multicolumn{3}{>{\raggedright\arraybackslash}p{0.473\linewidth}}{\centering \cellcolor{tblHeader}\textbf{Prioridad:} \media{MEDIO}} \\
-                \hline
-                    \multicolumn{6}{>{\raggedright\arraybackslash}p{0.977\linewidth}}{\centering \cellcolor{tblHeader}\textbf{Criterios o Pruebas de Aceptación}} \\
-                \hline
-                    \multicolumn{6}{L{\linewidth}}{
-                        \begin{itemize}
-                            \item \textit{Dado} que ingreso datos de múltiples variables numéricas y/o no numéricas \par
-                            \textit{Entonces} el sistema me muestra las medidas de resumen obtenidas en una vista independiente para cada variable analizada.
-                            \item \textit{Dado} que estoy analizando múltiples variables \par
-                            \textit{Cuando} el cálculo para una variable falla \par
-                            \textit{Entonces} el sistema muestra un mensaje de error y muestra los resultados para las variables que no dieron error.
-                        \end{itemize}
-                    } \\
-                \hline
-            \end{tabularx}
-        \end{table}
-
-        \begin{table}[H]
-            \caption{HU17}
-            \label{tab:table-hu17}
-            \begin{tabularx}{\linewidth}{C{0.2\linewidth} | C{0.1\linewidth} | C{0.15\linewidth} | C{0.15\linewidth} | C{0.15\linewidth} | C{0.15\linewidth}}
-                \hline
-                    % Aqui ajusto el ancho "manualmente" para que "\multicolumn" abarque las 4 columnas con el ancho correcto
-                    \cellcolor{tblHeader}\textbf{Historia de Usuario} & \cellcolor{tblHeader}\textbf{ID: HU17} & \multicolumn{4}{>{\raggedright\arraybackslash}X}{\cellcolor{tblHeader}\textbf{Título:} Validar Datos Antes del Cálculo de Medidas de Resumen} \\
-                \hline
-                    \multicolumn{6}{l}{\textbf{Rol/Usuario:} Usuario Final} \\
-                \hline
-                    \multicolumn{6}{>{\raggedright\arraybackslash}p{0.978\linewidth}}{\cellcolor{tblHeader}\textbf{Descripción:}} \\
-                \hline
-                    \multicolumn{6}{l}{\textit{Como} usuario} \\
-                    \multicolumn{6}{l}{\textit{Quiero / Deseo / Necesito} que los datos se validen antes de un cálculo de frecuencias} \\
-                    \multicolumn{6}{l}{\textit{Para} evitar resultados erroneos.} \\
-                \hline
-                    % Aqui ajusto "manualmente" el ancho igual que en la primera fila, ya que aqui se veia que solo ocupaba 0.1 y no los 0.45\textwidth
-                    % Puedes colocar los comandos de alineacion personalizados para manipular el ancho que abarcara "\multicolumn"
-                    \multicolumn{3}{C{0.48\linewidth}|}{\cellcolor{tblHeader}\textbf{Estimación:} 7} & \multicolumn{3}{>{\raggedright\arraybackslash}p{0.473\linewidth}}{\centering \cellcolor{tblHeader}\textbf{Prioridad:} \alta{ALTO}} \\
-                \hline
-                    \multicolumn{6}{>{\raggedright\arraybackslash}p{0.977\linewidth}}{\centering \cellcolor{tblHeader}\textbf{Criterios o Pruebas de Aceptación}} \\
-                \hline
-                    \multicolumn{6}{L{\linewidth}}{
-                        \begin{itemize}
-                            \item \textit{Dado} que ingreso mis datos para analizarlos \par
-                            \textit{Entonces} el sistema valida que los datos sean numéricos o no numéricos.
-                            \item \textit{Dado} que ingreso mis datos para analizarlos \par
-                            \textit{Entonces} el sistema valida que los datos numéricos estén bien escritos.
-                            \item \textit{Dado} que ingreso datos no válidos \par
-                            \textit{Entonces} el sistema muestra un mensaje de error.
+                            \item \textit{Dado} un dataset numérico.
+                            \item \textit{Cuando} selecciono "Medidas de Resumen".
+                            \item \textit{Entonces} el sistema calcula y muestra todos los estadísticos descriptivos básicos.
+                            \item \textit{Entonces} permite elegir entre cálculo para muestra o población (R15).
                         \end{itemize}
                     } \\
                 \hline
@@ -786,345 +279,30 @@
     \section{Módulo Pruebas de Hipótesis}
 
         \begin{table}[H]
-            \caption{HU18}
-            \label{tab:table-hu18}
-            \begin{tabularx}{\linewidth}{C{0.2\linewidth} | C{0.1\linewidth} | C{0.15\linewidth} | C{0.15\linewidth} | C{0.15\linewidth} | C{0.15\linewidth}}
+            \caption{HU04 - Pruebas de Hipótesis T-test}
+            \label{tab:table-hu04}
+            \begin{tabularx}{\linewidth}{C{0.2\linewidth} | C{0.1\linewidth} | X }
                 \hline
-                    % Aqui ajusto el ancho "manualmente" para que "\multicolumn" abarque las 4 columnas con el ancho correcto
-                    \cellcolor{tblHeader}\textbf{Historia de Usuario} & \cellcolor{tblHeader}\textbf{ID: HU18} & \multicolumn{4}{>{\raggedright\arraybackslash}X}{\cellcolor{tblHeader}\textbf{Título:} Cálculo de Pruebas de Hipótesis T-test para una y dos muestras} \\
+                    \cellcolor{tblHeader}\textbf{Historia de Usuario} & \cellcolor{tblHeader}\textbf{ID: HU04} & \cellcolor{tblHeader}\textbf{Título:} Inferencias con T-test \\
                 \hline
-                    \multicolumn{6}{l}{\textbf{Rol/Usuario:} Usuario Final} \\
+                    \multicolumn{3}{l}{\textbf{Rol/Usuario:} Investigador / Estudiante} \\
                 \hline
-                    \multicolumn{6}{>{\raggedright\arraybackslash}p{0.978\linewidth}}{\cellcolor{tblHeader}\textbf{Descripción:}} \\
+                    \multicolumn{3}{>{\raggedright\arraybackslash}p{0.978\linewidth}}{\cellcolor{tblHeader}\textbf{Descripción:}} \\
                 \hline
-                    \multicolumn{6}{l}{\textit{Como} usuario} \\
-                    \multicolumn{6}{l}{\textit{Quiero / Deseo / Necesito} calcular pruebas de hipótesis T-test para 1 y 2 muestras} \\
-                    \multicolumn{6}{l}{\textit{Para} determinar si existen diferencias significativas entre las medias de dos grupos, o entre la media de un grupo y un valor teórico conocido.} \\
+                    \multicolumn{3}{l}{\textit{Como} investigador} \\
+                    \multicolumn{3}{l}{\textit{Quiero} realizar pruebas t-test para una o dos muestras} \\
+                    \multicolumn{3}{l}{\textit{Para} determinar si existen diferencias significativas entre medias.} \\
                 \hline
-                    % Aqui ajusto "manualmente" el ancho igual que en la primera fila, ya que aqui se veia que solo ocupaba 0.1 y no los 0.45\textwidth
-                    % Puedes colocar los comandos de alineacion personalizados para manipular el ancho que abarcara "\multicolumn"
-                    \multicolumn{3}{C{0.48\linewidth}|}{\cellcolor{tblHeader}\textbf{Estimación:} 8} & \multicolumn{3}{>{\raggedright\arraybackslash}p{0.473\linewidth}}{\centering \cellcolor{tblHeader}\textbf{Prioridad:} \alta{ALTO}} \\
+                    \multicolumn{1}{C{0.32\linewidth}|}{\cellcolor{tblHeader}\textbf{Estimación:} 8} & \multicolumn{2}{>{\raggedright\arraybackslash}p{0.65\linewidth}}{\centering \cellcolor{tblHeader}\textbf{Prioridad:} \alta{ALTO}} \\
                 \hline
-                    \multicolumn{6}{>{\raggedright\arraybackslash}p{0.977\linewidth}}{\centering \cellcolor{tblHeader}\textbf{Criterios o Pruebas de Aceptación}} \\
+                    \multicolumn{3}{>{\raggedright\arraybackslash}p{0.977\linewidth}}{\centering \cellcolor{tblHeader}\textbf{Criterios o Pruebas de Aceptación}} \\
                 \hline
-                    \multicolumn{6}{L{\linewidth}}{
+                    \multicolumn{3}{L{\linewidth}}{
                         \begin{itemize}
-                            \item \textit{Dado} que ingreso mis datos de una muestra o dos a analizar \par
-                            \textit{Cuando} no especifico hipótesis válidas ($H_0 \textrm{y} H_1$) \par
-                            \textit{Entonces} el sistema me muestra una advertencia evitándome continuar.
-                            \item \textit{Dado} que ingreso mis datos de una muestra o dos a analizar \par
-                            \textit{Cuando} no especifico el nivel de significancia (\alpha)
-                            \textit{Entonces} el sistema me muestra una advertencia evitándome continuar.
-                            \item \textit{Dado} que calculo las pruebas de hipótesis \par
-                            \textit{Entonces} el sistema me muestra la decisión (rechazar o aceptar $H_0$) junto con los resultados numéricos y la comparación con las hipótesis.
-                        \end{itemize}
-                    } \\
-                \hline
-            \end{tabularx}
-        \end{table}
-
-        \begin{table}[H]
-            \caption{HU19}
-            \label{tab:table-hu19}
-            \begin{tabularx}{\linewidth}{C{0.2\linewidth} | C{0.1\linewidth} | C{0.15\linewidth} | C{0.15\linewidth} | C{0.15\linewidth} | C{0.15\linewidth}}
-                \hline
-                    % Aqui ajusto el ancho "manualmente" para que "\multicolumn" abarque las 4 columnas con el ancho correcto
-                    \cellcolor{tblHeader}\textbf{Historia de Usuario} & \cellcolor{tblHeader}\textbf{ID: HU19} & \multicolumn{4}{>{\raggedright\arraybackslash}X}{\cellcolor{tblHeader}\textbf{Título:} Cálculo de Pruebas de Hipótesis ANOVA (uno y varios factores)} \\
-                \hline
-                    \multicolumn{6}{l}{\textbf{Rol/Usuario:} Usuario Final} \\
-                \hline
-                    \multicolumn{6}{>{\raggedright\arraybackslash}p{0.978\linewidth}}{\cellcolor{tblHeader}\textbf{Descripción:}} \\
-                \hline
-                    \multicolumn{6}{l}{\textit{Como} usuario} \\
-                    \multicolumn{6}{l}{\textit{Quiero / Deseo / Necesito} comparar más de dos grupos de datos al mismo tiempo, analizando una unica variable independiente o más de una variable a la vez} \\
-                    \multicolumn{6}{l}{\textit{Para} ver si existe o no una diferencia entre los grupos analizados.} \\
-                \hline
-                    % Aqui ajusto "manualmente" el ancho igual que en la primera fila, ya que aqui se veia que solo ocupaba 0.1 y no los 0.45\textwidth
-                    % Puedes colocar los comandos de alineacion personalizados para manipular el ancho que abarcara "\multicolumn"
-                    \multicolumn{3}{C{0.48\linewidth}|}{\cellcolor{tblHeader}\textbf{Estimación:} 9} & \multicolumn{3}{>{\raggedright\arraybackslash}p{0.473\linewidth}}{\centering \cellcolor{tblHeader}\textbf{Prioridad:} \baja{BAJO}} \\
-                \hline
-                    \multicolumn{6}{>{\raggedright\arraybackslash}p{0.977\linewidth}}{\centering \cellcolor{tblHeader}\textbf{Criterios o Pruebas de Aceptación}} \\
-                \hline
-                    \multicolumn{6}{L{\linewidth}}{
-                        \begin{itemize}
-                            \item \textit{Dado} que ingreso mis grupos de datos y especifico que representan a una única variable. \par
-                            \textit{Entonces} el sistema calcula el ANOVA para un factor.
-                            \item \textit{Dado} que ingreso mis grupos de datos y especifico cuáles representan a que variable. \par
-                            \textit{Entonces} el sistema calcula el ANOVA para varios factores.
-                            \item \textit{Dado} que ingreso un grupo de datos \par
-                            \textit{Entonces} el sistema me muestra un mensaje de error.
-                        \end{itemize}
-                    } \\
-                \hline
-            \end{tabularx}
-        \end{table}
-
-        \begin{table}[H]
-            \caption{HU20}
-            \label{tab:table-hu20}
-            \begin{tabularx}{\linewidth}{C{0.2\linewidth} | C{0.1\linewidth} | C{0.15\linewidth} | C{0.15\linewidth} | C{0.15\linewidth} | C{0.15\linewidth}}
-                \hline
-                    % Aqui ajusto el ancho "manualmente" para que "\multicolumn" abarque las 4 columnas con el ancho correcto
-                    \cellcolor{tblHeader}\textbf{Historia de Usuario} & \cellcolor{tblHeader}\textbf{ID: HU20} & \multicolumn{4}{>{\raggedright\arraybackslash}X}{\cellcolor{tblHeader}\textbf{Título:} Cálculo de Pruebas no Paramétricas} \\
-                \hline
-                    \multicolumn{6}{l}{\textbf{Rol/Usuario:} Usuario Final} \\
-                \hline
-                    \multicolumn{6}{>{\raggedright\arraybackslash}p{0.978\linewidth}}{\cellcolor{tblHeader}\textbf{Descripción:}} \\
-                \hline
-                    \multicolumn{6}{l}{\textit{Como} usuario} \\
-                    \multicolumn{6}{l}{\textit{Quiero / Deseo / Necesito} comparar dos o más muestras pequeñas, ordinales o categóricos, y no normales (asimétricas)} \\
-                    \multicolumn{6}{l}{\textit{Para} no verme limitado cuando desconozco la distribución de la población o mis datos no siguen una distribución normal} \\
-                \hline
-                    % Aqui ajusto "manualmente" el ancho igual que en la primera fila, ya que aqui se veia que solo ocupaba 0.1 y no los 0.45\textwidth
-                    % Puedes colocar los comandos de alineacion personalizados para manipular el ancho que abarcara "\multicolumn"
-                    \multicolumn{3}{C{0.48\linewidth}|}{\cellcolor{tblHeader}\textbf{Estimación:} 8} & \multicolumn{3}{>{\raggedright\arraybackslash}p{0.473\linewidth}}{\centering \cellcolor{tblHeader}\textbf{Prioridad:} \baja{BAJO}} \\
-                \hline
-                    \multicolumn{6}{>{\raggedright\arraybackslash}p{0.977\linewidth}}{\centering \cellcolor{tblHeader}\textbf{Criterios o Pruebas de Aceptación}} \\
-                \hline
-                    \multicolumn{6}{L{\linewidth}}{
-                        \begin{itemize}
-                            \item \textit{Dado} que ingreso datos de 2 grupos independientes \par
-                            \textit{Entonces} el sistema calcula y muestra los resultados de la Prueba de Mann-Whitney.
-                            \item \textit{Dado} que ingreso datos de más de 2 grupos \par
-                            \textit{Entonces} el sistema calcula y muestra los resultados de la Prueba de Kruskal-Wallis.
-                        \end{itemize}
-                    } \\
-                \hline
-            \end{tabularx}
-        \end{table}
-
-        \begin{table}[H]
-            \caption{HU21}
-            \label{tab:table-hu21}
-            \begin{tabularx}{\linewidth}{C{0.2\linewidth} | C{0.1\linewidth} | C{0.15\linewidth} | C{0.15\linewidth} | C{0.15\linewidth} | C{0.15\linewidth}}
-                \hline
-                    % Aqui ajusto el ancho "manualmente" para que "\multicolumn" abarque las 4 columnas con el ancho correcto
-                    \cellcolor{tblHeader}\textbf{Historia de Usuario} & \cellcolor{tblHeader}\textbf{ID: HU21} & \multicolumn{4}{>{\raggedright\arraybackslash}X}{\cellcolor{tblHeader}\textbf{Título:} Cálculo de Pruebas de Chi-cuadrado ($x^2$)} \\
-                \hline
-                    \multicolumn{6}{l}{\textbf{Rol/Usuario:} Usuario Final} \\
-                \hline
-                    \multicolumn{6}{>{\raggedright\arraybackslash}p{0.978\linewidth}}{\cellcolor{tblHeader}\textbf{Descripción:}} \\
-                \hline
-                    \multicolumn{6}{l}{\textit{Como} usuario} \\
-                    \multicolumn{6}{l}{\textit{Quiero / Deseo / Necesito} comparar frecuencias observadas en datos categóricos con las frecuencias esperadas si no existiera relación (hipótesis nula)} \\
-                    \multicolumn{6}{l}{\textit{Para} determinar si las diferencias entre ambos grupos son significativas o debidas al azar} \\
-                \hline
-                    % Aqui ajusto "manualmente" el ancho igual que en la primera fila, ya que aqui se veia que solo ocupaba 0.1 y no los 0.45\textwidth
-                    % Puedes colocar los comandos de alineacion personalizados para manipular el ancho que abarcara "\multicolumn"
-                    \multicolumn{3}{C{0.48\linewidth}|}{\cellcolor{tblHeader}\textbf{Estimación:} 8} & \multicolumn{3}{>{\raggedright\arraybackslash}p{0.473\linewidth}}{\centering \cellcolor{tblHeader}\textbf{Prioridad:} \alta{ALTO}} \\
-                \hline
-                    \multicolumn{6}{>{\raggedright\arraybackslash}p{0.977\linewidth}}{\centering \cellcolor{tblHeader}\textbf{Criterios o Pruebas de Aceptación}} \\
-                \hline
-                    \multicolumn{6}{L{\linewidth}}{
-                        \begin{itemize}
-                            \item \textit{Dado} que ingreso mis datos categóricos y especifico que quiero saber si mis variables están relacionadas \par
-                            \textit{Entonces} el sistema realiza un cáculo de Chi-cuadrado de independencia y me muestra los resultados.
-                            \item \textit{Dado} que ingreso mis datos categóricos y especifico que quiero saber si los datos siguen una distribución esperada \par
-                            \textit{Entonces} el sistema realiza un cáculo de Chi-cuadrado de bondad de ajuste y me muestra los resultados.
-                        \end{itemize}
-                    } \\
-                \hline
-            \end{tabularx}
-        \end{table}
-
-        \begin{table}[H]
-            \caption{HU22}
-            \label{tab:table-hu22}
-            \begin{tabularx}{\linewidth}{C{0.2\linewidth} | C{0.1\linewidth} | C{0.15\linewidth} | C{0.15\linewidth} | C{0.15\linewidth} | C{0.15\linewidth}}
-                \hline
-                    % Aqui ajusto el ancho "manualmente" para que "\multicolumn" abarque las 4 columnas con el ancho correcto
-                    \cellcolor{tblHeader}\textbf{Historia de Usuario} & \cellcolor{tblHeader}\textbf{ID: HU22} & \multicolumn{4}{>{\raggedright\arraybackslash}X}{\cellcolor{tblHeader}\textbf{Título:} Cálculo de Intervalos de Confianza Automáticos} \\
-                \hline
-                    \multicolumn{6}{l}{\textbf{Rol/Usuario:} Usuario Final} \\
-                \hline
-                    \multicolumn{6}{>{\raggedright\arraybackslash}p{0.978\linewidth}}{\cellcolor{tblHeader}\textbf{Descripción:}} \\
-                \hline
-                    \multicolumn{6}{l}{\textit{Como} usuario} \\
-                    \multicolumn{6}{l}{\textit{Quiero / Deseo / Necesito} que se calcule de forma automática los intervalos de confianza cuando hago cálculos de pruebas de hipótesis} \\
-                    \multicolumn{6}{l}{\textit{Para} expresar la probabilidad de que el verdadero valor poblacional se encuentre dentro del intervalo calculado.} \\
-                \hline
-                    % Aqui ajusto "manualmente" el ancho igual que en la primera fila, ya que aqui se veia que solo ocupaba 0.1 y no los 0.45\textwidth
-                    % Puedes colocar los comandos de alineacion personalizados para manipular el ancho que abarcara "\multicolumn"
-                    \multicolumn{3}{C{0.48\linewidth}|}{\cellcolor{tblHeader}\textbf{Estimación:} 6} & \multicolumn{3}{>{\raggedright\arraybackslash}p{0.473\linewidth}}{\centering \cellcolor{tblHeader}\textbf{Prioridad:} \alta{ALTO}} \\
-                \hline
-                    \multicolumn{6}{>{\raggedright\arraybackslash}p{0.977\linewidth}}{\centering \cellcolor{tblHeader}\textbf{Criterios o Pruebas de Aceptación}} \\
-                \hline
-                    \multicolumn{6}{L{\linewidth}}{
-                        \begin{itemize}
-                            \item \textit{Dado} que estoy calculando pruebas de hipótesis t-test \par
-                            \textit{Entonces} el sistema calcula de forma automática los intervalos de confianza y los compara con los valores poblacionales ingresados para sacar una conclusión.
-                        \end{itemize}
-                    } \\
-                \hline
-            \end{tabularx}
-        \end{table}
-
-        \begin{table}[H]
-            \caption{HU23}
-            \label{tab:table-hu23}
-            \begin{tabularx}{\linewidth}{C{0.2\linewidth} | C{0.1\linewidth} | C{0.15\linewidth} | C{0.15\linewidth} | C{0.15\linewidth} | C{0.15\linewidth}}
-                \hline
-                    % Aqui ajusto el ancho "manualmente" para que "\multicolumn" abarque las 4 columnas con el ancho correcto
-                    \cellcolor{tblHeader}\textbf{Historia de Usuario} & \cellcolor{tblHeader}\textbf{ID: HU23} & \multicolumn{4}{>{\raggedright\arraybackslash}X}{\cellcolor{tblHeader}\textbf{Título:} Validación de Supuestos (Normalidad y Homoscedasticidad)} \\
-                \hline
-                    \multicolumn{6}{l}{\textbf{Rol/Usuario:} Usuario Final} \\
-                \hline
-                    \multicolumn{6}{>{\raggedright\arraybackslash}p{0.978\linewidth}}{\cellcolor{tblHeader}\textbf{Descripción:}} \\
-                \hline
-                    \multicolumn{6}{l}{\textit{Como} usuario} \\
-                    \multicolumn{6}{l}{\textit{Quiero / Deseo / Necesito} comprobar mis datos antes de aplicar pruebas estadísticas como t-test o ANOVA.} \\
-                    \multicolumn{6}{l}{\textit{Para} evitar sacar conclusiones incorrectas.} \\
-                \hline
-                    % Aqui ajusto "manualmente" el ancho igual que en la primera fila, ya que aqui se veia que solo ocupaba 0.1 y no los 0.45\textwidth
-                    % Puedes colocar los comandos de alineacion personalizados para manipular el ancho que abarcara "\multicolumn"
-                    \multicolumn{3}{C{0.48\linewidth}|}{\cellcolor{tblHeader}\textbf{Estimación:} 8} & \multicolumn{3}{>{\raggedright\arraybackslash}p{0.473\linewidth}}{\centering \cellcolor{tblHeader}\textbf{Prioridad:} \baja{BAJO}} \\
-                \hline
-                    \multicolumn{6}{>{\raggedright\arraybackslash}p{0.977\linewidth}}{\centering \cellcolor{tblHeader}\textbf{Criterios o Pruebas de Aceptación}} \\
-                \hline
-                    \multicolumn{6}{L{\linewidth}}{
-                        \begin{itemize}
-                            \item \textit{Dado} que ingreso datos de 2 grupos \par
-                            \textit{Cuando} se comprueba que los datos no siguen una distribución normal (mediante pruebas de Shapiro-Wilk o Kolmogorov-Smirnov). \par
-                            \textit{Entonces} el sistema muestra un mensaje de advertencia y recomienda realizar una prueba Mann-Whitney.
-                            \item \textit{Dado} que ingreso datos de 2 grupos \par
-                            \textit{Cuando} se comprueba que los datos siguen una distribución normal pero no tienen varianzas similares (mediante pruebas de Levene o Bartlett). \par
-                            \textit{Entonces} el sistema muestra un mensaje de advertencia y recomienda realizar una prueba t-test de Welch.
-                            \item \textit{Dado} que ingreso datos de 2 grupos \par
-                            \textit{Cuando} se comprueba que los datos siguen una distribución normal y tienen varianzas similares (mediante pruebas de Levene o Bartlett). \par
-                            \textit{Entonces} el sistema muestra un mensaje de advertencia y recomienda realizar una prueba t-test clásica.
-                            \item \textit{Dado} que ingreso datos de más de 3 grupos \par
-                            \textit{Cuando} se comprueba que los datos no siguen una distribución normal (mediante pruebas de Shapiro-Wilk o Kolmogorov-Smirnov). \par
-                            \textit{Entonces} el sistema muestra un mensaje de advertencia y recomienda realizar una prueba Kruskal-Wallis.
-                            \item \textit{Dado} que ingreso datos de más de 3 grupos \par
-                            \textit{Cuando} se comprueba que los datos siguen una distribución normal pero no tienen varianzas similares (mediante pruebas de Levene o Bartlett). \par
-                            \textit{Entonces} el sistema muestra un mensaje de advertencia y recomienda realizar una prueba ANOVA de Welch.
-                            \item \textit{Dado} que ingreso datos de más de 3 grupos \par
-                            \textit{Cuando} se comprueba que los datos siguen una distribución normal y tienen varianzas similares (mediante pruebas de Levene o Bartlett). \par
-                            \textit{Entonces} el sistema muestra un mensaje de advertencia y recomienda realizar una prueba ANOVA.
-                        \end{itemize}
-                    } \\
-                \hline
-            \end{tabularx}
-        \end{table}
-
-        \begin{table}[H]
-            \caption{HU24}
-            \label{tab:table-hu24}
-            \begin{tabularx}{\linewidth}{C{0.2\linewidth} | C{0.1\linewidth} | C{0.15\linewidth} | C{0.15\linewidth} | C{0.15\linewidth} | C{0.15\linewidth}}
-                \hline
-                    % Aqui ajusto el ancho "manualmente" para que "\multicolumn" abarque las 4 columnas con el ancho correcto
-                    \cellcolor{tblHeader}\textbf{Historia de Usuario} & \cellcolor{tblHeader}\textbf{ID: HU24} & \multicolumn{4}{>{\raggedright\arraybackslash}X}{\cellcolor{tblHeader}\textbf{Título:} } \\
-                \hline
-                    \multicolumn{6}{l}{\textbf{Rol/Usuario:} } \\
-                \hline
-                    \multicolumn{6}{>{\raggedright\arraybackslash}p{0.978\linewidth}}{\cellcolor{tblHeader}\textbf{Descripción:}} \\
-                \hline
-                    \multicolumn{6}{l}{\textit{Como} } \\
-                    \multicolumn{6}{l}{\textit{Quiero / Deseo / Necesito} } \\
-                    \multicolumn{6}{l}{\textit{Para} } \\
-                \hline
-                    % Aqui ajusto "manualmente" el ancho igual que en la primera fila, ya que aqui se veia que solo ocupaba 0.1 y no los 0.45\textwidth
-                    % Puedes colocar los comandos de alineacion personalizados para manipular el ancho que abarcara "\multicolumn"
-                    \multicolumn{3}{C{0.48\linewidth}|}{\cellcolor{tblHeader}\textbf{Estimación:} } & \multicolumn{3}{>{\raggedright\arraybackslash}p{0.473\linewidth}}{\centering \cellcolor{tblHeader}\textbf{Prioridad:} } \\
-                \hline
-                    \multicolumn{6}{>{\raggedright\arraybackslash}p{0.977\linewidth}}{\centering \cellcolor{tblHeader}\textbf{Criterios o Pruebas de Aceptación}} \\
-                \hline
-                    \multicolumn{6}{L{\linewidth}}{
-                        \begin{itemize}
-                            \item 
-                        \end{itemize}
-                    } \\
-                \hline
-            \end{tabularx}
-        \end{table}
-
-        \begin{table}[H]
-            \caption{HU25}
-            \label{tab:table-hu25}
-            \begin{tabularx}{\linewidth}{C{0.2\linewidth} | C{0.1\linewidth} | C{0.15\linewidth} | C{0.15\linewidth} | C{0.15\linewidth} | C{0.15\linewidth}}
-                \hline
-                    % Aqui ajusto el ancho "manualmente" para que "\multicolumn" abarque las 4 columnas con el ancho correcto
-                    \cellcolor{tblHeader}\textbf{Historia de Usuario} & \cellcolor{tblHeader}\textbf{ID: HU25} & \multicolumn{4}{>{\raggedright\arraybackslash}X}{\cellcolor{tblHeader}\textbf{Título:} } \\
-                \hline
-                    \multicolumn{6}{l}{\textbf{Rol/Usuario:} } \\
-                \hline
-                    \multicolumn{6}{>{\raggedright\arraybackslash}p{0.978\linewidth}}{\cellcolor{tblHeader}\textbf{Descripción:}} \\
-                \hline
-                    \multicolumn{6}{l}{\textit{Como} } \\
-                    \multicolumn{6}{l}{\textit{Quiero / Deseo / Necesito} } \\
-                    \multicolumn{6}{l}{\textit{Para} } \\
-                \hline
-                    % Aqui ajusto "manualmente" el ancho igual que en la primera fila, ya que aqui se veia que solo ocupaba 0.1 y no los 0.45\textwidth
-                    % Puedes colocar los comandos de alineacion personalizados para manipular el ancho que abarcara "\multicolumn"
-                    \multicolumn{3}{C{0.48\linewidth}|}{\cellcolor{tblHeader}\textbf{Estimación:} } & \multicolumn{3}{>{\raggedright\arraybackslash}p{0.473\linewidth}}{\centering \cellcolor{tblHeader}\textbf{Prioridad:} } \\
-                \hline
-                    \multicolumn{6}{>{\raggedright\arraybackslash}p{0.977\linewidth}}{\centering \cellcolor{tblHeader}\textbf{Criterios o Pruebas de Aceptación}} \\
-                \hline
-                    \multicolumn{6}{L{\linewidth}}{
-                        \begin{itemize}
-                            \item 
-                        \end{itemize}
-                    } \\
-                \hline
-            \end{tabularx}
-        \end{table}
-
-        \begin{table}[H]
-            \caption{HU26}
-            \label{tab:table-hu26}
-            \begin{tabularx}{\linewidth}{C{0.2\linewidth} | C{0.1\linewidth} | C{0.15\linewidth} | C{0.15\linewidth} | C{0.15\linewidth} | C{0.15\linewidth}}
-                \hline
-                    % Aqui ajusto el ancho "manualmente" para que "\multicolumn" abarque las 4 columnas con el ancho correcto
-                    \cellcolor{tblHeader}\textbf{Historia de Usuario} & \cellcolor{tblHeader}\textbf{ID: HU26} & \multicolumn{4}{>{\raggedright\arraybackslash}X}{\cellcolor{tblHeader}\textbf{Título:} } \\
-                \hline
-                    \multicolumn{6}{l}{\textbf{Rol/Usuario:} } \\
-                \hline
-                    \multicolumn{6}{>{\raggedright\arraybackslash}p{0.978\linewidth}}{\cellcolor{tblHeader}\textbf{Descripción:}} \\
-                \hline
-                    \multicolumn{6}{l}{\textit{Como} } \\
-                    \multicolumn{6}{l}{\textit{Quiero / Deseo / Necesito} } \\
-                    \multicolumn{6}{l}{\textit{Para} } \\
-                \hline
-                    % Aqui ajusto "manualmente" el ancho igual que en la primera fila, ya que aqui se veia que solo ocupaba 0.1 y no los 0.45\textwidth
-                    % Puedes colocar los comandos de alineacion personalizados para manipular el ancho que abarcara "\multicolumn"
-                    \multicolumn{3}{C{0.48\linewidth}|}{\cellcolor{tblHeader}\textbf{Estimación:} } & \multicolumn{3}{>{\raggedright\arraybackslash}p{0.473\linewidth}}{\centering \cellcolor{tblHeader}\textbf{Prioridad:} } \\
-                \hline
-                    \multicolumn{6}{>{\raggedright\arraybackslash}p{0.977\linewidth}}{\centering \cellcolor{tblHeader}\textbf{Criterios o Pruebas de Aceptación}} \\
-                \hline
-                    \multicolumn{6}{L{\linewidth}}{
-                        \begin{itemize}
-                            \item 
-                        \end{itemize}
-                    } \\
-                \hline
-            \end{tabularx}
-        \end{table}
-
-        \begin{table}[H]
-            \caption{HU27}
-            \label{tab:table-hu27}
-            \begin{tabularx}{\linewidth}{C{0.2\linewidth} | C{0.1\linewidth} | C{0.15\linewidth} | C{0.15\linewidth} | C{0.15\linewidth} | C{0.15\linewidth}}
-                \hline
-                    % Aqui ajusto el ancho "manualmente" para que "\multicolumn" abarque las 4 columnas con el ancho correcto
-                    \cellcolor{tblHeader}\textbf{Historia de Usuario} & \cellcolor{tblHeader}\textbf{ID: HU27} & \multicolumn{4}{>{\raggedright\arraybackslash}X}{\cellcolor{tblHeader}\textbf{Título:} } \\
-                \hline
-                    \multicolumn{6}{l}{\textbf{Rol/Usuario:} } \\
-                \hline
-                    \multicolumn{6}{>{\raggedright\arraybackslash}p{0.978\linewidth}}{\cellcolor{tblHeader}\textbf{Descripción:}} \\
-                \hline
-                    \multicolumn{6}{l}{\textit{Como} } \\
-                    \multicolumn{6}{l}{\textit{Quiero / Deseo / Necesito} } \\
-                    \multicolumn{6}{l}{\textit{Para} } \\
-                \hline
-                    % Aqui ajusto "manualmente" el ancho igual que en la primera fila, ya que aqui se veia que solo ocupaba 0.1 y no los 0.45\textwidth
-                    % Puedes colocar los comandos de alineacion personalizados para manipular el ancho que abarcara "\multicolumn"
-                    \multicolumn{3}{C{0.48\linewidth}|}{\cellcolor{tblHeader}\textbf{Estimación:} } & \multicolumn{3}{>{\raggedright\arraybackslash}p{0.473\linewidth}}{\centering \cellcolor{tblHeader}\textbf{Prioridad:} } \\
-                \hline
-                    \multicolumn{6}{>{\raggedright\arraybackslash}p{0.977\linewidth}}{\centering \cellcolor{tblHeader}\textbf{Criterios o Pruebas de Aceptación}} \\
-                \hline
-                    \multicolumn{6}{L{\linewidth}}{
-                        \begin{itemize}
-                            \item 
+                            \item \textit{Dado} uno o dos grupos de datos.
+                            \item \textit{Cuando} especifico $H_0$, $H_1$ y el nivel de significancia $\alpha$.
+                            \item \textit{Entonces} el sistema calcula el p-valor y emite una conclusión (rechazar o no $H_0$).
+                            \item \textit{Entonces} se calculan automáticamente los intervalos de confianza (R41).
                         \end{itemize}
                     } \\
                 \hline
@@ -1135,16 +313,205 @@
 
     \section{Módulo Obtención de Datos}
 
+        \begin{table}[H]
+            \caption{HU05 - Importación de Datos Externos}
+            \label{tab:table-hu05}
+            \begin{tabularx}{\linewidth}{C{0.2\linewidth} | C{0.1\linewidth} | X }
+                \hline
+                    \cellcolor{tblHeader}\textbf{Historia de Usuario} & \cellcolor{tblHeader}\textbf{ID: HU05} & \cellcolor{tblHeader}\textbf{Título:} Importación de Excel y CSV \\
+                \hline
+                    \multicolumn{3}{l}{\textbf{Rol/Usuario:} Usuario Final} \\
+                \hline
+                    \multicolumn{3}{>{\raggedright\arraybackslash}p{0.978\linewidth}}{\cellcolor{tblHeader}\textbf{Descripción:}} \\
+                \hline
+                    \multicolumn{3}{l}{\textit{Como} usuario con datos en archivos externos} \\
+                    \multicolumn{3}{l}{\textit{Quiero} importar archivos de hojas de cálculo directamente} \\
+                    \multicolumn{3}{l}{\textit{Para} evitar la entrada manual de grandes volúmenes de datos.} \\
+                \hline
+                    \multicolumn{1}{C{0.32\linewidth}|}{\cellcolor{tblHeader}\textbf{Estimación:} 7} & \multicolumn{2}{>{\raggedright\arraybackslash}p{0.65\linewidth}}{\centering \cellcolor{tblHeader}\textbf{Prioridad:} \alta{ALTO}} \\
+                \hline
+                    \multicolumn{3}{>{\raggedright\arraybackslash}p{0.977\linewidth}}{\centering \cellcolor{tblHeader}\textbf{Criterios o Pruebas de Aceptación}} \\
+                \hline
+                    \multicolumn{3}{L{\linewidth}}{
+                        \begin{itemize}
+                            \item \textit{Dado} un archivo .xlsx o .csv válido.
+                            \item \textit{Cuando} selecciono el archivo.
+                            \item \textit{Entonces} el sistema muestra una previsualización tipo Excel (R55, R56).
+                            \item \textit{Entonces} permite seleccionar las columnas específicas a importar (R60).
+                        \end{itemize}
+                    } \\
+                \hline
+            \end{tabularx}
+        \end{table}
+
+        \begin{table}[H]
+            \caption{HU06 - Limpieza y Validación de Datos}
+            \label{tab:table-hu06}
+            \begin{tabularx}{\linewidth}{C{0.2\linewidth} | C{0.1\linewidth} | X }
+                \hline
+                    \cellcolor{tblHeader}\textbf{Historia de Usuario} & \cellcolor{tblHeader}\textbf{ID: HU06} & \cellcolor{tblHeader}\textbf{Título:} Tratamiento de Datos Nulos y Erróneos \\
+                \hline
+                    \multicolumn{3}{l}{\textbf{Rol/Usuario:} Usuario Final} \\
+                \hline
+                    \multicolumn{3}{>{\raggedright\arraybackslash}p{0.978\linewidth}}{\cellcolor{tblHeader}\textbf{Descripción:}} \\
+                \hline
+                    \multicolumn{3}{l}{\textit{Como} usuario} \\
+                    \multicolumn{3}{l}{\textit{Quiero} que el sistema detecte datos faltantes o en formato incorrecto} \\
+                    \multicolumn{3}{l}{\textit{Para} asegurar que los cálculos sean precisos y el sistema no falle.} \\
+                \hline
+                    \multicolumn{1}{C{0.32\linewidth}|}{\cellcolor{tblHeader}\textbf{Estimación:} 6} & \multicolumn{2}{>{\raggedright\arraybackslash}p{0.65\linewidth}}{\centering \cellcolor{tblHeader}\textbf{Prioridad:} \alta{ALTO}} \\
+                \hline
+                    \multicolumn{3}{>{\raggedright\arraybackslash}p{0.977\linewidth}}{\centering \cellcolor{tblHeader}\textbf{Criterios o Pruebas de Aceptación}} \\
+                \hline
+                    \multicolumn{3}{L{\linewidth}}{
+                        \begin{itemize}
+                            \item \textit{Dado} un dataset con valores nulos.
+                            \item \textit{Cuando} intento importar.
+                            \item \textit{Entonces} el sistema pregunta si deseo eliminar las filas o reemplazarlas con un valor por defecto (R64).
+                            \item \textit{Entonces} valida que los tipos de datos coincidan con lo esperado (numérico vs texto) (R71).
+                        \end{itemize}
+                    } \\
+                \hline
+            \end{tabularx}
+        \end{table}
+
     \newpage
 
     \section{Módulo Creación de Gráficos}
+
+        \begin{table}[H]
+            \caption{HU07 - Visualización de Datos}
+            \label{tab:table-hu07}
+            \begin{tabularx}{\linewidth}{C{0.2\linewidth} | C{0.1\linewidth} | X }
+                \hline
+                    \cellcolor{tblHeader}\textbf{Historia de Usuario} & \cellcolor{tblHeader}\textbf{ID: HU07} & \cellcolor{tblHeader}\textbf{Título:} Generación de Gráficos Estadísticos \\
+                \hline
+                    \multicolumn{3}{l}{\textbf{Rol/Usuario:} Usuario Final} \\
+                \hline
+                    \multicolumn{3}{>{\raggedright\arraybackslash}p{0.978\linewidth}}{\cellcolor{tblHeader}\textbf{Descripción:}} \\
+                \hline
+                    \multicolumn{3}{l}{\textit{Como} usuario} \\
+                    \multicolumn{3}{l}{\textit{Quiero} generar gráficos basados en mis resultados} \\
+                    \multicolumn{3}{l}{\textit{Para} visualizar la distribución y comportamiento de mis datos.} \\
+                \hline
+                    \multicolumn{1}{C{0.32\linewidth}|}{\cellcolor{tblHeader}\textbf{Estimación:} 7} & \multicolumn{2}{>{\raggedright\arraybackslash}p{0.65\linewidth}}{\centering \cellcolor{tblHeader}\textbf{Prioridad:} \media{MEDIO}} \\
+                \hline
+                    \multicolumn{3}{>{\raggedright\arraybackslash}p{0.977\linewidth}}{\centering \cellcolor{tblHeader}\textbf{Criterios o Pruebas de Aceptación}} \\
+                \hline
+                    \multicolumn{3}{L{\linewidth}}{
+                        \begin{itemize}
+                            \item \textit{Dado} un conjunto de resultados (frecuencias o hipótesis).
+                            \item \textit{Cuando} solicito un gráfico.
+                            \item \textit{Entonces} el sistema genera el gráfico adecuado (histograma, sectores, barras) (R12).
+                            \item \textit{Entonces} permite exportar el gráfico en alta resolución (R14).
+                        \end{itemize}
+                    } \\
+                \hline
+            \end{tabularx}
+        \end{table}
 
     \newpage
 
     \section{Módulo Exportación de Resultados}
 
+        \begin{table}[H]
+            \caption{HU08 - Reportes en PDF y Word}
+            \label{tab:table-hu08}
+            \begin{tabularx}{\linewidth}{C{0.2\linewidth} | C{0.1\linewidth} | X }
+                \hline
+                    \cellcolor{tblHeader}\textbf{Historia de Usuario} & \cellcolor{tblHeader}\textbf{ID: HU08} & \cellcolor{tblHeader}\textbf{Título:} Exportación de Documentos de Resultados \\
+                \hline
+                    \multicolumn{3}{l}{\textbf{Rol/Usuario:} Investigador / Estudiante} \\
+                \hline
+                    \multicolumn{3}{>{\raggedright\arraybackslash}p{0.978\linewidth}}{\cellcolor{tblHeader}\textbf{Descripción:}} \\
+                \hline
+                    \multicolumn{3}{l}{\textit{Como} usuario} \\
+                    \multicolumn{3}{l}{\textit{Quiero} generar un documento formal con todos mis resultados} \\
+                    \multicolumn{3}{l}{\textit{Para} presentar mis hallazgos en informes académicos o profesionales.} \\
+                \hline
+                    \multicolumn{1}{C{0.32\linewidth}|}{\cellcolor{tblHeader}\textbf{Estimación:} 9} & \multicolumn{2}{>{\raggedright\arraybackslash}p{0.65\linewidth}}{\centering \cellcolor{tblHeader}\textbf{Prioridad:} \alta{ALTO}} \\
+                \hline
+                    \multicolumn{3}{>{\raggedright\arraybackslash}p{0.977\linewidth}}{\centering \cellcolor{tblHeader}\textbf{Criterios o Pruebas de Aceptación}} \\
+                \hline
+                    \multicolumn{3}{L{\linewidth}}{
+                        \begin{itemize}
+                            \item \textit{Dado} una sesión con múltiples cálculos realizados.
+                            \item \textit{Cuando} selecciono "Exportar Resultados".
+                            \item \textit{Entonces} el sistema permite elegir el formato (.pdf, .docx, .xlsx) (R27).
+                            \item \textit{Entonces} permite incluir una portada y tabla de contenido personalizada (R29, R30).
+                        \end{itemize}
+                    } \\
+                \hline
+            \end{tabularx}
+        \end{table}
+
     \newpage
 
     \section{Módulo Cálculo de Poblaciones}
+
+        \begin{table}[H]
+            \caption{HU09 - Muestreo Probabilístico}
+            \label{tab:table-hu09}
+            \begin{tabularx}{\linewidth}{C{0.2\linewidth} | C{0.1\linewidth} | X }
+                \hline
+                    \cellcolor{tblHeader}\textbf{Historia de Usuario} & \cellcolor{tblHeader}\textbf{ID: HU09} & \cellcolor{tblHeader}\textbf{Título:} Cálculo de Tamaño de Muestra (MAS) \\
+                \hline
+                    \multicolumn{3}{l}{\textbf{Rol/Usuario:} Investigador} \\
+                \hline
+                    \multicolumn{3}{>{\raggedright\arraybackslash}p{0.978\linewidth}}{\cellcolor{tblHeader}\textbf{Descripción:}} \\
+                \hline
+                    \multicolumn{3}{l}{\textit{Como} investigador que planifica un estudio} \\
+                    \multicolumn{3}{l}{\textit{Quiero} calcular el tamaño de muestra necesario mediante Muestreo Aleatorio Simple} \\
+                    \multicolumn{3}{l}{\textit{Para} garantizar la representatividad estadística de mi estudio.} \\
+                \hline
+                    \multicolumn{1}{C{0.32\linewidth}|}{\cellcolor{tblHeader}\textbf{Estimación:} 5} & \multicolumn{2}{>{\raggedright\arraybackslash}p{0.65\linewidth}}{\centering \cellcolor{tblHeader}\textbf{Prioridad:} \media{MEDIO}} \\
+                \hline
+                    \multicolumn{3}{>{\raggedright\arraybackslash}p{0.977\linewidth}}{\centering \cellcolor{tblHeader}\textbf{Criterios o Pruebas de Aceptación}} \\
+                \hline
+                    \multicolumn{3}{L{\linewidth}}{
+                        \begin{itemize}
+                            \item \textit{Dado} el tamaño de la población, nivel de confianza y margen de error.
+                            \item \textit{Cuando} solicito el cálculo de muestra.
+                            \item \textit{Entonces} el sistema devuelve el número de individuos a encuestar/analizar.
+                        \end{itemize}
+                    } \\
+                \hline
+            \end{tabularx}
+        \end{table}
+
+    \newpage
+
+    \section{Módulo Educación Estadística}
+
+        \begin{table}[H]
+            \caption{HU10 - Soporte Teórico e Interpretación}
+            \label{tab:table-hu10}
+            \begin{tabularx}{\linewidth}{C{0.2\linewidth} | C{0.1\linewidth} | X }
+                \hline
+                    \cellcolor{tblHeader}\textbf{Historia de Usuario} & \cellcolor{tblHeader}\textbf{ID: HU10} & \cellcolor{tblHeader}\textbf{Título:} Guía Teórica e Interpretación de Resultados \\
+                \hline
+                    \multicolumn{3}{l}{\textbf{Rol/Usuario:} Estudiante} \\
+                \hline
+                    \multicolumn{3}{>{\raggedright\arraybackslash}p{0.978\linewidth}}{\cellcolor{tblHeader}\textbf{Descripción:}} \\
+                \hline
+                    \multicolumn{3}{l}{\textit{Como} estudiante que está aprendiendo estadística} \\
+                    \multicolumn{3}{l}{\textit{Quiero} ver explicaciones teóricas e interpretaciones de los resultados obtenidos} \\
+                    \multicolumn{3}{l}{\textit{Para} comprender mejor el significado de los cálculos realizados.} \\
+                \hline
+                    \multicolumn{1}{C{0.32\linewidth}|}{\cellcolor{tblHeader}\textbf{Estimación:} 7} & \multicolumn{2}{>{\raggedright\arraybackslash}p{0.65\linewidth}}{\centering \cellcolor{tblHeader}\textbf{Prioridad:} \media{MEDIO}} \\
+                \hline
+                    \multicolumn{3}{>{\raggedright\arraybackslash}p{0.977\linewidth}}{\centering \cellcolor{tblHeader}\textbf{Criterios o Pruebas de Aceptación}} \\
+                \hline
+                    \multicolumn{3}{L{\linewidth}}{
+                        \begin{itemize}
+                            \item \textit{Dado} un resultado estadístico calculado.
+                            \item \textit{Cuando} solicito "Interpretar".
+                            \item \textit{Entonces} el sistema muestra un texto explicativo (ej. "La media indica que el promedio de...").
+                            \item \textit{Entonces} se ofrecen datasets de prueba para practicar (R76).
+                        \end{itemize}
+                    } \\
+                \hline
+            \end{tabularx}
+        \end{table}
 
 \end{document}
