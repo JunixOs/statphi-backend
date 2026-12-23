@@ -15,7 +15,7 @@
 ~$*
 
 # Plantillas de Documentacion
-docs/templates
+docs/102-templates-guides
 
 # Archivos de entorno
 *.env
